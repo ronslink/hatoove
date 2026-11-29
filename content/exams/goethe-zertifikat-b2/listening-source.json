@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "examId": "goethe-zertifikat-b2",
-  "version": "v1",
+  "version": "v2",
   "language": "de",
   "source": "Original Hatoove Goethe-Zertifikat B2 listening transcripts and items (HV1-HV4, 30 items, 8 recordings; 2026-11-28). Unreviewed draft awaiting TTS synthesis and human review.",
   "parts": [
@@ -9,135 +9,446 @@
       "family": "HV1",
       "part": 1,
       "title": "Hören Teil 1: Fünf kurze Texte aus Alltag & Beruf",
-      "playback": { "practice": 1, "mock": 1 },
+      "playback": {
+        "practice": 1,
+        "mock": 1
+      },
       "recordings": [
         {
           "id": "hv1-01",
           "mediaId": "goethe-zertifikat-b2.hv1.01.audio",
-          "mediaVersion": "v1",
+          "mediaVersion": "v2",
           "label": "Text 1 · Radiobeitrag über Stadtrad-Verleih",
-          "transcript": "[Moderatorin]: Das städtische Leihradsystem feiert heute sein fünfjähriges Bestehen. Zwar wurden im vergangenen Jahr rund zwanzig Prozent mehr Fahrten registriert als noch im Vorjahr, doch die Verkehrsbetriebe klagen über hohe Reparaturkosten durch unsachgemäße Nutzung. Ab Mai werden daher an zehn großen Knotenpunkten neue, robustere Elektroräder mit fest installierten Ladestationen getestet.",
+          "transcript": "[Moderatorin]: Lesen Sie jetzt die Aufgaben eins und zwei.\n[Pause]: 15\n[Moderatorin]: Fünf Jahre nach dem Start wird das städtische Leihradsystem erweitert. An manchen Tagen sind die Stationen leer, während am Stadtrand Räder stehen bleiben. Die Jahresbilanz fällt dennoch positiv aus. Insgesamt wurden zwanzig Prozent mehr Fahrten gezählt als im Vorjahr. Dass im nassen Oktober weniger Menschen gefahren sind, ändert daran nichts.\nDie Verkehrsbetriebe wollen die Verteilung verbessern. Dafür werden Beschäftigte die Räder künftig nicht erst nachts, sondern auch nach dem morgendlichen Berufsverkehr umstellen. Eine andere Schwierigkeit lässt sich damit nicht lösen: Besonders die älteren Elektroräder müssen häufig in die Werkstatt. Bordsteinkanten und dauerhafte Nutzung belasten die empfindlichen Teile.\nAb Mai startet deshalb an zehn großen Verkehrsknoten ein Versuch mit robusteren Elektrorädern und festen Ladestationen. Die bisherigen normalen Fahrräder bleiben im Angebot. Ein flächendeckender Austausch wäre nach Ansicht der Projektleitung zu teuer, bevor Erfahrungen aus dem Test vorliegen. Die Preise werden während des Versuchs nicht geändert. Nach sechs Monaten wird ausgewertet, wie oft die neuen Räder ausfallen und ob sie tatsächlich öfter verfügbar sind. Erst danach fällt die Entscheidung über weitere Stationen.",
           "questions": [
-            { "n": 1, "question": "Die Zahl der Fahrten mit dem Leihradsystem ist im letzten Jahr deutlich gesunken.", "options": { "R": "Richtig", "F": "Falsch" }, "answer": "F", "explanation": "Falsch: Es wurden rund zwanzig Prozent mehr Fahrten registriert als im Vorjahr." },
-            { "n": 2, "question": "Was testen die Verkehrsbetriebe ab Mai?", "options": { "a": "Kostenlose Jahresabos für alle Bürger.", "b": "Robustere Elektroräder an zehn Knotenpunkten.", "c": "Die Abschaffung aller Leihstationen im Zentrum." }, "answer": "b", "explanation": "b ist richtig: Ab Mai werden robustere Elektroräder mit festen Ladestationen getestet." }
+            {
+              "n": 1,
+              "question": "Trotz eines schwächeren Monats wurden im gesamten letzten Jahr mehr Leihradfahrten registriert.",
+              "options": {
+                "R": "Richtig",
+                "F": "Falsch"
+              },
+              "answer": "R",
+              "explanation": "Richtig: Im nassen Oktober gab es weniger Fahrten; die Jahresbilanz weist dennoch zwanzig Prozent mehr Fahrten als im Vorjahr aus."
+            },
+            {
+              "n": 2,
+              "question": "Was soll der Versuch ab Mai klären?",
+              "options": {
+                "a": "Ob längere nächtliche Umverteilungen zusätzliche Stationen überflüssig machen.",
+                "b": "Ob günstigere Preise die Nachfrage nach normalen Fahrrädern erhöhen.",
+                "c": "Ob robustere Elektroräder an ausgewählten Standorten zuverlässiger verfügbar sind."
+              },
+              "answer": "c",
+              "explanation": "c: Getestet werden robustere Elektroräder an zehn Knotenpunkten; ausgewertet werden Ausfälle und Verfügbarkeit. Die Preise bleiben unverändert, und die zusätzliche Umverteilung ist eine andere Maßnahme."
+            }
           ]
         },
         {
           "id": "hv1-02",
           "mediaId": "goethe-zertifikat-b2.hv1.02.audio",
-          "mediaVersion": "v1",
+          "mediaVersion": "v2",
           "label": "Text 2 · Voicemail einer Projektpartnerin",
-          "transcript": "[Anrufbeantworter]: Hallo Herr Krause, hier ist Claudia Sommer von der Agentur Nordlicht. Ich habe mir gerade die aktualisierten Entwürfe für unsere Kundenpräsentation angesehen. Die Grafiken wirken jetzt deutlich klarer, aber auf Folie sieben stimmen die Quartalszahlen noch nicht mit dem Finanzbericht überein. Könnten Sie das bitte bis morgen früh 9 Uhr korrigieren und mir die Datei noch vor dem Kundentermin schicken?",
+          "transcript": "[Anrufbeantworter]: Lesen Sie jetzt die Aufgaben drei und vier.\n[Pause]: 15\n[Anrufbeantworter]: Guten Tag, Herr Krause, hier ist Claudia Sommer von der Agentur Nordlicht. Vielen Dank für die neue Fassung unserer Kundenpräsentation. Die Grafiken sind jetzt deutlich übersichtlicher, und die Überschriften helfen. Bitte ändern Sie daran vorerst nichts mehr, sonst müssen wir die gesamte Präsentation erneut abstimmen.\nBei den Zahlen ist allerdings noch etwas offen. Auf Folie sieben stehen weiterhin die vorläufigen Quartalswerte vom Monatsanfang. Der Finanzbericht wurde gestern aktualisiert. Die Gesamtsumme ist zwar unverändert, aber die Verteilung auf die drei Geschäftsbereiche hat sich verschoben. Es reicht deshalb nicht, nur die Zahl unter der Grafik zu prüfen; auch die drei Balken müssen zu den endgültigen Werten passen.\nIch wollte zunächst vorschlagen, die Folie einfach wegzulassen. Der Kunde hat aber ausdrücklich nach dem Vergleich gefragt, also brauchen wir sie. Schicken Sie mir die korrigierte Datei bitte morgen bis neun Uhr, damit ich sie vor unserem Termin um elf noch überprüfen kann. Eine neue Gestaltung oder ein zusätzlicher Anhang ist dafür nicht nötig. Falls Sie keinen Zugriff auf den Finanzbericht haben, melden Sie sich heute noch bei mir. Ich kann Ihnen die freigegebene Tabelle schicken. Vielen Dank und bis morgen!",
           "questions": [
-            { "n": 3, "question": "Frau Sommer ist mit den neuen Grafiken grundsätzlich zufrieden.", "options": { "R": "Richtig", "F": "Falsch" }, "answer": "R", "explanation": "Richtig: Sie sagt, die Grafiken wirkten jetzt deutlich klarer." },
-            { "n": 4, "question": "Was muss Herr Krause bis morgen früh 9 Uhr noch ändern?", "options": { "a": "Die Quartalszahlen auf Folie sieben korrigieren.", "b": "Das gesamte Farbkonzept der Präsentation neu gestalten.", "c": "Den Kundentermin um eine Woche verschieben." }, "answer": "a", "explanation": "a ist richtig: Die Quartalszahlen auf Folie sieben stimmen noch nicht mit dem Finanzbericht überein." }
+            {
+              "n": 3,
+              "question": "Frau Sommer verlangt, dass Herr Krause das grafische Konzept erneut überarbeitet.",
+              "options": {
+                "R": "Richtig",
+                "F": "Falsch"
+              },
+              "answer": "F",
+              "explanation": "Falsch: Sie lobt die übersichtlicheren Grafiken und bittet ausdrücklich darum, die Gestaltung vorerst nicht mehr zu ändern."
+            },
+            {
+              "n": 4,
+              "question": "Welche Korrektur hat vor dem Kundentermin Vorrang?",
+              "options": {
+                "a": "Die Verteilung der endgültigen Quartalswerte auf Folie sieben anpassen.",
+                "b": "Die Folie mit dem Vergleich entfernen und einen neuen Anhang ergänzen.",
+                "c": "Die Gesamtsumme senken, damit sie zur bisherigen Grafik passt."
+              },
+              "answer": "a",
+              "explanation": "a: Die Gesamtsumme bleibt gleich, aber die Verteilung auf drei Bereiche hat sich geändert. Die verlangte Vergleichsfolie bleibt erhalten; ihre Balken müssen den endgültigen Werten entsprechen."
+            }
           ]
         },
         {
           "id": "hv1-03",
           "mediaId": "goethe-zertifikat-b2.hv1.03.audio",
-          "mediaVersion": "v1",
+          "mediaVersion": "v2",
           "label": "Text 3 · Durchsage auf einer Fachmesse",
-          "transcript": "[Durchsage]: Verehrte Messebesucherinnen und Messebesucher, in zwanzig Minuten beginnt in Halle 4 die Podiumsdiskussion zum Thema „Kreislaufwirtschaft in der Verpackungsindustrie“. Da die Sitzplätze im Forum begrenzt sind, übertragen wir die Veranstaltung zusätzlich live auf den großen Bildschirmen im Foyer Ost. Im Anschluss an die Diskussion besteht dort die Möglichkeit, direkt mit den Referenten ins Gespräch zu kommen.",
+          "transcript": "[Durchsage]: Lesen Sie jetzt die Aufgaben fünf und sechs.\n[Pause]: 15\n[Durchsage]: Verehrte Messebesucherinnen und Messebesucher, in zwanzig Minuten beginnt in Halle vier die angekündigte Podiumsdiskussion zur Kreislaufwirtschaft in der Verpackungsindustrie. Die Veranstaltung findet wie geplant statt; lediglich der Beginn der anschließenden Fragerunde wurde um zehn Minuten verschoben.\nDa bereits viele Gäste vor dem Forum warten, möchten wir Sie auf die zusätzliche Übertragung im Foyer Ost hinweisen. Dort können Sie die Diskussion live auf großen Bildschirmen verfolgen. Einlasskarten für das Forum gelten auch im Foyer, eine zusätzliche Anmeldung ist nicht erforderlich. Der Ton wird über Lautsprecher übertragen. Wer einen besonders ruhigen Platz benötigt, kann sich beim Informationsstand Kopfhörer ausleihen.\nBitte beachten Sie: Im Foyer können Sie Fragen über die eingeblendete Internetadresse einreichen. Die Moderatorin wählt daraus einige für die gemeinsame Fragerunde aus. Persönliche Gespräche mit den Referierenden sind anschließend am Stand des Fachverbands in Halle vier vorgesehen, nicht im Foyer. Eine Aufzeichnung wird voraussichtlich nächste Woche veröffentlicht; die Zustimmung aller Beteiligten steht jedoch noch aus. Wenn Sie die Diskussion heute vollständig verfolgen möchten, nutzen Sie bitte das Forum oder die Liveübertragung.",
           "questions": [
-            { "n": 5, "question": "Die Podiumsdiskussion fällt wegen technischer Probleme aus.", "options": { "R": "Richtig", "F": "Falsch" }, "answer": "F", "explanation": "Falsch: Sie beginnt in zwanzig Minuten in Halle 4 und wird zusätzlich live ins Foyer Ost übertragen." },
-            { "n": 6, "question": "Wo können Gäste die Diskussion verfolgen, wenn Halle 4 voll ist?", "options": { "a": "Nur am nächsten Tag als Aufzeichnung.", "b": "Auf großen Bildschirmen im Foyer Ost.", "c": "Im Außenbereich vor dem Haupteingang." }, "answer": "b", "explanation": "b ist richtig: Die Veranstaltung wird live auf großen Bildschirmen im Foyer Ost übertragen." }
+            {
+              "n": 5,
+              "question": "Der Beginn der Podiumsdiskussion wurde wegen des großen Andrangs verschoben.",
+              "options": {
+                "R": "Richtig",
+                "F": "Falsch"
+              },
+              "answer": "F",
+              "explanation": "Falsch: Die Diskussion beginnt wie angekündigt. Verschoben wurde nur der Beginn der anschließenden Fragerunde; wegen des Andrangs gibt es zusätzlich die Übertragung ins Foyer."
+            },
+            {
+              "n": 6,
+              "question": "Wie können Gäste im Foyer eine Frage zur Diskussion beitragen?",
+              "options": {
+                "a": "Sie können die Referierenden dort nach der Übertragung direkt ansprechen.",
+                "b": "Sie können eine Frage online einreichen, die möglicherweise ausgewählt wird.",
+                "c": "Sie können sich vor Beginn am Informationsstand einen festen Redebeitrag sichern."
+              },
+              "answer": "b",
+              "explanation": "b: Fragen werden über die eingeblendete Internetadresse eingereicht; die Moderatorin wählt einige aus. Persönliche Gespräche finden anschließend in Halle vier statt, und feste Redebeiträge werden nicht zugesagt."
+            }
           ]
         },
         {
           "id": "hv1-04",
           "mediaId": "goethe-zertifikat-b2.hv1.04.audio",
-          "mediaVersion": "v1",
+          "mediaVersion": "v2",
           "label": "Text 4 · Kulturtipp im Radio",
-          "transcript": "[Moderator]: Noch ein Hinweis für Architekturinteressierte: Das Stadtmuseum verlängert seine erfolgreiche Sonderausstellung über nachhaltiges Bauen aus Holz um weitere vier Wochen bis Ende November. Jeden Mittwochabend um 18:30 Uhr bieten junge Architektinnen kurze Themenführungen an, für die keine Voranmeldung nötig ist – der reguläre Museumseintritt genügt.",
+          "transcript": "[Moderator]: Lesen Sie jetzt die Aufgaben sieben und acht.\n[Pause]: 15\n[Moderator]: Unser Kulturtipp führt heute ins Stadtmuseum. Die Sonderausstellung über nachhaltiges Bauen mit Holz bleibt vier Wochen länger geöffnet als ursprünglich angekündigt, nämlich bis Ende November. Mehrere Schulen hatten um zusätzliche Besuchstermine gebeten.\nDie Verlängerung betrifft die ganze Ausstellung. Nur ein historisches Dachmodell muss früher an das ausleihende Museum zurückgegeben werden; an seiner Stelle werden Fotografien und ein kurzer Film gezeigt. Wer allein wegen dieses Modells kommt, sollte also vor Ende Oktober vorbeischauen. Alle anderen Stationen bleiben unverändert zugänglich.\nJeden Mittwoch um achtzehn Uhr dreißig bieten junge Architektinnen eine Themenführung an. Anders als bei den Gruppenangeboten am Vormittag ist dafür keine Voranmeldung vorgesehen. Interessierte treffen sich einfach im Eingangsbereich. Zusätzlich zum regulären Museumseintritt wird für diese Führung nichts berechnet. Die Zahl der Plätze ist allerdings begrenzt; bei großem Andrang entscheidet die Reihenfolge des Eintreffens. Eine Reservierung über das Internet, wie sie manche ältere Veranstaltungsseiten noch empfehlen, ist für Mittwochabende nicht möglich. Wer garantiert mit einer größeren Gruppe teilnehmen möchte, kann stattdessen einen eigenen Termin buchen. Dafür gelten gesonderte Gebühren. Informationen dazu finden Sie auf der Internetseite des Museums.",
           "questions": [
-            { "n": 7, "question": "Die Sonderausstellung im Stadtmuseum endet früher als geplant.", "options": { "R": "Richtig", "F": "Falsch" }, "answer": "F", "explanation": "Falsch: Sie wird wegen des Erfolgs um vier Wochen bis Ende November verlängert." },
-            { "n": 8, "question": "Was gilt für die Themenführungen am Mittwochabend?", "options": { "a": "Man muss sich mindestens zwei Wochen vorher anmelden.", "b": "Sie sind im regulären Eintritt enthalten und ohne Voranmeldung zugänglich.", "c": "Sie richten sich ausschließlich an Studierende." }, "answer": "b", "explanation": "b ist richtig: Keine Voranmeldung nötig, der reguläre Museumseintritt genügt." }
+            {
+              "n": 7,
+              "question": "Eine reguläre Eintrittskarte garantiert einen Platz in der Mittwochabendführung.",
+              "options": {
+                "R": "Richtig",
+                "F": "Falsch"
+              },
+              "answer": "F",
+              "explanation": "Falsch: Die Plätze sind begrenzt; bei großem Andrang zählt die Reihenfolge des Eintreffens."
+            },
+            {
+              "n": 8,
+              "question": "Was gilt für die reguläre Themenführung am Mittwochabend?",
+              "options": {
+                "a": "Sie kann online reserviert werden, wenn man den Eintritt bereits bezahlt hat.",
+                "b": "Sie kostet weniger als eine Gruppenführung, muss aber zusätzlich bezahlt werden.",
+                "c": "Sie kostet neben dem Museumseintritt nichts und erfordert keine Voranmeldung."
+              },
+              "answer": "c",
+              "explanation": "c: Für die Mittwochabendführung fällt kein Aufpreis an und es gibt keine Voranmeldung. Eigene Gruppentermine sind dagegen kostenpflichtig; eine Reservierung für Mittwoch ist nicht möglich."
+            }
           ]
         },
         {
           "id": "hv1-05",
           "mediaId": "goethe-zertifikat-b2.hv1.05.audio",
-          "mediaVersion": "v1",
+          "mediaVersion": "v2",
           "label": "Text 5 · Gespräch unter Kolleginnen",
-          "transcript": "[Sprecherin 1]: Sag mal, hast du schon die E-Mail zur neuen Kantine gelesen? Ab nächsten Monat gibt es ein Pfandsystem für die Mitnahmebecher und Salatschalen.\n[Sprecherin 2]: Ja, finde ich super! Endlich landen nicht mehr hunderte Einwegverpackungen im Müll. Man zahlt beim ersten Mal nur fünf Euro Pfand oder nutzt einfach die kostenlose App der Kantine, dann wird gar kein Geld abgebucht, solange man die Schale binnen sieben Tagen zurückgibt.",
+          "transcript": "[Sprecherin 1]: Lesen Sie jetzt die Aufgaben neun und zehn.\n[Pause]: 15\n[Sprecherin 1]: Hast du die Nachricht über die neue Kantine gelesen? Ab nächsten Monat gibt es nur noch Mehrwegschalen zum Mitnehmen. Ich finde das grundsätzlich gut, aber ich habe keine Lust, schon wieder eine App einzurichten.\n[Sprecherin 2]: Musst du auch nicht. Du kannst beim ersten Mal fünf Euro Pfand bezahlen und bekommst das Geld bei der Rückgabe wieder. Die App ist nur die andere Möglichkeit. Damit wird die Schale deinem Konto zugeordnet, ohne dass sofort etwas abgebucht wird.\n[Sprecherin 1]: Und wenn ich sie zu Hause vergesse? In der Nachricht stand etwas von einer Woche. Ich dachte erst, ich müsste dann schon am nächsten Tag eine Gebühr zahlen.\n[Sprecherin 2]: Nein, sieben Tage hast du Zeit. Erst wenn die Schale danach noch nicht zurückgegeben ist, wird der Betrag fällig. Die Erinnerung auf dem Handy kommt schon vorher. Sie bedeutet nicht, dass bereits Geld abgebucht wurde.\n[Sprecherin 1]: Dann bleibe ich erst einmal beim normalen Pfand. Für mich ist das übersichtlicher. Weniger Einwegmüll wäre jedenfalls ein Fortschritt.\n[Sprecherin 2]: Sehe ich auch so. Wichtig ist nur, dass wir die Behälter tatsächlich zurückbringen. Wenn jeder zehn Stück im Küchenschrank sammelt, braucht die Kantine ständig neue.",
           "questions": [
-            { "n": 9, "question": "Die beiden Kolleginnen lehnen das neue Pfandsystem ab.", "options": { "R": "Richtig", "F": "Falsch" }, "answer": "F", "explanation": "Falsch: Sprecherin 2 sagt ausdrücklich „finde ich super“, weil weniger Müll entsteht." },
-            { "n": 10, "question": "Wie vermeidet man bei Nutzung der App, dass Pfand abgebucht wird?", "options": { "a": "Indem man die Schale innerhalb von sieben Tagen zurückgibt.", "b": "Indem man nur noch kalte Getränke bestellt.", "c": "Indem man eigenes Besteck von zu Hause mitbringt." }, "answer": "a", "explanation": "a ist richtig: Mit der App wird kein Geld abgebucht, solange man die Schale binnen sieben Tagen zurückgibt." }
+            {
+              "n": 9,
+              "question": "Beide Kolleginnen bewerten die Verringerung von Einwegverpackungen positiv.",
+              "options": {
+                "R": "Richtig",
+                "F": "Falsch"
+              },
+              "answer": "R",
+              "explanation": "Richtig: Die erste Kollegin nennt weniger Einwegmüll einen Fortschritt; die zweite stimmt zu. Ihre unterschiedlichen Vorlieben betreffen die Zahlungsweise."
+            },
+            {
+              "n": 10,
+              "question": "Wie lässt sich bei der App-Variante eine Abbuchung vermeiden?",
+              "options": {
+                "a": "Indem die Schale spätestens innerhalb der vorgesehenen sieben Tage zurückkommt.",
+                "b": "Indem die Erinnerungsnachricht vor Ablauf der Woche bestätigt wird.",
+                "c": "Indem am folgenden Tag statt der App ein Bargeldpfand hinterlegt wird."
+              },
+              "answer": "a",
+              "explanation": "a: Eine Rückgabe innerhalb von sieben Tagen verhindert die Abbuchung. Die Erinnerung ist lediglich ein Hinweis; ein Wechsel zur Bargeldvariante wird nicht als Ersatz für die Rückgabe genannt."
+            }
           ]
         }
-      ]
+      ],
+      "version": "v2"
     },
     {
       "family": "HV2",
       "part": 2,
       "title": "Hören Teil 2: Radiointerview — Schlaf- und Chronobiologie",
-      "playback": { "practice": 1, "mock": 2 },
+      "playback": {
+        "practice": 1,
+        "mock": 2
+      },
       "recordings": [
         {
           "id": "hv2-01",
           "mediaId": "goethe-zertifikat-b2.hv2.01.audio",
-          "mediaVersion": "v1",
+          "mediaVersion": "v2",
           "label": "Radiointerview · Innere Uhr & Arbeitszeiten",
-          "transcript": "[Moderator]: Willkommen bei „Wissen heute“. Mein Gast ist Prof. Dr. Henrik Baumann, Chronobiologe an der Universität Würzburg. Herr Professor Baumann, stimmt es, dass der frühe Schul- und Arbeitsbeginn vielen Menschen tatsächlich gesundheitlich schadet?\n[Prof. Baumann]: Für einen erheblichen Teil der Bevölkerung stimmt das leider. Unsere innere biologische Uhr ist weitgehend genetisch festgelegt. Während sogenannte Frühtypen bereits um sechs Uhr morgens hellwach sind, erreichen späte Chronotypen ihre volle geistige Leistungsfähigkeit oft erst am späten Vormittag. Wer dauerhaft gegen seinen eigenen Rhythmus lebt, leidet unter dem sogenannten sozialen Jetlag.\n[Moderator]: Kann man seine innere Uhr nicht einfach durch Disziplin umstellen?\n[Prof. Baumann]: Nur in sehr engen Grenzen. Natürlich hilft es, morgens viel Tageslicht zu tanken und abends grelles Bildschirmlicht zu reduzieren. Aber ein ausgeprägter Abendmensch wird auch nach Jahren des frühen Aufstehens nicht plötzlich ein glücklicher Frühaufsteher. Das ist keine Frage von Faulheit, sondern von Biologie.\n[Moderator]: Welche Folgen hat dieser chronische Schlafmangel?\n[Prof. Baumann]: Kurzfristig sinken Aufmerksamkeit und Reaktionsvermögen, was im Straßenverkehr und in Berufen mit hoher Verantwortung gefährlich werden kann. Langfristig erhöhen Schlafdefizite das Risiko für Herz-Kreislauf-Erkrankungen und Stoffwechselstörungen. Gleichzeitig zeigen Modellversuche an Schulen, dass schon ein um dreißig Minuten späterer Unterrichtsbeginn die Konzentration Jugendlicher messbar verbessert.\n[Moderator]: Und was können Unternehmen tun, um darauf Rücksicht zu nehmen?\n[Prof. Baumann]: Wo keine festen Kundenzeiten zwingend sind, wirken echte Gleitzeitmodelle Wunder. Wenn Frühtypen um sieben Uhr starten und Spättypen erst um zehn, sinken Krankheitstage und Fehlerquoten. Selbst in der Schichtarbeit lässt sich viel verbessern, indem Schichten vorwärts – also von früh über spät nach Nacht – rotieren statt rückwärts.",
+          "transcript": "[Moderator]: Lesen Sie jetzt die Aufgaben elf bis sechzehn.\n[Pause]: 45\n[Moderator]: Willkommen bei „Wissen heute“. Wir sprechen über innere Uhr und Arbeitszeiten. Zu Gast ist der Chronobiologe Professor Baumann. Herr Baumann, in vielen Betrieben gilt frühes Erscheinen noch immer als Zeichen besonderer Einsatzbereitschaft. Ist jemand, der um sieben Uhr schon am Schreibtisch sitzt, automatisch leistungsfähiger?\n[Prof. Baumann]: Das lässt sich so nicht sagen. Der Zeitpunkt allein verrät wenig über die Qualität der Arbeit. Menschen unterscheiden sich darin, wann sie leicht einschlafen, von selbst aufwachen und besonders aufmerksam sind. Diese Unterschiede haben auch eine biologische, teilweise genetische Grundlage. Gewohnheiten und Lichtverhältnisse spielen ebenfalls eine Rolle. Es wäre deshalb genauso falsch, jeden Rhythmus für unveränderlich zu halten, wie von allen Menschen dieselbe Anpassung zu erwarten.\n[Moderator]: In diesem Zusammenhang fällt oft der Ausdruck „sozialer Jetlag“. Bei einem Jetlag denke ich zunächst an einen Flug in eine andere Zeitzone. Was ist hier damit gemeint?\n[Prof. Baumann]: Gemeint ist die wiederkehrende Differenz zwischen biologischem Rhythmus und gesellschaftlich vorgegebenen Zeiten. Nehmen Sie jemanden, der an freien Tagen ohne Wecker erst später aufwacht, werktags aber sehr früh beginnen muss. Der Körper richtet sich nicht allein nach dem Dienstplan. Dass diese Person am Wochenende länger schläft, ist nicht automatisch die Ursache des Problems. Es kann auch zeigen, dass unter der Woche ein Schlafdefizit entstanden ist. Von gelegentlicher Müdigkeit nach einem langen Abend sollte man das unterscheiden.\n[Moderator]: Und was kann die einzelne Person tun, solange sie ihren Dienstplan nicht ändern kann?\n[Prof. Baumann]: Regelmäßige Zeiten und Tageslicht am Morgen können helfen. Ebenso lohnt sich die Frage, ob man sich abends unnötig lange starkem Licht aussetzt. Das sind Möglichkeiten, den Rhythmus zu unterstützen, keine Garantie für eine vollständige Umstellung. Wer dauerhaft sehr erschöpft ist, sollte das auch nicht einfach als mangelnde Disziplin abtun. Hinter solchen Beschwerden können unterschiedliche Ursachen stehen, die individuell geklärt werden müssen.\n[Moderator]: Bei Schulen wird ebenfalls über spätere Anfangszeiten diskutiert. Eltern wenden ein, dass Jugendliche dann vermutlich nur noch später ins Bett gehen. Wie aussagekräftig sind Versuche mit einem späteren Unterrichtsbeginn?\n[Prof. Baumann]: In einigen Modellversuchen wurden längere Schlafzeiten und bessere Aufmerksamkeit am Morgen beobachtet. Das ist ein Anlass, die Organisation zu überprüfen, aber noch kein Beleg dafür, dass jede Schule exakt dieselbe Startzeit braucht. Busverbindungen, Betreuung und Nachmittagsangebote müssen berücksichtigt werden. Besonders wichtig ist, nicht nur unmittelbar nach der Umstellung nachzufragen. Eine Veränderung kann anfangs Begeisterung auslösen, ohne langfristig denselben Effekt zu haben. Man sollte über längere Zeit beobachten und auch die Erfahrungen der Familien einbeziehen.\n[Moderator]: Stellen wir uns einen Betrieb vor, der flexible Anfangszeiten erproben möchte. Woran sollte er erkennen, ob der Versuch gelungen ist? Die Zahl der Krankmeldungen allein dürfte kaum reichen.\n[Prof. Baumann]: Genau. Man sollte vorher festlegen, was verbessert werden soll, beispielsweise Konzentration, verlässliche Übergaben und die Vereinbarkeit mit privaten Verpflichtungen. Danach lassen sich Arbeitsabläufe und Rückmeldungen vergleichen. Wenn gleichzeitig eine neue Software eingeführt wird, kann man jede Veränderung der Fehlerquote nicht einfach der Gleitzeit zuschreiben. Und Flexibilität ist wenig wert, wenn Beschäftigte offiziell später anfangen dürfen, aber wichtige Entscheidungen regelmäßig vorher fallen. Die informellen Regeln gehören also genauso auf den Prüfstand wie die schriftlichen.\n[Moderator]: Für eine Pflegekraft oder jemanden in der Produktion ist Gleitzeit oft keine realistische Möglichkeit. Bleibt dort nur, sich mit wechselnden Schichten abzufinden?\n[Prof. Baumann]: Auch dort gibt es Gestaltungsspielraum, allerdings keine einfache Lösung für alle. Häufig lässt sich ein vorwärts rotierender Plan, also von Früh- über Spät- zur Nachtschicht, leichter mit der inneren Uhr vereinbaren als die umgekehrte Richtung. Das bedeutet nicht, dass man die Rotation möglichst oft durchführen sollte. Ausreichende Erholung und rechtzeitig bekannte Pläne sind ebenso wichtig. Beschäftigte sollten an der Planung beteiligt werden; ihre gesundheitlichen und familiären Situationen können sich deutlich unterscheiden.\n[Moderator]: Es geht also um die Gestaltung konkreter Abläufe. Vielen Dank für das Gespräch.",
           "questions": [
-            { "n": 11, "question": "Wodurch wird die innere biologische Uhr laut Prof. Baumann hauptsächlich bestimmt?", "options": { "a": "Weitgehend durch genetische Veranlagung.", "b": "Ausschließlich durch die Ernährung im Kindesalter.", "c": "Durch den jeweiligen Beruf der Eltern." }, "answer": "a", "explanation": "a ist richtig: Er erklärt, unsere innere biologische Uhr sei weitgehend genetisch festgelegt." },
-            { "n": 12, "question": "Was versteht man laut Interview unter „sozialem Jetlag“?", "options": { "a": "Müdigkeit nach langen Interkontinentalflügen.", "b": "Dauerhaftes Leben gegen den eigenen biologischen Rhythmus.", "c": "Übermäßige Nutzung sozialer Netzwerke vor dem Schlafengehen." }, "answer": "b", "explanation": "b ist richtig: Wer dauerhaft gegen seinen eigenen Rhythmus lebt, leidet unter sozialem Jetlag." },
-            { "n": 13, "question": "Lässt sich ein ausgeprägter Abendmensch durch Disziplin dauerhaft zum Frühaufsteher machen?", "options": { "a": "Ja, innerhalb von zwei Wochen problemlos.", "b": "Nein, nur in sehr engen Grenzen – es ist eine Frage der Biologie.", "c": "Nur durch vollständigen Verzicht auf Kaffee." }, "answer": "b", "explanation": "b ist richtig: Umstellung gelingt nur in engen Grenzen; es ist Biologie, nicht Faulheit." },
-            { "n": 14, "question": "Was ergaben Modellversuche an Schulen?", "options": { "a": "Ein 30 Minuten späterer Unterrichtsbeginn verbessert die Konzentration messbar.", "b": "Jugendliche lernen um 7 Uhr morgens am effektivsten.", "c": "Späterer Unterrichtsbeginn führt zu mehr Fehlzeiten." }, "answer": "a", "explanation": "a ist richtig: Schon dreißig Minuten späterer Beginn verbessern die Konzentration Jugendlicher messbar." },
-            { "n": 15, "question": "Welchen Nutzen haben echte Gleitzeitmodelle in Unternehmen?", "options": { "a": "Sie senken Krankheitstage und Fehlerquoten.", "b": "Sie verkürzen die wöchentliche Arbeitszeit automatisch um fünf Stunden.", "c": "Sie machen sämtliche Teambesprechungen überflüssig." }, "answer": "a", "explanation": "a ist richtig: Wenn Früh- und Spättypen nach ihrem Rhythmus starten, sinken Krankheitstage und Fehlerquoten." },
-            { "n": 16, "question": "Wie sollten Schichten laut Prof. Baumann idealerweise rotieren?", "options": { "a": "Rückwärts von Nacht über spät nach früh.", "b": "Vorwärts von früh über spät nach Nacht.", "c": "Jeden Tag zufällig wechselnd." }, "answer": "b", "explanation": "b ist richtig: Er empfiehlt Vorwärtsrotation von früh über spät nach Nacht." }
+            {
+              "n": 11,
+              "question": "Wie beschreibt Professor Baumann Unterschiede im Tagesrhythmus?",
+              "options": {
+                "a": "Sie entstehen vorwiegend durch die Anforderungen des gewählten Berufs.",
+                "b": "Sie haben biologische Grundlagen, werden aber auch durch äußere Bedingungen beeinflusst.",
+                "c": "Sie bleiben unabhängig von Gewohnheiten und Lichtverhältnissen unverändert."
+              },
+              "answer": "b",
+              "explanation": "b: Er nennt biologische und teilweise genetische Grundlagen sowie Gewohnheiten und Licht. Weder eine beliebige Anpassbarkeit noch völlige Unveränderlichkeit wird behauptet."
+            },
+            {
+              "n": 12,
+              "question": "Was kennzeichnet den beschriebenen sozialen Jetlag?",
+              "options": {
+                "a": "Eine vorübergehende Verschiebung nach Reisen über mehrere Zeitzonen.",
+                "b": "Eine Schlafstörung, die hauptsächlich durch längeres Ausschlafen am Wochenende entsteht.",
+                "c": "Eine wiederkehrende Abweichung zwischen dem eigenen Rhythmus und vorgegebenen Zeiten."
+              },
+              "answer": "c",
+              "explanation": "c: Der Begriff bezeichnet die Differenz zwischen biologischem Rhythmus und gesellschaftlichen Zeiten. Längeres Ausschlafen kann eine Folge des Schlafdefizits sein, nicht automatisch dessen Ursache."
+            },
+            {
+              "n": 13,
+              "question": "Welche Bedeutung haben Tageslicht und regelmäßige Zeiten?",
+              "options": {
+                "a": "Sie können den Rhythmus unterstützen, gewährleisten aber keine vollständige Umstellung.",
+                "b": "Sie machen eine Änderung unpassender Dienstpläne in der Regel überflüssig.",
+                "c": "Sie zeigen zuverlässig, ob Erschöpfung auf fehlende Disziplin zurückgeht."
+              },
+              "answer": "a",
+              "explanation": "a: Die Maßnahmen können helfen, sind aber keine Garantie. Dauerhafte Erschöpfung soll nicht pauschal als mangelnde Disziplin bewertet werden."
+            },
+            {
+              "n": 14,
+              "question": "Was folgert der Gast aus Modellversuchen mit späterem Schulbeginn?",
+              "options": {
+                "a": "Alle Schulen sollten dieselbe spätere Anfangszeit übernehmen.",
+                "b": "Die Erfahrungen direkt nach der Umstellung reichen für eine Entscheidung aus.",
+                "c": "Die Ergebnisse sprechen für weitere Prüfung unter Berücksichtigung der örtlichen Organisation."
+              },
+              "answer": "c",
+              "explanation": "c: Die positiven Beobachtungen sind ein Anlass zur Prüfung. Baumann fordert längere Beobachtung und berücksichtigt Busverbindungen, Betreuung und Familien."
+            },
+            {
+              "n": 15,
+              "question": "Worauf kommt es bei einem betrieblichen Gleitzeitversuch an?",
+              "options": {
+                "a": "Vor allem darauf, jede Veränderung der Fehlerquote mit den neuen Zeiten zu erklären.",
+                "b": "Ziele vorher festzulegen und auch die tatsächlich gelebten Arbeitsregeln zu prüfen.",
+                "c": "Möglichst viele Entscheidungen schon vor dem Eintreffen später beginnender Beschäftigter zu treffen."
+              },
+              "answer": "b",
+              "explanation": "b: Ziele und Vergleichskriterien sollen vorher feststehen. Informelle Regeln müssen mitziehen; parallele Veränderungen wie neue Software erschweren einfache Ursache-Wirkungs-Schlüsse."
+            },
+            {
+              "n": 16,
+              "question": "Welche Empfehlung gibt Baumann zur Schichtplanung?",
+              "options": {
+                "a": "Eine Vorwärtsrotation mit ausreichender Erholung und frühzeitig bekannten Plänen verbinden.",
+                "b": "Vor allem möglichst häufig zwischen den Schichten wechseln, damit keine Gewöhnung entsteht.",
+                "c": "Die umgekehrte Rotation bevorzugen, wenn die Beschäftigten ihre Wünsche vorher mitteilen."
+              },
+              "answer": "a",
+              "explanation": "a: Genannt wird die Reihenfolge früh–spät–Nacht. Sie soll nicht möglichst häufig wechseln; Erholung, Planbarkeit und Beteiligung bleiben wichtig."
+            }
           ]
         }
-      ]
+      ],
+      "version": "v2"
     },
     {
       "family": "HV3",
       "part": 3,
       "title": "Hören Teil 3: Gespräch — Gemeinsames Wohnprojekt auf dem Land",
-      "playback": { "practice": 1, "mock": 1 },
+      "playback": {
+        "practice": 1,
+        "mock": 1
+      },
       "recordings": [
         {
           "id": "hv3-01",
           "mediaId": "goethe-zertifikat-b2.hv3.01.audio",
-          "mediaVersion": "v1",
+          "mediaVersion": "v2",
           "label": "Gespräch · Erfahrungen mit einem Mehrgenerationenhaus",
-          "transcript": "[Moderatorin]: Heute spreche ich mit Katja und Daniel, die vor zwei Jahren aus Berlin in ein Mehrgenerationen-Wohnprojekt auf einem ehemaligen Bauernhof in Brandenburg gezogen sind. Katja, was war für dich der wichtigste Beweggrund?\n[Katja]: Vor allem die Gemeinschaft im Alltag. In der Großstadt kannten wir zwar viele Leute, aber im Haus blieb jeder für sich. Hier teilen wir uns eine große Werkstatt, einen Gemüsegarten und helfen uns gegenseitig bei der Kinderbetreuung. Das entlastet enorm.\n[Daniel]: Mir war zusätzlich wichtig, dass wir energieautark leben können. Wir haben gemeinsam eine große Photovoltaikanlage und eine zentrale Hackschnitzelheizung finanziert – das hätte sich eine einzelne Familie niemals leisten können.\n[Moderatorin]: Klingt fast zu schön, um wahr zu sein. Gab es auch Konflikte?\n[Katja]: Oh ja, definitiv! Gerade im ersten Jahr haben wir stundenlang über scheinbare Kleinigkeiten diskutiert – etwa wie ordentlich der Gemeinschaftsraum abends hinterlassen werden muss. Inzwischen haben wir klare Zuständigkeiten und eine externe Moderatorin für unsere halbjährlichen Treffen.\n[Daniel]: Für mich war die größte Umstellung eigentlich der Arbeitsweg. Zweimal pro Woche pendle ich mit dem Regionalzug ins Büro nach Berlin. Wenn der Zug Verspätung hat, verliere ich schnell anderthalb Stunden. Zum Glück kann ich die anderen drei Tage im Homeoffice arbeiten.\n[Moderatorin]: Würdet ihr anderen Familien raten, einen ähnlichen Schritt zu wagen?\n[Katja]: Ja, aber man sollte unbedingt ein Jahr lang an den Planungstreffen teilnehmen, bevor man Geld investiert, damit man merkt, ob die Werte wirklich zusammenpassen.\n[Daniel]: Und man braucht ein realistisches finanzielles Polster für unerwartete Sanierungskosten – alte Bauernhöfe halten immer Überraschungen bereit!",
+          "transcript": "[Moderatorin]: Lesen Sie jetzt die Aufgaben siebzehn bis zweiundzwanzig.\n[Pause]: 45\n[Moderatorin]: Heute sind Katja und Daniel bei uns. Beide leben seit zwei Jahren in einem gemeinschaftlichen Wohnprojekt auf einem ehemaligen Bauernhof. Ich habe den Hof vor einigen Wochen besucht. Katja, was hat Sie ursprünglich an dem Projekt interessiert?\n[Katja]: Vor allem, dass Unterstützung im Alltag nicht jedes Mal wie eine große Gefälligkeit organisiert werden muss. Als unser Sohn krank war, konnte ich eine Nachbarin fragen, ob sie für uns mit einkauft. Umgekehrt betreue ich gelegentlich ihre Tochter. Wir führen darüber keine Stundenliste. Allerdings sprechen wir ausdrücklich darüber, was jemand leisten kann. Gemeinschaft funktioniert nicht, wenn man Hilfsbereitschaft stillschweigend voraussetzt.\n[Daniel]: Mich hat zunächst eher die praktische Seite überzeugt. Eine Werkstatt mit guten Geräten und eine größere Energieanlage waren gemeinsam finanzierbar. Allein hätten wir beides nicht in dieser Form verwirklichen können. Über Investitionen wollten wir nachvollziehbar entscheiden und uns nicht nur auf die Begeisterung verlassen.\n[Moderatorin]: Beim Besuch fiel mir auf, dass die technischen Informationen recht verständlich ausgehängt waren. Man konnte sehen, wann die Solaranlage viel Strom liefert und wann zusätzlich Energie gebraucht wird. Das fand ich ehrlicher als die Vorstellung, ein Hof könne sich an jedem Wintertag vollständig selbst versorgen.\n[Daniel]: Genau diese Vorstellung hatten wir anfangs teilweise selbst. Unsere Photovoltaikanlage und die gemeinsame Heizung reduzieren die Abhängigkeit, beseitigen sie aber nicht vollständig. Gerade im Winter kaufen wir weiterhin Strom zu. Der gemeinsame Betrieb lohnt sich für uns trotzdem. Man muss zwischen einem sinnvollen Fortschritt und einem unerreichbaren Ideal unterscheiden; sonst erscheint jedes verbleibende Problem sofort wie ein Scheitern.\n[Katja]: Bei der Planung haben wir an solchen technischen Fragen sehr lange gearbeitet. Wie wir alltägliche Konflikte lösen, haben wir dagegen unterschätzt. Im ersten Jahr ging viel Zeit für Diskussionen über den Gemeinschaftsraum verloren. Für die einen bedeutete „ordentlich“, dass alles sofort weggeräumt sein musste. Andere wollten ein unfertiges Spiel auch einmal bis zum nächsten Abend liegen lassen. Alle fanden ihre eigene Vorstellung selbstverständlich.\n[Moderatorin]: Wie sind Sie aus dieser Situation herausgekommen? Mehr Schilder mit Regeln helfen ja nur, wenn die Beteiligten sie überhaupt für sinnvoll halten.\n[Katja]: Zunächst haben wir eine externe Moderatorin eingeladen. Sie hat nicht entschieden, wer recht hat, sondern dafür gesorgt, dass die verschiedenen Bedürfnisse ausgesprochen wurden. Danach haben wir Zuständigkeiten und bestimmte Ruhezeiten vereinbart. Nicht jede Kleinigkeit braucht jetzt eine Vollversammlung. Die Regeln werden nach einer vereinbarten Frist überprüft, statt bei jedem Ärger sofort wieder grundsätzlich infrage gestellt zu werden.\n[Daniel]: Das hat einiges erleichtert. Meine größte persönliche Umstellung bleibt allerdings der Arbeitsweg. Zweimal pro Woche fahre ich nach Berlin. Ich hatte vor dem Umzug nur die Fahrzeit im Zug betrachtet, nicht den Weg zum Bahnhof und die Wartezeiten. An guten Tagen ist das gut planbar. Wenn eine Verbindung ausfällt, hilft mir die schöne Landschaft vor dem Fenster aber wenig.\n[Daniel]: Wir können einige Fahrten teilen, sind aber nicht ständig für andere verfügbar. Ich arbeite drei Tage zu Hause und plane die Bürotage möglichst lange im Voraus. Ohne diese Möglichkeit wäre der Umzug für mich wahrscheinlich nicht sinnvoll gewesen. Andere Mitglieder haben ganz andere Arbeitsbedingungen; deren Erfahrungen lassen sich nicht einfach auf meine Situation übertragen.\n[Katja]: Auch deshalb rate ich davon ab, nach einem einzigen Besuch sofort Geld zu investieren. Wir haben vor dem Kauf ein Jahr lang an Planungstreffen teilgenommen. Erst dabei wurde deutlich, wie wir mit Meinungsverschiedenheiten umgehen. Wichtig ist, ob man auch ein Nein akzeptiert. Man muss nicht in jedem Punkt übereinstimmen, aber die grundlegenden Erwartungen sollten offenliegen.\n[Daniel]: Und die Finanzierung braucht Reserven. Bei unserem Dach kamen Schäden zum Vorschein, die in der ersten Besichtigung nicht erkennbar gewesen waren. Wir hatten ein finanzielles Polster eingeplant, mussten aber trotzdem andere Arbeiten verschieben. Eine günstige Kaufsumme sagt wenig darüber aus, wie viel ein altes Gebäude später kostet. Ich würde vor allem dafür sorgen, dass unerwartete Ausgaben nicht gleich einzelne Haushalte überfordern.\n[Moderatorin]: Was würden Sie jemandem sagen, der gemeinschaftliches Wohnen attraktiv findet, aber noch zögert?\n[Katja]: Dass Zweifel kein schlechtes Zeichen sind. Es hilft, sie konkret zu formulieren. Brauche ich mehr Privatsphäre? Habe ich wenig Zeit für gemeinsame Aufgaben? Darüber kann man sprechen. Schwierig wird es erst, wenn man aus Angst, die gute Stimmung zu stören, gar nichts sagt.\n[Daniel]: Und man sollte sich nicht einreden, es gebe nur diese eine Gelegenheit. Für uns war es die richtige Entscheidung, aber kein Modell, das alle übernehmen müssten.\n[Moderatorin]: Ich würde Interessierten außerdem empfehlen, mit der Gruppe einen kurzen Probeaufenthalt zu vereinbaren. Ein paar gemeinsam verbrachte Tage vermitteln einen anderen Eindruck als ein Besuch zum Kaffee. Dabei sollte vorher geklärt sein, dass man sich anschließend ohne Rechtfertigungsdruck gegen den Einzug entscheiden darf. Vielen Dank für das Gespräch.",
           "questions": [
-            { "n": 17, "question": "Wer nennt die gegenseitige Hilfe bei der Kinderbetreuung als großen Vorteil?", "options": { "a": "Moderatorin", "b": "Katja", "c": "Daniel" }, "answer": "b", "explanation": "b (Katja): Sie betont die gemeinsame Werkstatt, den Garten und die gegenseitige Kinderbetreuung." },
-            { "n": 18, "question": "Wer hebt die gemeinsam finanzierte Photovoltaikanlage hervor?", "options": { "a": "Moderatorin", "b": "Katja", "c": "Daniel" }, "answer": "c", "explanation": "c (Daniel): Ihm war das energieautarke Leben mit Photovoltaik und Hackschnitzelheizung wichtig." },
-            { "n": 19, "question": "Wer berichtet von langen Diskussionen über Ordnung im Gemeinschaftsraum?", "options": { "a": "Moderatorin", "b": "Katja", "c": "Daniel" }, "answer": "b", "explanation": "b (Katja): Sie erzählt von den stundenlangen Diskussionen im ersten Jahr und der externen Moderatorin." },
-            { "n": 20, "question": "Wer pendelt zweimal pro Woche mit dem Regionalzug nach Berlin?", "options": { "a": "Moderatorin", "b": "Katja", "c": "Daniel" }, "answer": "c", "explanation": "c (Daniel): Er nennt den Arbeitsweg mit dem Regionalzug als größte Umstellung." },
-            { "n": 21, "question": "Wer rät dazu, vor einer Investition ein Jahr lang an Planungstreffen teilzunehmen?", "options": { "a": "Moderatorin", "b": "Katja", "c": "Daniel" }, "answer": "b", "explanation": "b (Katja): Sie empfiehlt, ein Jahr lang mitzuplanen, um die gemeinsamen Werte zu prüfen." },
-            { "n": 22, "question": "Wer warnt vor unerwarteten Sanierungskosten bei alten Gebäuden?", "options": { "a": "Moderatorin", "b": "Katja", "c": "Daniel" }, "answer": "c", "explanation": "c (Daniel): Er rät zu einem finanziellen Polster für unerwartete Sanierungskosten." }
+            {
+              "n": 17,
+              "question": "Wer betont, dass gegenseitige Hilfe ohne genaue Stundenabrechnung trotzdem klare Grenzen braucht?",
+              "options": {
+                "a": "Moderatorin",
+                "b": "Katja",
+                "c": "Daniel"
+              },
+              "answer": "b",
+              "explanation": "b: Katja beschreibt Einkaufshilfe und Kinderbetreuung ohne Stundenliste, warnt aber davor, Hilfsbereitschaft einfach vorauszusetzen."
+            },
+            {
+              "n": 18,
+              "question": "Wer bewertet die offen dargestellten Grenzen der Energieversorgung nach einem Besuch positiv?",
+              "options": {
+                "a": "Moderatorin",
+                "b": "Katja",
+                "c": "Daniel"
+              },
+              "answer": "a",
+              "explanation": "a: Die Moderatorin berichtet vom Aushang und findet die transparenten Angaben ehrlicher als die Vorstellung vollständiger Selbstversorgung an jedem Wintertag."
+            },
+            {
+              "n": 19,
+              "question": "Wer hat bei der Planung des Arbeitswegs zunächst Wege- und Wartezeiten unterschätzt?",
+              "options": {
+                "a": "Moderatorin",
+                "b": "Katja",
+                "c": "Daniel"
+              },
+              "answer": "c",
+              "explanation": "c: Daniel hatte nur die Fahrzeit im Zug betrachtet und spricht anschließend über Bahnhofszugang, Wartezeiten und Zugausfälle."
+            },
+            {
+              "n": 20,
+              "question": "Wer empfiehlt eine längere Beteiligung an Planungstreffen, um den Umgang mit Konflikten kennenzulernen?",
+              "options": {
+                "a": "Moderatorin",
+                "b": "Katja",
+                "c": "Daniel"
+              },
+              "answer": "b",
+              "explanation": "b: Katja berichtet von einem Jahr gemeinsamer Planung vor dem Kauf und betont den Umgang mit unterschiedlichen Erwartungen."
+            },
+            {
+              "n": 21,
+              "question": "Wer nennt unerwartete Gebäudeschäden als Grund für finanzielle Reserven?",
+              "options": {
+                "a": "Moderatorin",
+                "b": "Katja",
+                "c": "Daniel"
+              },
+              "answer": "c",
+              "explanation": "c: Daniel erzählt von erst später erkannten Dachschäden und erklärt, warum die Kaufsumme allein keine verlässliche Gesamtkostenplanung erlaubt."
+            },
+            {
+              "n": 22,
+              "question": "Wer schlägt vor, vor einer Entscheidung einige Tage probeweise mit der Gruppe zu verbringen?",
+              "options": {
+                "a": "Moderatorin",
+                "b": "Katja",
+                "c": "Daniel"
+              },
+              "answer": "a",
+              "explanation": "a: Am Ende empfiehlt die Moderatorin einen kurzen Probeaufenthalt und die ausdrückliche Freiheit, sich danach gegen den Einzug zu entscheiden."
+            }
           ]
         }
-      ]
+      ],
+      "version": "v2"
     },
     {
       "family": "HV4",
       "part": 4,
       "title": "Hören Teil 4: Vortrag — Die Geschichte und Zukunft des Übersetzens",
-      "playback": { "practice": 1, "mock": 2 },
+      "playback": {
+        "practice": 1,
+        "mock": 2
+      },
       "recordings": [
         {
           "id": "hv4-01",
           "mediaId": "goethe-zertifikat-b2.hv4.01.audio",
-          "mediaVersion": "v1",
+          "mediaVersion": "v2",
           "label": "Vortrag · Maschinelle Übersetzung & menschliche Sprachmittlung",
-          "transcript": "[Vortragende]: Guten Abend, meine Damen und Herren! Ich freue mich sehr, heute über ein Thema zu sprechen, das unseren Beruf in den letzten zehn Jahren grundlegend verändert hat: das Verhältnis zwischen maschineller Übersetzung und menschlicher Sprachmittlung.\n\nNoch vor zwanzig Jahren lieferten Übersetzungsprogramme oft unfreiwillig komische Ergebnisse, weil sie Wörter nahezu isoliert übertrugen. Mit der Einführung neuronaler Netze hat sich die Qualität dramatisch verbessert. Für einfache Gebrauchsanweisungen, schnelle E-Mails oder das grobe Verstehen fremdsprachiger Nachrichten sind diese Werkzeuge heute eine enorme Erleichterung.\n\nDennoch wäre es ein schwerer Irrtum zu glauben, dass menschliche Übersetzerinnen und Übersetzer bald überflüssig werden. Warum? Weil Sprache weit mehr ist als ein Austausch von Vokabeln. In juristischen Verträgen kann ein einziges ungenau gewähltes Verb schwerwiegende Haftungsfolgen auslösen. Und in der Literatur, im Marketing oder in der Diplomatie kommt es auf Zwischentöne, kulturelle Anspielungen und Ironie an – Bereiche, in denen Maschinen noch immer häufig danebenliegen.\n\nBesonders deutlich wird das Phänomen beim sogenannten Post-Editing: Viele Fachübersetzerinnen arbeiten heute nicht mehr bei null, sondern prüfen, korrigieren und verfeinern maschinelle Rohfassungen. Das beschleunigt zwar den Prozess, verlangt aber höchste Konzentration, weil flüssig klingende Maschinenfehler viel schwerer zu entdecken sind als offensichtlich holprige Sätze.\n\nDeshalb verändert sich auch die Ausbildung an den Hochschulen. Neben hervorragenden Sprachkenntnissen gewinnen Fächer wie Terminologiemanagement, interkulturelle Beratung und kritische Qualitätsprüfung stark an Bedeutung. Mein Fazit für heute Abend lautet daher: Die Technik nimmt uns Routinearbeit ab, aber die Verantwortung für Bedeutung, Tonfall und Verlässlichkeit bleibt eine zutiefst menschliche Aufgabe. Vielen Dank für Ihre Aufmerksamkeit!",
+          "transcript": "[Vortragende]: Lesen Sie jetzt die Aufgaben dreiundzwanzig bis dreißig.\n[Pause]: 45\n[Vortragende]: Guten Abend und herzlich willkommen. Braucht man noch Übersetzerinnen und Übersetzer, wenn ein Klick genügt, um sofort eine flüssig klingende deutsche Textfassung zu erhalten? Verglichen mit den oft holprigen Ergebnissen früherer Programme ist das ein erheblicher Fortschritt. Trotzdem lohnt es sich, genauer zu betrachten, welche Aufgabe tatsächlich gelöst wurde und welche Verantwortung weiterhin bei Menschen liegt.\n[Vortragende]: Zunächst ein Blick zurück. Viele ältere Systeme arbeiteten mit festen Regeln und begrenzten sprachlichen Zusammenhängen. Sie konnten ein Wort passend übersetzen und dennoch den Sinn eines Satzes verfehlen. Moderne Systeme berücksichtigen wesentlich größere Textzusammenhänge und erzeugen häufig Formulierungen, die selbstverständlich wirken. Dieser Gewinn an sprachlicher Oberfläche ist wichtig. Er darf aber nicht mit einer Garantie für sachliche Richtigkeit verwechselt werden. Gerade ein unauffälliger Satz kann einen Fehler enthalten, den eine offensichtlich misslungene Formulierung sofort sichtbar gemacht hätte.\n[Vortragende]: Im Alltag sind solche Werkzeuge ausgesprochen nützlich. Wer wissen möchte, ob ein Zeitungsartikel für die eigene Recherche interessant ist, braucht zunächst vielleicht nur einen Überblick. Wie sorgfältig das Ergebnis geprüft werden muss, hängt jedoch vom Zweck ab. Ein vorläufiger Überblick für mich selbst stellt andere Anforderungen als ein Text, auf den sich viele Menschen verlassen sollen.\n[Vortragende]: Stellen wir uns einen Vertrag vor. Im Original wird festgelegt, dass eine Leistung unter bestimmten Voraussetzungen erbracht werden muss. Wenn aus dieser Verpflichtung in der Übersetzung lediglich eine Möglichkeit wird, kann der Satz völlig korrektes Deutsch enthalten und trotzdem eine andere Vereinbarung ausdrücken. Wer nur auf Rechtschreibung und Stil achtet, würde das Problem womöglich übersehen. Hier müssen Bedeutung, Bezug und sprachliche Stärke der Aussage mit dem Original verglichen werden. Das ist etwas anderes, als einem flüssigen Text nachträglich einen etwas eleganteren Ton zu geben.\n[Vortragende]: Bei Werbung oder Literatur treten andere Schwierigkeiten auf. Eine wörtlich passende Formulierung kann in einer anderen kulturellen Umgebung unhöflich, unfreiwillig komisch oder einfach bedeutungslos wirken. Ein Wortspiel lässt sich manchmal überhaupt nicht mit denselben Wörtern erhalten. Dann muss entschieden werden, welche Wirkung wichtiger ist und welche Veränderung vertretbar wäre. Fachliche Erfahrung hilft, Alternativen zu begründen und mit Auftraggebenden zu besprechen.\n[Vortragende]: In vielen Büros entsteht heute zunächst eine maschinelle Rohfassung. Übersetzerinnen und Übersetzer prüfen und überarbeiten sie anschließend. Dieser Arbeitsschritt wird häufig Post-Editing genannt. Dabei geht es nicht darum, jede Formulierung aus Prinzip zu ändern. Ein brauchbarer Satz darf stehen bleiben. Die Aufmerksamkeit richtet sich vielmehr auf ausgelassene Informationen, falsche Bezüge, unpassende Fachbegriffe und Verschiebungen im Ton.\n[Vortragende]: Besonders tückisch ist die Versuchung, einen überzeugend klingenden Text nur noch zu überfliegen. In einem längeren Bericht kann beispielsweise ein Fachbegriff zunächst korrekt verwendet werden und später mit einem ähnlichen, aber nicht gleichbedeutenden Ausdruck erscheinen. Wer das Original nicht danebenlegt, nimmt möglicherweise nur stilistische Abwechslung wahr. Deshalb braucht die Prüfung ein klares Verfahren. Fachbegriffe werden abgeglichen, Zahlen kontrolliert und unklare Stellen gekennzeichnet. Unter Zeitdruck ist es sinnvoller, eine offene Frage sichtbar zu lassen, als mit einer scheinbar sicheren Formulierung eine Unsicherheit zu verdecken.\n[Vortragende]: Daraus folgt auch etwas für die Ausbildung. Sprachkenntnisse bleiben die Grundlage; ohne sie lässt sich die Qualität einer Rohfassung kaum beurteilen. Hinzu kommen der Umgang mit Fachwortsammlungen, die Recherche in verlässlichen Quellen und die Fähigkeit, den Verwendungszweck eines Textes zu klären. Technikkenntnis und sprachliche Urteilskraft ergänzen sich; keine kann die andere ersetzen.\n[Vortragende]: Auftraggebende können zu dieser Qualität beitragen. Ein kurzer Hinweis auf die Zielgruppe und eine Sammlung bereits festgelegter Begriffe sparen häufig mehr Arbeit als die Bitte, der Text solle einfach „professionell“ klingen. Ebenso wichtig ist eine realistische Frist für Rückfragen. Wenn eine Organisation eine maschinelle Übersetzung als endgültige Fassung veröffentlicht, hat sie damit eine Entscheidung getroffen. Die Verantwortung verschwindet nicht dadurch, dass ein Programm am Anfang der Arbeitskette stand. Es muss erkennbar sein, wer für die Verwendung zuständig ist und wer offene Punkte klären kann.\n[Vortragende]: Mein Fazit lautet daher: Maschinelle Übersetzung erweitert unsere Möglichkeiten, ersetzt aber nicht die Frage nach dem richtigen Maßstab. Ob ein Text für seinen Zweck verlässlich ist, muss weiterhin beurteilt werden. Unser Beruf verändert sich: weniger vorhersehbare Formulierungen, mehr Aufmerksamkeit für Bedeutung, Verantwortung und kulturelles Verständnis. Vielen Dank für Ihre Aufmerksamkeit.",
           "questions": [
-            { "n": 23, "question": "Warum lieferten frühe Übersetzungsprogramme oft komische Ergebnisse?", "options": { "a": "Weil sie Wörter weitgehend isoliert übersetzten.", "b": "Weil sie nur für zwei Sprachen programmiert waren.", "c": "Weil sie keine Großbuchstaben kannten." }, "answer": "a", "explanation": "a ist richtig: Vor zwanzig Jahren übertrugen Programme Wörter nahezu isoliert." },
-            { "n": 24, "question": "Wofür eignen sich neuronale Übersetzungswerkzeuge laut Vortrag besonders gut?", "options": { "a": "Für komplexe internationale Gerichtsverträge ohne Prüfung.", "b": "Für einfache Gebrauchsanweisungen und schnelles Textverständnis.", "c": "Für ironische Gedichte und Wortspiele." }, "answer": "b", "explanation": "b ist richtig: Sie sind eine Erleichterung für Gebrauchsanweisungen, schnelle E-Mails und grobes Verstehen." },
-            { "n": 25, "question": "Welches Risiko nennt die Vortragende bei juristischen Verträgen?", "options": { "a": "Dass ein einziges ungenaues Verb ernste Haftungsfolgen haben kann.", "b": "Dass die Dokumente zu lang werden.", "c": "Dass Maschinen keine Zahlen übersetzen können." }, "answer": "a", "explanation": "a ist richtig: Ein einziges ungenau gewähltes Verb kann schwerwiegende Haftungsfolgen auslösen." },
-            { "n": 26, "question": "Wo stoßen Maschinen laut Vortrag weiterhin häufig an Grenzen?", "options": { "a": "Bei einfachen Datumsangaben.", "b": "Bei Zwischentönen, kulturellen Anspielungen und Ironie.", "c": "Bei technischen Produktlisten." }, "answer": "b", "explanation": "b ist richtig: Literatur, Marketing und Diplomatie erfordern Gespür für Zwischentöne, Anspielungen und Ironie." },
-            { "n": 27, "question": "Was bedeutet „Post-Editing“ im Berufsalltag von Übersetzern?", "options": { "a": "Das nachträgliche Drucken von Büchern.", "b": "Das Prüfen, Korrigieren und Verfeinern maschineller Rohfassungen.", "c": "Das vollständige Verbot von Software im Büro." }, "answer": "b", "explanation": "b ist richtig: Fachübersetzerinnen prüfen und verfeinern maschinelle Rohfassungen." },
-            { "n": 28, "question": "Warum erfordert Post-Editing besonders hohe Konzentration?", "options": { "a": "Weil flüssig klingende Maschinenfehler schwer zu entdecken sind.", "b": "Weil man dabei laut vorlesen muss.", "c": "Weil die Texte immer handschriftlich vorliegen." }, "answer": "a", "explanation": "a ist richtig: Flüssig klingende Fehler fallen viel weniger auf als offensichtlich holprige Sätze." },
-            { "n": 29, "question": "Welche Kompetenzen werden in der Hochschulausbildung immer wichtiger?", "options": { "a": "Handschriftliches Stenografieren.", "b": "Terminologiemanagement, interkulturelle Beratung und Qualitätsprüfung.", "c": "Ausschließlich das Auswendiglernen von Wörterbüchern." }, "answer": "b", "explanation": "b ist richtig: Genau diese drei Bereiche nennt die Vortragende ausdrücklich." },
-            { "n": 30, "question": "Wie lautet das zentrale Fazit des Vortrags?", "options": { "a": "Maschinen werden bald alle Sprachberufe vollständig ersetzen.", "b": "Technik übernimmt Routine, aber Verantwortung für Bedeutung und Tonfall bleibt menschlich.", "c": "Maschinelle Übersetzung sollte im Berufsleben verboten werden." }, "answer": "b", "explanation": "b ist richtig: Im Schlusssatz betont sie, die Verantwortung für Bedeutung, Tonfall und Verlässlichkeit bleibe menschlich." }
+            {
+              "n": 23,
+              "question": "Worin sieht die Vortragende einen wichtigen Fortschritt gegenüber älteren Übersetzungsprogrammen?",
+              "options": {
+                "a": "Moderne Programme können auf einen Vergleich mit dem Original verzichten.",
+                "b": "Moderne Programme prüfen gleichzeitig die sachliche Richtigkeit einer Aussage.",
+                "c": "Moderne Programme berücksichtigen größere Zusammenhänge und formulieren häufig flüssiger."
+              },
+              "answer": "c",
+              "explanation": "c: Die größeren Textzusammenhänge und flüssigeren Formulierungen werden als Fortschritt beschrieben. Daraus folgt ausdrücklich keine Garantie für sachliche Richtigkeit."
+            },
+            {
+              "n": 24,
+              "question": "Was entscheidet laut Vortrag über den nötigen Prüfaufwand?",
+              "options": {
+                "a": "Der konkrete Verwendungszweck der Übersetzung.",
+                "b": "In erster Linie die Länge des Ausgangstextes.",
+                "c": "Ob die Übersetzung auf den ersten Blick professionell wirkt."
+              },
+              "answer": "a",
+              "explanation": "a: Ein persönlicher Überblick stellt andere Anforderungen als eine Fassung, auf die sich viele Menschen verlassen. Flüssiger Stil allein reicht als Maßstab nicht."
+            },
+            {
+              "n": 25,
+              "question": "Welche Gefahr veranschaulicht das Vertragsbeispiel?",
+              "options": {
+                "a": "Eine stilistisch unbeholfene Formulierung kann die Rechtschreibung verändern.",
+                "b": "Eine sprachlich korrekte Übersetzung kann den verbindlichen Charakter einer Aussage verändern.",
+                "c": "Eine zusätzliche Erklärung macht einen Vertrag zwangsläufig unverständlich."
+              },
+              "answer": "b",
+              "explanation": "b: Im Beispiel wird aus einer Verpflichtung eine Möglichkeit. Der Satz kann korrektes Deutsch sein und dennoch einen anderen Inhalt ausdrücken."
+            },
+            {
+              "n": 26,
+              "question": "Was kann bei kulturellen Anspielungen und Wortspielen nötig werden?",
+              "options": {
+                "a": "Eine begründete Entscheidung darüber, welche Wirkung erhalten werden soll.",
+                "b": "Eine möglichst genaue Beibehaltung jedes einzelnen Wortes.",
+                "c": "Der Verzicht auf Rückfragen, damit die erste Fassung einheitlich bleibt."
+              },
+              "answer": "a",
+              "explanation": "a: Wirkung und vertretbare Veränderungen müssen abgewogen und gegebenenfalls mit Auftraggebenden besprochen werden. Worttreue allein kann unpassende Ergebnisse erzeugen."
+            },
+            {
+              "n": 27,
+              "question": "Was gehört zum beschriebenen Post-Editing?",
+              "options": {
+                "a": "Sämtliche maschinellen Formulierungen durch selbst geschriebene Sätze ersetzen.",
+                "b": "Vor allem den Stil glätten, ohne die Ausgangsfassung erneut heranzuziehen.",
+                "c": "Eine Rohfassung gezielt auf inhaltliche und sprachliche Probleme prüfen."
+              },
+              "answer": "c",
+              "explanation": "c: Brauchbare Sätze dürfen stehen bleiben. Geprüft werden unter anderem Auslassungen, Bezüge, Fachbegriffe und Ton; der Ausgangstext bleibt wichtig."
+            },
+            {
+              "n": 28,
+              "question": "Warum kann eine überzeugend klingende Rohfassung besonders problematisch sein?",
+              "options": {
+                "a": "Weil sie notwendigerweise mehr Fachbegriffe enthält als das Original.",
+                "b": "Weil flüssige Sprache dazu verleiten kann, Bedeutungsfehler zu übersehen.",
+                "c": "Weil sich ihre Zahlen nicht mehr mit dem Original vergleichen lassen."
+              },
+              "answer": "b",
+              "explanation": "b: Beim bloßen Überfliegen kann ein falscher Fachbegriff wie stilistische Abwechslung wirken. Deshalb sind systematischer Vergleich und Kontrollen nötig."
+            },
+            {
+              "n": 29,
+              "question": "Welche Ausbildung hält die Vortragende für sinnvoll?",
+              "options": {
+                "a": "Viele Programme beherrschen und die sprachliche Prüfung möglichst automatisieren.",
+                "b": "Sprachliche Sicherheit ausbauen und technische Verfahren weitgehend anderen überlassen.",
+                "c": "Sprachliche Urteilskraft mit Recherche, Terminologiearbeit und Werkzeugkenntnis verbinden."
+              },
+              "answer": "c",
+              "explanation": "c: Sprachkenntnisse bleiben die Grundlage und werden durch Recherche, Fachwortsammlungen sowie reflektierten Technikeinsatz ergänzt."
+            },
+            {
+              "n": 30,
+              "question": "Welche Verantwortung haben Auftraggebende?",
+              "options": {
+                "a": "Sie müssen vor allem eine allgemeine Stilvorgabe liefern; die übrige Verantwortung trägt die Software.",
+                "b": "Sie sollten Zweck und Begriffe klären sowie Zuständigkeiten für Rückfragen und Verwendung festlegen.",
+                "c": "Sie sollten Rückfragen möglichst vermeiden, damit die Rohfassung schneller veröffentlicht werden kann."
+              },
+              "answer": "b",
+              "explanation": "b: Zielgruppe, festgelegte Begriffe, realistische Fristen und erkennbare Zuständigkeiten tragen zur Qualität bei. Die Verantwortung verschwindet durch den Programmeinsatz nicht."
+            }
           ]
         }
-      ]
+      ],
+      "version": "v2"
     }
   ]
 }

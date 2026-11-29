@@ -96,14 +96,14 @@
     ]
   },
   "release": {
-    "version": "v3",
+    "version": "v5",
     "state": "internal",
     "resumeBlockedReleases": []
   },
   "forms": [
     {
       "id": "goethe-zertifikat-b2.reading.original01",
-      "version": "v2",
+      "version": "v3",
       "title": "Lesen (Teil 1–5) — Originalübung (interner Entwurf)",
       "scope": "section",
       "sections": [
@@ -121,25 +121,25 @@
         },
         {
           "setId": "goethe-zertifikat-b2.lv2.original01",
-          "version": "v1",
+          "version": "v2",
           "interaction": "gap_bank",
           "itemCount": 6
         },
         {
           "setId": "goethe-zertifikat-b2.lv3.original01",
-          "version": "v1",
+          "version": "v2",
           "interaction": "single_choice",
           "itemCount": 6
         },
         {
           "setId": "goethe-zertifikat-b2.lv4.original01",
-          "version": "v2",
+          "version": "v3",
           "interaction": "matching_headlines",
           "itemCount": 6
         },
         {
           "setId": "goethe-zertifikat-b2.lv5.original01",
-          "version": "v2",
+          "version": "v3",
           "interaction": "matching_headlines",
           "itemCount": 3
         }
@@ -147,7 +147,7 @@
     },
     {
       "id": "goethe-zertifikat-b2.writing.original01",
-      "version": "v2",
+      "version": "v3",
       "title": "Schreiben — Originalübung (interner Entwurf)",
       "scope": "section",
       "sections": [
@@ -162,13 +162,13 @@
           "id": "task1",
           "section": "SA",
           "taskId": "goethe-zertifikat-b2.writing.original01.a",
-          "taskVersion": "v1"
+          "taskVersion": "v2"
         },
         {
           "id": "task2",
           "section": "SA",
           "taskId": "goethe-zertifikat-b2.writing.original01.b",
-          "taskVersion": "v1"
+          "taskVersion": "v2"
         }
       ]
     }
@@ -307,7 +307,7 @@
     },
     {
       "setId": "goethe-zertifikat-b2.lv2.original01",
-      "version": "v1",
+      "version": "v2",
       "examId": "goethe-zertifikat-b2",
       "family": "LV2",
       "section": "LV",
@@ -320,35 +320,35 @@
         "bank": [
           {
             "id": "a",
-            "word": "Doch in den vergangenen zehn Jahren hat sich gezeigt, dass diese Klassiker den veränderten Bedingungen kaum noch gewachsen sind."
-          },
-          {
-            "id": "b",
             "word": "Dazu zählen unter anderem die Silberlinde, die Hopfenbuche oder bestimmte Eichenarten aus Südosteuropa."
           },
           {
-            "id": "c",
-            "word": "Oft steht einem Stadtbaum nur eine winzige Erdgrube zur Verfügung, aus der das Wasser sofort in die Kanalisation abfließt."
-          },
-          {
-            "id": "d",
+            "id": "b",
             "word": "Neben den städtischen Betrieben engagieren sich vielerorts auch Anwohnerinnen und Anwohner als Baumpaten."
           },
           {
-            "id": "e",
-            "word": "Nicht jede hitzeresistente Art aus fernen Regionen fügt sich problemlos in die heimische Tierwelt ein."
+            "id": "c",
+            "word": "Für Privatgärten empfehlen die Fachleute dagegen vor allem, bei der Auswahl auf die spätere Höhe der Baumkrone zu achten."
           },
           {
-            "id": "f",
+            "id": "d",
+            "word": "Doch in den vergangenen zehn Jahren hat sich gezeigt, dass diese Klassiker den veränderten Bedingungen kaum noch gewachsen sind."
+          },
+          {
+            "id": "e",
             "word": "Trotz der hohen Investitionskosten sind sich Stadtplaner einig, dass sich jeder gepflanzte Baum langfristig auszahlt."
           },
           {
+            "id": "f",
+            "word": "Bei der Gestaltung neuer Plätze spielt außerdem die Farbe der Pflastersteine eine zunehmend wichtige Rolle."
+          },
+          {
             "id": "g",
-            "word": "Aus diesem Grund wurden in fast allen Innenstädten sämtliche Parkanlagen vollständig geschlossen."
+            "word": "Oft steht einem Stadtbaum nur eine winzige Erdgrube zur Verfügung, aus der das Wasser sofort in die Kanalisation abfließt."
           },
           {
             "id": "h",
-            "word": "Zudem verlangen die meisten Versicherungen neuerdings eine wöchentliche Bodenprobe jedes einzelnen Privatgartens."
+            "word": "Nicht jede hitzeresistente Art aus fernen Regionen fügt sich problemlos in die heimische Tierwelt ein."
           }
         ],
         "gaps": [
@@ -373,20 +373,20 @@
         ]
       },
       "answers": {
-        "1": "a",
-        "2": "b",
-        "3": "c",
-        "4": "d",
-        "5": "e",
-        "6": "f"
+        "1": "d",
+        "2": "a",
+        "3": "g",
+        "4": "b",
+        "5": "h",
+        "6": "e"
       },
       "explanations": {
-        "1": "a passt: „diese Klassiker“ greift Linden, Ahorne und Kastanien auf und leitet zu den Trockenperioden über.",
-        "2": "b passt: „Dazu zählen“ nennt konkrete Beispiele für die im Vorsatz erwähnten widerstandsfähigeren Alternativen.",
-        "3": "c passt: Erläutert das Problem des kleinen Wurzelraums und begründet die im Folgesatz genannten Baumrigolen.",
-        "4": "d passt: Führt die Baumpaten ein, die im nächsten Satz mit Gießkannen ausrücken.",
-        "5": "e passt: Konkretisiert die ökologische Prüfung im Hinblick auf die heimische Tierwelt.",
-        "6": "f passt: Schließt den Text ab und wird durch „Denn ein ausgewachsener Schattenbaum …“ direkt begründet."
+        "1": "d passt: „diese Klassiker“ greift Linden, Ahorne und Kastanien auf und leitet zu den Trockenperioden über.",
+        "2": "a passt: „Dazu zählen“ nennt konkrete Beispiele für die im Vorsatz erwähnten widerstandsfähigeren Alternativen.",
+        "3": "g passt: Erläutert das Problem des kleinen Wurzelraums und begründet die im Folgesatz genannten Baumrigolen.",
+        "4": "b passt: Führt die Baumpaten ein, die im nächsten Satz mit Gießkannen ausrücken.",
+        "5": "h passt: Konkretisiert die ökologische Prüfung im Hinblick auf die heimische Tierwelt.",
+        "6": "e passt: Schließt den Text ab und wird durch „Denn ein ausgewachsener Schattenbaum …“ direkt begründet."
       },
       "reviewStatus": "unreviewed",
       "rightsStatus": "generated",
@@ -394,7 +394,7 @@
     },
     {
       "setId": "goethe-zertifikat-b2.lv3.original01",
-      "version": "v1",
+      "version": "v2",
       "examId": "goethe-zertifikat-b2",
       "family": "LV3",
       "section": "LV",
@@ -409,73 +409,73 @@
             "n": 1,
             "question": "Was war ursprünglich ein Ziel offener Bürolandschaften?",
             "options": {
-              "a": "Die Zusammenarbeit zu erleichtern und Raumkosten zu senken.",
-              "b": "Mitarbeitende vollständig voneinander abzuschirmen.",
-              "c": "Telefonate am Arbeitsplatz komplett zu verbieten."
+              "a": "Den Beschäftigten unterschiedliche tägliche Anfangszeiten zu ermöglichen.",
+              "b": "Den Anteil individuell und ungestört bearbeiteter Aufgaben zu erhöhen.",
+              "c": "Die Zusammenarbeit zu fördern und die benötigte Bürofläche zu reduzieren."
             }
           },
           {
             "n": 2,
             "question": "Warum stören Telefongespräche am Nachbartisch stärker als gleichmäßiges Lüftungsrauschen?",
             "options": {
-              "a": "Weil sie immer lauter als jede Lüftung sind.",
-              "b": "Weil das Gehirn verständliche Sprache automatisch mitverarbeitet.",
-              "c": "Weil Lüftungsgeräusche nur nachts auftreten."
+              "a": "Weil das Sprachzentrum verständliche Äußerungen auch ohne bewusste Absicht verarbeitet.",
+              "b": "Weil wechselnde Stimmen im Text ausschließlich als Problem ihrer Lautstärke beschrieben werden.",
+              "c": "Weil die Beschäftigten auf jedes mitgehörte Gespräch beruflich reagieren müssen."
             }
           },
           {
             "n": 3,
             "question": "Was zeigten Experimente zur Arbeitsleistung?",
             "options": {
-              "a": "In akustisch abgeschirmten Räumen machten Teilnehmende weniger Fehler.",
-              "b": "Lärm hatte keinerlei Einfluss auf Lese- und Rechenaufgaben.",
-              "c": "Offene Hallen führten zu deutlich schnelleren Ergebnissen."
+              "a": "Die Teilnehmenden erledigten dieselben Aufgaben in offenen Räumen schneller.",
+              "b": "Bei anspruchsvollen Aufgaben traten in abgeschirmten Räumen weniger Fehler auf.",
+              "c": "Die Leistung verbesserte sich unabhängig von der Raumgestaltung durch Kopfhörer."
             }
           },
           {
             "n": 4,
             "question": "Wie bewerten Arbeitspsychologen geräuschunterdrückende Kopfhörer?",
             "options": {
-              "a": "Als ideale und vollständig ausreichende Dauerlösung.",
-              "b": "Als Notlösung, die eine gute Raumplanung nicht ersetzt.",
-              "c": "Als gesundheitsschädlich für das Gehör."
+              "a": "Als begrenzte Hilfe, die eine durchdachte Gestaltung des Arbeitsplatzes nicht ersetzt.",
+              "b": "Als dauerhafte Lösung, mit der sich weitere räumliche Veränderungen vermeiden lassen.",
+              "c": "Als Maßnahme, die vor allem den fachlichen Austausch im gesamten Team verbessert."
             }
           },
           {
             "n": 5,
             "question": "Was kennzeichnet das im letzten Absatz beschriebene Zonierungskonzept?",
             "options": {
-              "a": "Einzelbüros für alle ohne gemeinsame Treffpunkte.",
-              "b": "Getrennte Bereiche wie Telefonboxen und klare Ruhezonen.",
-              "c": "Die Abschaffung aller Besprechungsräume."
+              "a": "Alle Beschäftigten wechseln regelmäßig den Platz, ohne dass die Bereiche unterschiedliche Funktionen haben.",
+              "b": "Das Team arbeitet abwechselnd zu Hause, damit weniger Personen gleichzeitig im Büro sind.",
+              "c": "Verschiedene Tätigkeiten erhalten passende Bereiche, etwa Telefonboxen und Ruhezonen."
             }
           },
           {
             "n": 6,
             "question": "Welche Rolle spielen gemeinsame Teamvereinbarungen?",
             "options": {
-              "a": "Sie regeln, wo spontane Gespräche stattfinden, und schützen so die Konzentration.",
-              "b": "Sie legen die genauen Arbeitszeiten jeder Person fest.",
-              "c": "Sie ersetzen bauliche Maßnahmen wie schallschluckende Paneele vollständig."
+              "a": "Sie ersetzen akustische Baumaßnahmen, wenn sich alle zuverlässig an Gesprächszeiten halten.",
+              "b": "Sie legen geeignete Orte für spontane Gespräche fest und ergänzen damit die Raumgestaltung.",
+              "c": "Sie begrenzen die Zahl gemeinsamer Besprechungen unabhängig davon, wo diese stattfinden."
             }
           }
         ]
       },
       "answers": {
-        "1": "a",
-        "2": "b",
-        "3": "a",
-        "4": "b",
-        "5": "b",
-        "6": "a"
+        "1": "c",
+        "2": "a",
+        "3": "b",
+        "4": "a",
+        "5": "c",
+        "6": "b"
       },
       "explanations": {
-        "1": "a ist richtig: Im ersten Satz steht, offene Büros sollten Zusammenarbeit fördern, Hierarchien abbauen und Quadratmeter sparen.",
-        "2": "b ist richtig: Verständliche Hintergrundsprache wird vom Sprachzentrum automatisch mitverarbeitet.",
-        "3": "a ist richtig: In Experimenten sank die Fehlerquote in akustisch abgeschirmten Räumen deutlich.",
-        "4": "b ist richtig: Kopfhörer gelten als bloße Notlösung, die das Team isoliert und Raumplanung nicht ersetzt.",
-        "5": "b ist richtig: Zonierung kombiniert Telefonboxen, schallschluckende Elemente und klar gekennzeichnete Ruhezonen.",
-        "6": "a ist richtig: Wenn spontane Abstimmungen in Kaffeeküche oder Besprechungsraum stattfinden, bleibt die Konzentration im Arbeitsbereich geschützt."
+        "1": "c ist richtig: Im ersten Satz steht, offene Büros sollten Zusammenarbeit fördern, Hierarchien abbauen und Quadratmeter sparen.",
+        "2": "a ist richtig: Verständliche Hintergrundsprache wird vom Sprachzentrum automatisch mitverarbeitet.",
+        "3": "b ist richtig: In Experimenten sank die Fehlerquote in akustisch abgeschirmten Räumen deutlich.",
+        "4": "a ist richtig: Kopfhörer gelten als bloße Notlösung, die das Team isoliert und Raumplanung nicht ersetzt.",
+        "5": "c ist richtig: Zonierung kombiniert Telefonboxen, schallschluckende Elemente und klar gekennzeichnete Ruhezonen.",
+        "6": "b ist richtig: Wenn spontane Abstimmungen in Kaffeeküche oder Besprechungsraum stattfinden, bleibt die Konzentration im Arbeitsbereich geschützt."
       },
       "reviewStatus": "unreviewed",
       "rightsStatus": "generated",
@@ -483,7 +483,7 @@
     },
     {
       "setId": "goethe-zertifikat-b2.lv4.original01",
-      "version": "v2",
+      "version": "v3",
       "examId": "goethe-zertifikat-b2",
       "family": "LV4",
       "section": "LV",
@@ -521,7 +521,7 @@
         "headlines": [
           {
             "id": "a",
-            "text": "Wenn ich alles nur noch mit dem Smartphone bezahle, verliere ich viel schneller den Überblick darüber, wie viel Geld ich in einer Woche tatsächlich ausgegeben habe. Mit Scheinen im Portemonnaie merke ich sofort, wann mein Budget knapper wird."
+            "text": "Es geht niemanden etwas an, in welcher Apotheke ich einkaufe oder welche Zeitung ich am Kiosk mitnehme. Jede digitale Transaktion hinterlässt Datenspuren, die ausgewertet werden können."
           },
           {
             "id": "b",
@@ -529,42 +529,42 @@
           },
           {
             "id": "c",
-            "text": "Letzten Monat fiel im gesamten Stadtteil für drei Stunden das Kassenterminal aus. Wer kein Bargeld dabeihatte, musste seinen Einkaufswagen stehen lassen. Eine funktionierende Gesellschaft braucht ein krisensicheres Zahlungsmittel ohne Strom."
-          },
-          {
-            "id": "d",
-            "text": "Es geht niemanden etwas an, in welcher Apotheke ich einkaufe oder welche Zeitung ich am Kiosk mitnehme. Jede digitale Transaktion hinterlässt Datenspuren, die ausgewertet werden können."
-          },
-          {
-            "id": "e",
-            "text": "Als ich im Sommer durch Dänemark und Schweden gereist bin, war es wunderbar unkompliziert: Selbst ein einzelnes Busticket oder ein Kaffee ließen sich problemlos per Karte zahlen, ohne teure Wechselstuben suchen zu müssen."
-          },
-          {
-            "id": "f",
             "text": "Natürlich zahle ich im Supermarkt gern mit Karte, aber mein siebenjähriger Sohn lernt den Wert von Geld am besten mit seinem Taschengeld in Münzen, und auch viele Senioren möchten nicht zur App gezwungen werden."
           },
           {
-            "id": "g",
+            "id": "d",
             "text": "Für mich kommt es vor allem darauf an, dass die Bank ihre Gebühren verständlich ausweist. Die aufwendigen Preisverzeichnisse machen einen Vergleich der Konten fast unmöglich. Ob ich danach mit Scheinen oder Karte bezahle, ist mir weniger wichtig."
+          },
+          {
+            "id": "e",
+            "text": "Wenn ich alles nur noch mit dem Smartphone bezahle, verliere ich viel schneller den Überblick darüber, wie viel Geld ich in einer Woche tatsächlich ausgegeben habe. Mit Scheinen im Portemonnaie merke ich sofort, wann mein Budget knapper wird."
+          },
+          {
+            "id": "f",
+            "text": "Als ich im Sommer durch Dänemark und Schweden gereist bin, war es wunderbar unkompliziert: Selbst ein einzelnes Busticket oder ein Kaffee ließen sich problemlos per Karte zahlen, ohne teure Wechselstuben suchen zu müssen."
+          },
+          {
+            "id": "g",
+            "text": "Letzten Monat fiel im gesamten Stadtteil für drei Stunden das Kassenterminal aus. Wer kein Bargeld dabeihatte, musste seinen Einkaufswagen stehen lassen. Eine funktionierende Gesellschaft braucht ein krisensicheres Zahlungsmittel ohne Strom."
           }
         ],
         "text": "Ordnen Sie den sechs Überschriften die passenden Meinungen a–g zu. Jede Meinung darf nur einmal verwendet werden. Eine Meinung bleibt übrig. Beispiel 0: Weniger Gewicht in der Tasche → h. Meinung h: Seit ich nur noch eine Karte mitnehme, brauche ich keine schwere Geldbörse mehr. Der Beispieltext h kann nicht erneut gewählt werden."
       },
       "answers": {
-        "1": "a",
+        "1": "e",
         "2": "b",
-        "3": "c",
-        "4": "d",
-        "5": "e",
-        "6": "f"
+        "3": "g",
+        "4": "a",
+        "5": "f",
+        "6": "c"
       },
       "explanations": {
-        "1": "a passt: Die Person verliert bei digitaler Zahlung schneller den Überblick über ihre Ausgaben.",
+        "1": "e passt: Die Person verliert bei digitaler Zahlung schneller den Überblick über ihre Ausgaben.",
         "2": "b passt: Die Bäckerei spart Zeit an der Kasse und Aufwand bei der abendlichen Abrechnung.",
-        "3": "c passt: Der Kommentar nennt einen Terminalausfall und fordert ein krisensicheres Zahlungsmittel ohne Strom.",
-        "4": "d passt: Im Mittelpunkt steht der Schutz persönlicher Daten vor Auswertung.",
-        "5": "e passt: Beschreibt die unkomplizierte Kartenzahlung auf Auslandsreisen ohne Geldwechsel.",
-        "6": "f passt: Plädiert für Wahlfreiheit mit Blick auf Kinder und Senioren."
+        "3": "g passt: Der Kommentar nennt einen Terminalausfall und fordert ein krisensicheres Zahlungsmittel ohne Strom.",
+        "4": "a passt: Im Mittelpunkt steht der Schutz persönlicher Daten vor Auswertung.",
+        "5": "f passt: Beschreibt die unkomplizierte Kartenzahlung auf Auslandsreisen ohne Geldwechsel.",
+        "6": "c passt: Plädiert für Wahlfreiheit mit Blick auf Kinder und Senioren."
       },
       "reviewStatus": "unreviewed",
       "rightsStatus": "generated",
@@ -572,7 +572,7 @@
     },
     {
       "setId": "goethe-zertifikat-b2.lv5.original01",
-      "version": "v2",
+      "version": "v3",
       "examId": "goethe-zertifikat-b2",
       "family": "LV5",
       "section": "LV",
@@ -584,7 +584,7 @@
         "headlines": [
           {
             "id": "a",
-            "text": "Rücktritt und Ersatzteilnahme"
+            "text": "Zulassungsvoraussetzungen"
           },
           {
             "id": "b",
@@ -592,23 +592,23 @@
           },
           {
             "id": "c",
-            "text": "Nutzung und Weitergabe von Unterrichtsmaterial"
-          },
-          {
-            "id": "d",
-            "text": "Zulassungsvoraussetzungen"
-          },
-          {
-            "id": "e",
-            "text": "Zahlungsfristen und Ratenzahlung"
-          },
-          {
-            "id": "f",
             "text": "Beratung und Anmeldung"
           },
           {
-            "id": "g",
+            "id": "d",
+            "text": "Nutzung und Weitergabe von Unterrichtsmaterial"
+          },
+          {
+            "id": "e",
             "text": "Beschwerden über Prüfungsergebnisse"
+          },
+          {
+            "id": "f",
+            "text": "Rücktritt und Ersatzteilnahme"
+          },
+          {
+            "id": "g",
+            "text": "Zahlungsfristen und Ratenzahlung"
           }
         ],
         "texts": [
@@ -628,14 +628,14 @@
         "text": "Wählen Sie für jeden Paragrafen die passende Überschrift a–g aus dem Inhaltsverzeichnis. Vier Überschriften werden nicht gebraucht. Beispiel 0: Die Kurse beginnen jeweils am ersten Montag im April und Oktober. → h: Kursbeginn. Die Überschrift h ist nur für das Beispiel bestimmt."
       },
       "answers": {
-        "1": "a",
+        "1": "f",
         "2": "b",
-        "3": "c"
+        "3": "d"
       },
       "explanations": {
-        "1": "a passt: Der Paragraf regelt Stornierungsfristen, Gebühren und die Benennung einer Ersatzperson. Zahlungsfristen nach einer Anmeldung sind hier nicht das Thema.",
+        "1": "f passt: Der Paragraf regelt Stornierungsfristen, Gebühren und die Benennung einer Ersatzperson. Zahlungsfristen nach einer Anmeldung sind hier nicht das Thema.",
         "2": "b passt: Anwesenheitsanforderungen für die Bescheinigung und das Nachholen versäumter Module werden gemeinsam geregelt.",
-        "3": "c passt: Die Unterlagen sind für den eigenen Kursgebrauch bestimmt; eine Weitergabe benötigt die Zustimmung der Akademie."
+        "3": "d passt: Die Unterlagen sind für den eigenen Kursgebrauch bestimmt; eine Weitergabe benötigt die Zustimmung der Akademie."
       },
       "reviewStatus": "unreviewed",
       "rightsStatus": "generated",
@@ -760,13 +760,13 @@
   "writingTasks": [
     {
       "taskId": "goethe-zertifikat-b2.writing.original01.a",
-      "version": "v1",
+      "version": "v2",
       "examId": "goethe-zertifikat-b2",
       "family": "writing",
       "section": "SA",
       "register": "Sie",
       "topic": "Forumsbeitrag: Künstliche Intelligenz im Unterricht und Studium",
-      "situation": "Schreiben Sie einen Forumsbeitrag (ca. 150–180 Wörter) zum Thema „Sollen KI-Werkzeuge in Schule und Universität gezielt in den Unterricht integriert werden?“ für ein deutschsprachiges Bildungsportal und gehen Sie auf alle vier Punkte ein.",
+      "situation": "Schreiben Sie einen Forumsbeitrag (ca. 150 Wörter) zum Thema „Sollen KI-Werkzeuge in Schule und Universität gezielt in den Unterricht integriert werden?“ für ein deutschsprachiges Bildungsportal und gehen Sie auf alle vier Punkte ein.",
       "adressat": "Leserinnen und Leser eines deutschsprachigen Bildungsportals",
       "leitpunkte": [
         "Äußern Sie Ihre persönliche Meinung zum Einsatz von KI-Werkzeugen im Unterricht.",
@@ -782,13 +782,13 @@
     },
     {
       "taskId": "goethe-zertifikat-b2.writing.original01.b",
-      "version": "v1",
+      "version": "v2",
       "examId": "goethe-zertifikat-b2",
       "family": "writing",
       "section": "SA",
       "register": "Sie",
       "topic": "Formelle Nachricht: Vorschlag für flexiblere Arbeitszeiten im Betrieb",
-      "situation": "In Ihrem Unternehmen gelten bisher starre Kernarbeitszeiten, die für viele Mitarbeitende mit Pendelwegen oder familiären Pflichten schwer vereinbar sind. Schreiben Sie eine höfliche, sachliche Nachricht an Ihre Abteilungsleitung (Frau Dr. Brandt, ca. 120–150 Wörter) und gehen Sie auf alle vier Punkte ein.",
+      "situation": "In Ihrem Unternehmen gelten bisher starre Kernarbeitszeiten, die für viele Mitarbeitende mit Pendelwegen oder familiären Pflichten schwer vereinbar sind. Schreiben Sie eine höfliche, sachliche Nachricht an Ihre Abteilungsleitung (Frau Dr. Brandt, ca. 100 Wörter) und gehen Sie auf alle vier Punkte ein.",
       "adressat": "Frau Dr. Brandt (Abteilungsleitung)",
       "leitpunkte": [
         "Schildern Sie höflich das Problem mit den aktuellen Arbeitszeiten aus Ihrer Sicht.",
