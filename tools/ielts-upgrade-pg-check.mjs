@@ -41,9 +41,10 @@ try {
  const pending=importPackage(pool,current,{publisher:'synthetic-concurrent-correction',activation:'if-current',expectedRelease:'v1'});
  try {
    let blocked=false;
-   for(let tries=0;tries<100&&!blocked;tries++) {
+   const startupDeadline=Date.now()+30000;
+   while(Date.now()<startupDeadline&&!blocked) {
      const {rows}=await fixture.admin.query("SELECT count(*)::int AS n FROM pg_stat_activity WHERE application_name=$1 AND wait_event='advisory'",[fixture.schema]);
-     blocked=rows[0].n>0;if(!blocked)await new Promise(resolve=>setTimeout(resolve,20));
+     blocked=rows[0].n>0;if(!blocked)await new Promise(resolve=>setTimeout(resolve,50));
    }
    assert(blocked,'Correction waits for the actual publisher lock before comparing the head');
    await lock.query("UPDATE exam_release_head SET release_version='v99' WHERE exam_id='ielts-academic'");

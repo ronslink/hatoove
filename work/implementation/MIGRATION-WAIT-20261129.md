@@ -1,0 +1,5 @@
+# Bounded concurrency-check startup observation
+
+Execution MIGRATION-WAIT-20261129-A, coordinator-owned, baseca223e3f141a2f2d9148a0793025ca7e0ab2c5e9. MainCI46262751268 failed the pending0054 test's requirement that both child processes reach the advisory lock within100×20ms. The same logical tests passed locally and onPR205/PR206; childstartup scheduling is not the migration's correctness property. Deployment was gated off and production remains verified1bc6c6b.
+
+Allowed paths: two new concurrency-observation test loops and this task/paired planningrecords. Give child/module/connection startup a bounded30-second wall-clock deadline and poll50ms. Still require actual pg_stat_activity advisory-wait evidence, two blocked processes for0054, and exact apply-once/skip behavior after unlocking. The IELTS publisher interleaving test uses the same bounded observation convention. No runtime code, database contract, fixed sleeps or synthetic pass condition are added. Independent review and real isolatedPostgreSQL checks precede integration; userdeploymentauthorizationpersists.
