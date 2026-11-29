@@ -282,7 +282,7 @@ try {
  await check('expired mock writing preserves frozen submission without reserving a job',async()=>{
   await importPackage(db.migration,syntheticS4Package(),{publisher:'synthetic-payments-check'});
   const c=await user('mock'),port=world.store.port,prep=(await port.createPreparation(c,DTZ)).preparation;
-  await sql("INSERT INTO entitlements(owner_id,exam_id,allowance,used,reserved,expires_at) VALUES($1,$2,10,0,0,now()-interval '1 second')",[c,DTZ]);
+  assert.equal((await sql("UPDATE entitlements SET expires_at=now()-interval '1 second' WHERE owner_id=$1 AND exam_id=$2 RETURNING owner_id",[c,DTZ])).rowCount,1,'Registration already grants this supported exam once; expire that existing balance');
   let run=(await port.startMockRun(c,{preparationId:prep.id,formId:'s4-writing',formVersion:'v1',releaseVersion:'v8100',eventId:randomUUID()})).run;
   run=await port.selectMockWriting(c,run.id,{expectedRevision:run.revision,eventId:randomUUID(),choiceGroupId:'SA1',optionId:'A'});
   const draft=await port.save(c,run.writing.attempt_id,1,'Synthetic expired mock letter.');

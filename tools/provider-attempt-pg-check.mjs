@@ -36,7 +36,7 @@ export async function main(){
  async function queued({owner=null,examId='telc-deutsch-b1',binding=null}={}){
   if(!owner){const signup=await world.sessions.signUp({name:'Synthetic invocation',email:'provider-'+randomUUID()+'@example.invalid',password:'synthetic-provider-password'});owner=(await world.sessions.getSession({cookie:String(signup.setCookie).split(';')[0]})).userId;}
   let prep=(await port.listPreparations(owner)).find(p=>p.exam_id===examId);
-  if(!prep){prep=(await port.createPreparation(owner,examId)).preparation;await db.admin.query('INSERT INTO entitlements(owner_id,exam_id,allowance,used,reserved) VALUES($1,$2,10,0,0)',[owner,examId]);}
+  if(!prep){prep=(await port.createPreparation(owner,examId)).preparation;const grant=await one('SELECT allowance,used,reserved FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[owner,examId]);assert.deepEqual(grant,{allowance:10,used:0,reserved:0},'signup grants the selected exam its initial allowance');}
   const attempt=await port.create(owner,null,binding,prep.id);const draft=await port.save(owner,attempt.id,1,text);const receipt=await port.submit(owner,attempt.id,draft.revision,randomUUID(),'de');return {owner,attempt,submissionId:receipt.submissionId};
  }
  async function claim(q){const token=randomUUID();const job=await one("UPDATE jobs SET status='running',tries=tries+1,lease_token=$2,lease_until=clock_timestamp()+interval '5 minutes' WHERE submission_id=$1 AND status='queued' RETURNING *",[q.submissionId,token]);return {...q,job,token};}

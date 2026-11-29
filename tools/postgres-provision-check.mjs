@@ -25,7 +25,7 @@ import {
   persistentConfig, provisionPersistent, closePersistent, appliedMigrations, MIGRATIONS,
 } from '../server/owned-postgres/provision.mjs';
 import { DEFAULT_TASK_BINDING } from '../server/owned-postgres/content-seed.mjs';
-import { INITIAL_EXAM_ID } from '../server/preparation-contract.mjs';
+import { INITIAL_EXAM_ID, ENABLED_EXAM_IDS } from '../server/preparation-contract.mjs';
 
 /** Derived from the migration list, so adding a migration cannot leave this check stale. */
 const ALL_MIGRATIONS = MIGRATIONS.map((migration) => migration.id);
@@ -181,7 +181,7 @@ check('a-fresh-world-still-sees-the-rows-and-the-policy', async () => {
     assert.equal(await read(ownerB), 0, 'another owner must still see nothing');
 
     // EXAM-S1: the registered context survives too — the same preparation, the attempt bound to it, and
-    // exactly the trigger's one balance (no refill by a restart or re-provisioning).
+    // exactly the trigger's per-exam balances (no refill by a restart or re-provisioning).
     const context = (await second.admin.query(
       `SELECT a.preparation_id, a.exam_id,
               (SELECT count(*)::int FROM ${config.schema}.learner_preparation p WHERE p.owner_id = $2) AS preparations,
@@ -191,8 +191,9 @@ check('a-fresh-world-still-sees-the-rows-and-the-policy', async () => {
     assert.equal(context.preparation_id, preparationId, 'the attempt keeps its preparation across the restart');
     assert.equal(context.exam_id, INITIAL_EXAM_ID);
     assert.equal(context.preparations, 1, 'a restart provisions no second preparation');
-    assert.deepEqual(context.balances, [{ exam_id: INITIAL_EXAM_ID, allowance: 5, used: 0, reserved: 0 }],
-      'exactly the registration balance, never refilled');
+    assert.deepEqual(context.balances.sort((a,b)=>a.exam_id.localeCompare(b.exam_id)),
+      [...ENABLED_EXAM_IDS].sort().map(exam_id=>({exam_id,allowance:5,used:0,reserved:0})),
+      'exactly the configured registration allowance per supported exam, never refilled');
     const preparationsSeenBy = async (owner) => {
       const client = await second.learner.connect();
       try {

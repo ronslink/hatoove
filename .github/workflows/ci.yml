@@ -322,6 +322,8 @@ jobs:
         run: node tools/goethe-b2-upgrade-pg-check.mjs
       - name: Approved IELTS and Goethe publication preserves review and release boundaries
         run: node tools/exam-publication-pg-check.mjs
+      - name: Pilot writing credits are granted once per exam without refills
+        run: node tools/pilot-exam-credits-pg-check.mjs
       - name: The account API over real HTTP, including the restart property
         run: node tools/accounts-http-check.mjs
       - name: The owned API on the persistent backend
