@@ -100,7 +100,7 @@ try{
   port=createPostgresDatastore({pool:db.learner,examCatalogue:catalogue,mediaRoot,explanationLanguageRegistry:registry});
   api=createOwnedApi({datastore:port,sessions:world.sessions,settings:world.settings,accountDeletion:world.deletion});
   const a=await account('a'),b=await account('b');
-  await db.admin.query('INSERT INTO entitlements(owner_id,exam_id,allowance,used,reserved) VALUES($1,$2,10,0,0)',[a.id,DTZ]);
+  assert.deepEqual((await db.admin.query('SELECT allowance,used,reserved FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[a.id,DTZ])).rows,[{allowance:10,used:0,reserved:0}],'signup grants DTZ its initial allowance');
   const task=fixture.internal.writingTasks[0];
   const attempt=await port.create(a.id,null,{taskId:task.taskId,taskVersion:task.version,rubricId:task.rubricId,rubricVersion:task.rubricVersion},a.prep.id);
   const saved=await port.save(a.id,attempt.id,1,'Guten Tag, dies ist ein synthetischer Text für einen lokalen Test. Vielen Dank und freundliche Grüße.');

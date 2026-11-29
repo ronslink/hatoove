@@ -129,7 +129,7 @@ try {
     await port.answerObjectiveItem(a.id, objective);
     standalone = await port.create(a.id, null, binding(task), a.dtz.id);
     const saved = await port.save(a.id, standalone.id, 1, 'Exact synthetic submitted text.');
-    await db.admin.query('INSERT INTO entitlements(owner_id,exam_id,allowance,used,reserved) VALUES($1,$2,10,0,0)', [a.id, DTZ]);
+    assert.deepEqual((await db.admin.query('SELECT allowance,used,reserved FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[a.id,DTZ])).rows,[{allowance:10,used:0,reserved:0}],'signup grants DTZ its initial allowance');
     submission = await port.submit(a.id, standalone.id, saved.revision, randomUUID());
     startReceipt = startBody(a, reading); readingRun = (await port.startMockRun(a.id, startReceipt)).run;
     writingRun = (await port.startMockRun(a.id, startBody(a, writing))).run;
