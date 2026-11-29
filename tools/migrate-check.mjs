@@ -252,7 +252,17 @@ check('runtime-never-migrates-and-reports-schema-behind', async () => {
   for (const file of files.slice(0, -1)) fs.copyFileSync(file.file, path.join(scratch, path.basename(file.file)));
 
   await resetLeg(leg);
-  const seeded = await migrate(leg, { OWNAPI_MIGRATIONS_DIR: scratch });
+  // Seed only the historical schema. Current post-migration import/credit routines
+  // require the current head and must not run against this deliberately older schema.
+  const seeded = await runNode(['--input-type=module', '-e', `
+    import {persistentConfig,createAdminPool,persistentRolePool,ensureRolesAndSchema,applyMigrations} from './server/owned-postgres/provision.mjs';
+    const config=persistentConfig(),admin=createAdminPool(config);let pool;
+    try {
+      await ensureRolesAndSchema(admin,config);
+      pool=persistentRolePool(config,'migration');
+      await applyMigrations(pool,config);
+    } finally { await pool?.end();await admin.end(); }
+  `], legEnv(leg, { OWNAPI_MIGRATIONS_DIR: scratch }));
   assert.equal(seeded.code, 0, `seeding one-behind must exit 0:\n${seeded.out.slice(-800)}`);
   const before = await ledger(leg);
   assert.ok(!before.some((r) => r.id === head.id), `the head migration ${head.id} must be pending`);
@@ -260,9 +270,15 @@ check('runtime-never-migrates-and-reports-schema-behind', async () => {
   const port = PORTS[leg];
   const server = await startServer(leg, port);
   try {
-    const ready = await fetch(`http://127.0.0.1:${port}/api/ready`);
+    let ready, body;
+    const deadline = Date.now() + 30000;
+    do {
+      ready = await fetch(`http://127.0.0.1:${port}/api/ready`);
+      body = await ready.json();
+      if (body.reason !== 'starting') break;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    } while (Date.now() < deadline);
     assert.equal(ready.status, 503, 'a behind schema must not be ready');
-    const body = await ready.json();
     assert.equal(body.ready, false);
     assert.equal(body.reason, 'schema_behind', `expected schema_behind, got ${body.reason}`);
 

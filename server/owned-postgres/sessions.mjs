@@ -75,7 +75,7 @@ function tokenFrom(headers, cookieName) {
  *   registrationHook?: (stage: string, client: object) => (void|Promise<void>),
  *   publicOrigin?: string|null, requireHttps?: boolean}} options
  *   `pool` connects as the restricted auth role. `adminPool` serves only the fixture-only `liveSessions`.
- *   `allowance` is the initial telc balance (`null` provisions the preparation with no balance).
+ *   `allowance` is granted once per supported exam (default 10; `null` creates no grant).
  *   `registrationHook` is a TEST seam for failure injection: it runs inside the sign-up transaction after
  *   provisioning, and a throw rolls the whole registration back.
  */
@@ -176,7 +176,7 @@ export function createPostgresSessions({
       let created;
       try {
         created = await inTransaction(async (client) => {
-          // The INSERT-only database trigger owns initial telc provisioning. The configured allowance
+          // The INSERT-only database trigger owns initial preparation and per-exam pilot grants. The configured allowance
           // is transaction-local; a later UPDATE cannot invoke it or mint another exam's balance.
           await client.query("SELECT set_config('hatoove.registration_allowance', $1, true)",
             [allowance === null || allowance === undefined ? '' : String(allowance)]);

@@ -305,7 +305,7 @@ export async function importBundledGoetheB2Package(pool) {
   return importPackage(pool,goetheB2,{publisher:'bundled-goethe-b2-source',activation:'if-current',expectedRelease:'v4'});
 }
 
-/** Reference-only v5 available release derived from the approved bundled DTZ v4 package. */
+/** Retain original IELTS identities and upgrade only its original internal head. */
 export async function importBundledIeltsPackage(pool) {
   // Retain the exact v1 content and audio for existing immutable attempts and receipts.
   const original=JSON.parse(await readFile(new URL('../../content/exams/ielts-academic/releases/v1.json',import.meta.url),'utf8'));
@@ -363,4 +363,21 @@ export async function promoteBundledTelcB2Available(pool) {
   if(head!=='v2') return {examId:'telc-deutsch-b2',releaseVersion:head??null,unchanged:true};
   const telcB2=JSON.parse(await readFile(new URL('../../content/exams/telc-deutsch-b2/listening-package.json',import.meta.url),'utf8'));
   return importPackage(pool,buildBundledTelcB2AvailablePackage(telcB2),{publisher:'bundled-telc-b2-source',activation:'new-release'});
+}
+
+/** Reference-only publication; all reviewed content and format identities stay unchanged. */
+export function buildApprovedExamAvailablePackage(source,version) {
+  const expected={'goethe-zertifikat-b2':['v6','v7'],'ielts-academic':['v2','v3']}[source.exam.id];
+  if(!expected||source.release.version!==expected[0]||version!==expected[1])throw new Error('invalid_approved_release');
+  return {...structuredClone(source),release:{version,state:'available',resumeBlockedReleases:[]},sets:[],media:[],writingTasks:[],rubrics:[]};
+}
+
+export async function promoteBundledGoetheB2Available(pool) {
+  const source=JSON.parse(await readFile(new URL('../../content/exams/goethe-zertifikat-b2/listening-package.json',import.meta.url),'utf8'));
+  return importPackage(pool,buildApprovedExamAvailablePackage(source,'v7'),{publisher:'bundled-goethe-b2-approved',activation:'if-current',expectedRelease:'v6'});
+}
+
+export async function promoteBundledIeltsAvailable(pool) {
+  const source=JSON.parse(await readFile(new URL('../../content/exams/ielts-academic/manifest.json',import.meta.url),'utf8'));
+  return importPackage(pool,buildApprovedExamAvailablePackage(source,'v3'),{publisher:'bundled-ielts-approved',activation:'if-current',expectedRelease:'v2'});
 }

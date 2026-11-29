@@ -84,7 +84,8 @@ if(process.argv.includes('--child')) {
       assert.equal(row.superseded_checksum,changed?hash(original):null);
       const executed=changed?fs.readFileSync(new URL('../server/migration-replacements/0054-required-writing-eol-v1.sql',import.meta.url)):original;
       assert.equal(row.checksum,hash(executed),'Receipt hashes actual executed artifact bytes');
-      assert.deepEqual((await readLedger(pool,schema)).filter(r=>r.id!==id),oldLedger,'Historical receipts unchanged');
+      const historicalIds=new Set(oldLedger.map(r=>r.id));
+      assert.deepEqual((await readLedger(pool,schema)).filter(r=>historicalIds.has(r.id)),oldLedger,'Every historical receipt remains unchanged even when later migrations are added');
       assert.equal((await schemaBehind(learner,config)).behind,false);
       assert(after.find(r=>r.proname==='protect_mock_writing').definition.includes("NEW.binding_kind='required'"));
       assert.equal((await pool.query("SELECT count(*)::int AS n FROM pg_trigger WHERE tgrelid='mock_run'::regclass AND tgname='require_all_writing_bindings'")).rows[0].n,1);

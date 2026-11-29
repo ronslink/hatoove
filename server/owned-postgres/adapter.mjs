@@ -1573,6 +1573,7 @@ export function createPostgresDatastore({ pool, onCall, examCatalogue = createEx
         const payment_events = (await client.query('SELECT id,order_id,kind,disposition,created_at FROM payment_event WHERE owner_id=$1 ORDER BY created_at,id', [owner])).rows;
         const payment_grants = (await client.query('SELECT order_id,event_id,exam_id,allowance,expires_at,created_at FROM payment_grant WHERE owner_id=$1 ORDER BY created_at,order_id', [owner])).rows;
         const payment_checkout_events = (await client.query('SELECT event_id,order_id FROM payment_checkout_event WHERE owner_id=$1 ORDER BY event_id', [owner])).rows;
+        const pilot_exam_credit_grants = (await client.query('SELECT exam_id,allowance,eligibility_basis,created_at,fulfilled_at,disposition FROM pilot_exam_credit_grant WHERE owner_id=$1 ORDER BY exam_id', [owner])).rows;
         const provider_attempts=await readOwnProviderAttempts(client);
         // PILOT-FEEDBACK-01 (0049, FB-A): the learner's OWN reports and survey rows, with `status` and WITHOUT
         // `operator_note` — that note is the operator's internal triage record, not the learner's data. The
@@ -1589,7 +1590,7 @@ export function createPostgresDatastore({ pool, onCall, examCatalogue = createEx
              FROM pilot_feedback_screenshot WHERE owner_id = $1 ORDER BY created_at, feedback_id`, [owner])).rows
           .map(({ bytes, ...row }) => ({ ...row, encoding: 'base64', bytes: bytes.toString('base64') }));
         return { provider_attempts, preparations, balances, attempts, submissions, results, objective_evidence, mock_runs, mock_writing, mock_run_time_groups, listening_playback, payment_orders, payment_events, payment_grants, payment_checkout_events,
-          feedback, feedback_screenshots,
+          feedback, feedback_screenshots, pilot_exam_credit_grants,
           writing_explanation_representations,writing_explanation_heads,shared_explanation_representations };
       }, true);
     },
@@ -1866,6 +1867,7 @@ export const ACCOUNT_DELETION_STEPS = Object.freeze([
   ['payment_checkout_event', 'DELETE FROM payment_checkout_event WHERE owner_id = $1'],
   ['payment_order', 'DELETE FROM payment_order WHERE owner_id = $1'],
   ['entitlements', 'DELETE FROM entitlements WHERE owner_id = $1'],
+  ['pilot_exam_credit_grant', 'DELETE FROM pilot_exam_credit_grant WHERE owner_id = $1'],
   ['learner_settings', 'DELETE FROM learner_settings WHERE user_id = $1'],
   ['session', 'DELETE FROM session WHERE "userId" = $1'],
   // PILOT-FEEDBACK-01 (0049, FB-A): the screenshot references its report, so it is deleted first; both
@@ -1893,6 +1895,7 @@ export const ACCOUNT_TABLES = Object.freeze([
   ['attempts', 'owner_id = $1', 'owner'], ['submissions', 'owner_id = $1', 'owner'],
   ['jobs', 'owner_id = $1', 'owner'], ['assessments', 'owner_id = $1', 'owner'],
   ['usage_ledger', 'owner_id = $1', 'owner'], ['entitlements', 'owner_id = $1', 'owner'],
+  ['pilot_exam_credit_grant', 'owner_id = $1', 'owner'],
   ['learner_settings', 'user_id = $1', 'owner'], ['session', '"userId" = $1', 'owner'],
   ['account', '"userId" = $1', 'owner'], ['drafts', 'attempt_id = ANY($1::uuid[])', 'attempts'],
   ['item_evidence', 'owner_id = $1', 'owner'],

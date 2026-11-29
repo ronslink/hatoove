@@ -300,6 +300,7 @@ check('postgres-adapter-keeps-the-submit-lock-order-and-exports-tombstones', asy
      */
     ['pilot_feedback', 1],
     ['pilot_feedback_screenshot', 1],
+    ['pilot_exam_credit_grant', 1],
   ]);
   assert.equal(statements.length, [...queryClasses.values()].reduce((sum, count) => sum + count, 0),
     'no unclassified direct query may enter the owned export');
@@ -338,6 +339,7 @@ check('postgres-adapter-keeps-the-submit-lock-order-and-exports-tombstones', asy
     ['payment_events', 'payment_event', 'owner_id'],
     ['payment_grants', 'payment_grant', 'owner_id'],
     ['payment_checkout_events', 'payment_checkout_event', 'owner_id'],
+    ['pilot_exam_credit_grants', 'pilot_exam_credit_grant', 'owner_id'],
     /*
      * PILOT-FEEDBACK-01 (FB-A). The learner's own reports and survey answers, owner-scoped, projected WITHOUT the
      * internal `operator_note`. It sits last because that is where `exportData` declares it — this assertion checks
@@ -354,7 +356,8 @@ check('postgres-adapter-keeps-the-submit-lock-order-and-exports-tombstones', asy
   assert.ok(returned, 'the export returns its named snapshots');
   assert.deepEqual(returned[1].split(',').map((name) => name.trim()), [
     'provider_attempts',
-    ...inventory.filter(([name])=>!name.startsWith('writing_explanation_')).map(([name])=>name),
+    ...inventory.filter(([name])=>!name.startsWith('writing_explanation_')&&name!=='pilot_exam_credit_grants').map(([name])=>name),
+    'pilot_exam_credit_grants',
     'writing_explanation_representations','writing_explanation_heads','shared_explanation_representations',
   ], 'every direct snapshot and the authorized shared explanation projection is returned exactly once');
   assert.match(exported,/const shared_explanation_representations=\[\]/,'shared explanations are a derived projection');

@@ -113,6 +113,7 @@ try {
    const result=await port.result(a.id,done.writing.submission_id);assert.equal(result.submission.text,'');assert.equal(result.job.status,'unassessed');assert.equal(result.assessment,null);
  });
  await check('exhausted DTZ preserves combined objective work and never spends telc credit',async()=>{
+   await allowance(a,0); // Explicitly exhaust this synthetic exam balance; signup now grants every exam.
    const before=(await db.admin.query('SELECT used,reserved FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[a.id,TELC])).rows[0];
    let r=await saved(a,'s4-combined');r=await port.saveMockRun(a.id,r.id,{expectedRevision:r.revision,eventId:randomUUID(),responses:[{setId:'s3.synthetic.grouped',version:'v1',itemId:'31',answer:'richtig'}],position:{member:0,item:0}});
    const done=await finalise(a,r);assert.equal(done.result.correct,1);assert.equal(done.result.total,8);assert.equal(done.writing.failure_code,'allowance_exhausted');

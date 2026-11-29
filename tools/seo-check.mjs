@@ -154,7 +154,7 @@ console.log(`\n=== SEO surface check ===\n`);
     fail('S2', 'sitemap.xml lists exactly the canonical URLs', 'public/sitemap.xml is missing');
   } else {
     const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1].trim());
-    const expected = [`${APEX}/`, `${APEX}/telc-deutsch-b1`, `${APEX}/dtz-a2-b1`, `${APEX}/goethe-zertifikat-b1`, `${APEX}/telc-deutsch-b2`, `${APEX}/impressum`, `${APEX}/datenschutz`];
+    const expected = [`${APEX}/`, `${APEX}/telc-deutsch-b1`, `${APEX}/dtz-a2-b1`, `${APEX}/goethe-zertifikat-b1`, `${APEX}/telc-deutsch-b2`, `${APEX}/goethe-zertifikat-b2`, `${APEX}/ielts-academic`, `${APEX}/impressum`, `${APEX}/datenschutz`];
     const malformed = locs.filter((loc) => !loc.startsWith(`${APEX}/`) || loc !== loc.trim());
     if (!locs.length) fail('S2', 'sitemap.xml lists exactly the canonical URLs', 'no <loc> entries found');
     else if (malformed.length) fail('S2', 'sitemap.xml lists exactly the canonical URLs', `not absolute https apex URLs: ${malformed.join(', ')}`);
@@ -231,7 +231,7 @@ console.log(`\n=== SEO surface check ===\n`);
     const source = await readFile(path.join(PUBLIC, entry.name), 'utf8').catch(() => null);
     if (source === null) continue;
     if (!/<link[^>]+rel=["']canonical["']/i.test(source)) continue;
-    const title = decode(((source.match(/<title>([^<]*)<\/title>/i) || [])[1] || '').trim());
+    const title = decode(((source.match(/<title\b[^>]*>([^<]*)<\/title>/i) || [])[1] || '').trim());
     const desc = decode(((source.match(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["']/i) || [])[1] || '').trim());
     pages.push({ name: entry.name, title, desc });
     if (title.length < 15 || title.length > 70) problems.push(`${entry.name}: title ${title.length} chars, expected 15–70`);
@@ -272,7 +272,7 @@ console.log(`\n=== SEO surface check ===\n`);
     'public.examTelcDeB2': 'telc-deutsch-b2',
     'public.examDtz': 'dtz-a2-b1',
     'public.examGoetheDeB1': 'goethe-zertifikat-b1',
-    'public.examGoetheDeB2': 'goethe-deutsch-b2',
+    'public.examGoetheDeB2': 'goethe-zertifikat-b2',
     'public.examTelcEnB1': 'telc-english-b1',
     'public.examTelcEnB2': 'telc-english-b2',
     'public.examCambridgeB1': 'cambridge-b1',
@@ -282,11 +282,11 @@ console.log(`\n=== SEO surface check ===\n`);
     'public.examIeltsGeneral': 'ielts-general',
   });
   const problems = [];
-  const cards = html.split('<article class="track-card">').slice(1);
+  const cards = [...html.matchAll(/<article class="track-card">([\s\S]*?)<\/article>/g)].map(match => match[1]);
   const available = cards.filter((card) => card.includes('public.availableNow'));
-  if (available.length !== 1) problems.push(`${available.length} cards carry the available marker, expected exactly 1`);
+  if (!available.length) problems.push('No cards carry the available marker');
   else {
-    const list = available[0].slice(available[0].indexOf('<ul class="track-exams">'));
+    const list = available.map(card => card.match(/<ul class="track-exams">([\s\S]*?)<\/ul>/)?.[1] || '').join('\n');
     const keys = [...list.matchAll(/data-i18n="(public\.exam[A-Za-z0-9]+)"/g)].map((match) => match[1]);
     const unknown = keys.filter((key) => !KEY_TO_EXAM[key]);
     if (unknown.length) problems.push(`no exam id mapped for ${unknown.join(', ')}`);
@@ -623,6 +623,7 @@ try {
     const dtzOverviewProbe = await probe('/dtz-a2-b1', { accept: NAVIGATION });
     const goetheOverviewProbe = await probe('/goethe-zertifikat-b1', { accept: NAVIGATION });
     const telcB2OverviewProbe = await probe('/telc-deutsch-b2', { accept: NAVIGATION });
+    const newOverviewProbes = await Promise.all(['goethe-zertifikat-b2', 'ielts-academic'].map(async slug => [slug, await probe('/' + slug, { accept: NAVIGATION })]));
     const publicShellProbe = await probe('/public-shell.js');
     const impressumProbe = await probe('/impressum', { accept: NAVIGATION });
     const datenschutzProbe = await probe('/datenschutz', { accept: NAVIGATION });
@@ -648,6 +649,11 @@ try {
     if (telcB2OverviewProbe.status !== 200) problems.push(`/telc-deutsch-b2 answered ${telcB2OverviewProbe.status}`);
     if (telcB2OverviewProbe.robots) problems.push(`/telc-deutsch-b2 carries X-Robots-Tag: ${telcB2OverviewProbe.robots}`);
     if (!telcB2OverviewProbe.body.includes(`<link rel="canonical" href="${APEX}/telc-deutsch-b2">`)) problems.push('/telc-deutsch-b2 is missing its canonical link');
+    for (const [slug, page] of newOverviewProbes) {
+      if (page.status !== 200 || page.robots) problems.push(`/${slug} is not publicly indexable: ${page.status} / ${page.robots}`);
+      if (!page.body.includes(`<link rel="canonical" href="${APEX}/${slug}">`)) problems.push(`/${slug} canonical missing`);
+      if (!html.includes(`href="/${slug}"`)) problems.push(`index.html does not link to /${slug}`);
+    }
     if (publicShellProbe.status !== 200) problems.push(`/public-shell.js answered ${publicShellProbe.status}`);
     if (impressumProbe.status !== 200) problems.push(`/impressum answered ${impressumProbe.status}`);
     if (!impressumProbe.body.includes(`<link rel="canonical" href="${APEX}/impressum">`)) problems.push('/impressum is missing its canonical link');

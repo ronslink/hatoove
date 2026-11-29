@@ -1,5 +1,9 @@
 # Goethe B2 and IELTS Academic release review
 
+## Owner acceptance update — 29 November 2026
+
+After receiving the exact IELTS v2 and corrected Goethe v6 review packets, Ron stated: "reviewed and approved lets move to the next task on the plan after deploy". He then explicitly waived physical-device evidence for this instance: "evidence not needed in this instance". EXAM-PUBLICATION-20261129 records these as owner approval and a release-specific evidence waiver; no physical tests or additional qualifications are asserted. Available reference releases IELTS v3 and Goethe v7 preserve every reviewed content, audio, blueprint and form identity. The earlier pending-acceptance descriptions below are historical preparation records, superseded for these exact packets by this instruction. Future changed subjects require new acceptance.
+
 Engineering completion, content acceptance and catalogue publication are separate. Revised Goethe B2v6 and IELTS Academicv2 remain internal. The runtime uses the configured live DeepSeek grader; offline synthetic fixtures do not represent learner grading. Original authored practice scenarios are teaching material, not claims about real learner data or official exam ownership.
 
 ## Review packets

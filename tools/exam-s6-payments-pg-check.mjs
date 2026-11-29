@@ -217,6 +217,8 @@ try {
     await sql("UPDATE payment_product SET active=false WHERE id='synthetic-dtz'");
     try {await reject(checkout(payments,id),'checkout_pending',409);} finally {await sql("UPDATE payment_product SET active=false WHERE id='synthetic-dtz-alternate'");await sql("UPDATE payment_product SET active=true WHERE id='synthetic-dtz'");}
     const oldBalance=await one('SELECT * FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[id,TELC]);
+    const oldDtzBalance=await one('SELECT allowance,used,reserved FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[id,DTZ]);
+    assert.deepEqual(oldDtzBalance,{allowance:10,used:10,reserved:0},'the synthetic owner exhausted the signup grant');
     const historical=payment({examCatalogue:createExamCatalogue()});
     assert.equal((await checkout(historical,id,{eventId})).orderId,before.id);
     assert.equal((await historical.order(id,before.id)).order.status,'pending');
@@ -226,7 +228,7 @@ try {
     assert.equal((await checkout(historical,id,{eventId})).status,'paid');
     assert.equal((await one('SELECT count(*)::int AS n FROM payment_grant WHERE order_id=$1',[before.id])).n,1);
     assert.deepEqual(await one('SELECT * FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[id,TELC]),oldBalance);
-    assert.equal((await one('SELECT allowance FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[id,DTZ])).allowance,10);
+    assert.deepEqual(await one('SELECT allowance,used,reserved FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[id,DTZ]),{...oldDtzBalance,allowance:oldDtzBalance.allowance+before.allowance},'the replayed webhook adds exactly one purchase and preserves usage');
     const foreign=await owner('post-withdrawal');
     await unchangedAfterRefusal(payments,foreign);
     await reject(checkout(payments,foreign,{eventId}));await reject(payments.order(foreign,before.id));

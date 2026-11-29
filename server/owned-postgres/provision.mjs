@@ -71,10 +71,13 @@
  */
 
 import pg from 'pg';
+import { fulfilPendingPilotExamCredits } from './pilot-exam-credits.mjs';
 import { importDefaultPackage, importBundledDtzPackage, promoteBundledDtzAvailable, importBundledGoetheB1Package, promoteBundledGoetheB1Available, importBundledTelcB2Package, promoteBundledTelcB2Available, importBundledGoetheB2Package, importBundledIeltsPackage } from './package-importer.mjs';
 import { applyDtzApprovedReviews } from './dtz-review-approval.mjs';
 import { applyGoetheB1ApprovedReviews } from './goethe-b1-review-approval.mjs';
 import { applyTelcB2ApprovedReviews } from './telc-b2-review-approval.mjs';
+import { applyExamPublicationApprovedReviews } from './exam-publication-approval.mjs';
+import { promoteBundledGoetheB2Available, promoteBundledIeltsAvailable } from './package-importer.mjs';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -455,7 +458,12 @@ export async function provisionPersistent({ config = persistentConfig() } = {}) 
     await applyTelcB2ApprovedReviews(migrationPool);
     await promoteBundledTelcB2Available(migrationPool);
     await importBundledGoetheB2Package(migrationPool);
+    await applyExamPublicationApprovedReviews(migrationPool,'goethe-zertifikat-b2');
+    await promoteBundledGoetheB2Available(migrationPool);
     await importBundledIeltsPackage(migrationPool);
+    await applyExamPublicationApprovedReviews(migrationPool,'ielts-academic');
+    await promoteBundledIeltsAvailable(migrationPool);
+    await fulfilPendingPilotExamCredits(migrationPool);
     for (const role of ['auth', 'learner', 'worker', 'deletion', 'payments', 'provisioner']) opened[role] = persistentRolePool(config, role);
     const pools = {
       config,
@@ -501,7 +509,12 @@ export async function migrate({ config = persistentConfig() } = {}) {
     await applyTelcB2ApprovedReviews(migrationPool);
     await promoteBundledTelcB2Available(migrationPool);
     await importBundledGoetheB2Package(migrationPool);
+    await applyExamPublicationApprovedReviews(migrationPool,'goethe-zertifikat-b2');
+    await promoteBundledGoetheB2Available(migrationPool);
     await importBundledIeltsPackage(migrationPool);
+    await applyExamPublicationApprovedReviews(migrationPool,'ielts-academic');
+    await promoteBundledIeltsAvailable(migrationPool);
+    await fulfilPendingPilotExamCredits(migrationPool);
     return { ...result, schema: config.schema };
   } finally {
     if (migrationPool) await migrationPool.end().catch(() => {});

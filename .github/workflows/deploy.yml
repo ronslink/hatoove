@@ -116,7 +116,7 @@ jobs:
           INDEXNOW_KEY: 16a91221eb78411198dbd6254bf9e653
         run: |
           set -euo pipefail
-          for url in "https://hatoove.com/api/ready" "https://hatoove.com/" "https://hatoove.com/telc-deutsch-b1" "https://hatoove.com/signin?mode=signup" "https://hatoove.com/sitemap.xml"; do
+          for url in "https://hatoove.com/api/ready" "https://hatoove.com/" "https://hatoove.com/telc-deutsch-b1" "https://hatoove.com/goethe-zertifikat-b2" "https://hatoove.com/ielts-academic" "https://hatoove.com/signin?mode=signup" "https://hatoove.com/sitemap.xml"; do
             code="$(curl --silent --show-error --max-time 15 -o /dev/null -w '%{http_code}' "$url")"
             echo "$url -> $code"
             test "$code" = "200"

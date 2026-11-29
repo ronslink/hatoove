@@ -47,7 +47,7 @@ async function queued(language = 'de', binding = null, examId = 'telc-deutsch-b1
   let prep = (await port.listPreparations(owner))[0];
   if (examId !== 'telc-deutsch-b1') {
     prep = (await port.createPreparation(owner,examId)).preparation;
-    await db.admin.query('INSERT INTO entitlements(owner_id,exam_id,allowance,used,reserved) VALUES($1,$2,10,0,0)',[owner,examId]);
+    assert.deepEqual(await one('SELECT allowance,used,reserved FROM entitlements WHERE owner_id=$1 AND exam_id=$2',[owner,examId]),{allowance:10,used:0,reserved:0},'signup grants the selected exam its initial allowance');
   }
   const attempt = await port.create(owner,null,binding,prep.id);
   const draft = await port.save(owner,attempt.id,1,text);
