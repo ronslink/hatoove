@@ -17,12 +17,12 @@ const SAMPLE_RATE = 24000;
 const GAP_MS = 700;
 
 export const GOETHE_B2_VOICES = Object.freeze({
-  'Moderatorin': 'de-DE-Standard-G',
-  'Moderator': 'de-DE-Standard-H',
+  'Moderatorin': 'de-DE-Studio-C',
+  'Moderator': 'de-DE-Studio-B',
   'Anrufbeantworter': 'de-DE-Standard-G',
   'Durchsage': 'de-DE-Standard-H',
   'Sprecherin 1': 'de-DE-Standard-G',
-  'Sprecherin 2': 'de-DE-Standard-G',
+  'Sprecherin 2': 'de-DE-Studio-C',
   'Prof. Baumann': 'de-DE-Standard-H',
   'Katja': 'de-DE-Standard-G',
   'Daniel': 'de-DE-Standard-H',
@@ -48,11 +48,12 @@ export function segmentTranscript(transcript) {
   const tail = transcript.slice(last).trim();
   if (tail) parts.push({ speaker, text: tail });
   for (const part of parts) {
-    if (part.speaker !== null && !(part.speaker in GOETHE_B2_VOICES)) throw new Error('unmapped speaker label: ' + part.speaker);
+    if (part.speaker !== null && part.speaker!=='Pause' && !(part.speaker in GOETHE_B2_VOICES)) throw new Error('unmapped speaker label: ' + part.speaker);
+    if (part.speaker==='Pause'&&!/^(5|15|30|45|60)$/.test(part.text)) throw new Error('invalid pause');
     if (!part.text) throw new Error('empty speaker turn');
     if (part.text.length > 4500) throw new Error('turn exceeds provider limit');
   }
-  return parts.map((part) => ({ voice: part.speaker === null ? NARRATOR : GOETHE_B2_VOICES[part.speaker], text: part.text }));
+  return parts.map((part) => part.speaker==='Pause'?{pauseMs:Number(part.text)*1000}:({ voice: part.speaker === null ? NARRATOR : GOETHE_B2_VOICES[part.speaker], text: part.text }));
 }
 
 async function synthesize(part, key, attempt = 1) {
@@ -134,7 +135,7 @@ async function main() {
       if (only && rec.id !== only) continue;
       const turns = segmentTranscript(rec.transcript);
       const pcmList = [];
-      for (const turn of turns) pcmList.push(await synthesize(turn, key));
+      for (const turn of turns) pcmList.push(turn.pauseMs?Buffer.alloc(SAMPLE_RATE*2*turn.pauseMs/1000):await synthesize(turn, key));
       const wav = assemble(pcmList);
       const parsed = parsePcmWav(wav);
       const filename = rec.id.replace('-', '.') + '-' + rec.mediaVersion + '.wav';
@@ -152,7 +153,7 @@ async function main() {
         mimeType: 'audio/wav',
         reviewStatus: 'unreviewed',
         rightsStatus: 'generated',
-        source: `Google Cloud Text-to-Speech, de-DE-Standard-G/H (machine speech); script authored in content/exams/${EXAM}/listening-source.json#${rec.id}`,
+        source: `Google Cloud Text-to-Speech, de-DE-Standard-G/H and de-DE-Studio-B/C (machine speech); script authored in content/exams/${EXAM}/listening-source.json#${rec.id}`,
       });
       console.log(`SYNTH ${rec.id} -> ${relPath} (${wav.length} bytes, ${parsed.durationMs} ms)`);
     }

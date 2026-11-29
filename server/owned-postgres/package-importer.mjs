@@ -299,8 +299,10 @@ export async function importBundledTelcB2Package(pool) {
 
 /** Persistent runtime initialization for the bundled Goethe-Zertifikat B2 complete written package (LV + HV + SA). */
 export async function importBundledGoetheB2Package(pool) {
+  const original=JSON.parse(await readFile(new URL('../../content/exams/goethe-zertifikat-b2/releases/complete-v4.json',import.meta.url),'utf8'));
+  await importPackage(pool,original,{publisher:'bundled-goethe-b2-source',activation:'if-missing'});
   const goetheB2=JSON.parse(await readFile(new URL('../../content/exams/goethe-zertifikat-b2/listening-package.json',import.meta.url),'utf8'));
-  return importPackage(pool,goetheB2,{publisher:'bundled-goethe-b2-source',activation:'if-missing'});
+  return importPackage(pool,goetheB2,{publisher:'bundled-goethe-b2-source',activation:'if-current',expectedRelease:'v4'});
 }
 
 /** Reference-only v5 available release derived from the approved bundled DTZ v4 package. */

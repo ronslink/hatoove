@@ -3,7 +3,7 @@
  * Offline verification of the Goethe-Zertifikat B2 exam package:
  * - LV1–LV5 (30 items) + Writing (Tasks A/B + writing.goethe-b2@v1 rubric)
  * - Listening transcripts & speaker mapping (HV1–HV4, 30 items across 8 recordings, playback 1/2/1/2)
- * - Complete written form v2, release v4 (LV 65m + HV 40m + SA 75m = 180m) + all 8 WAV hashes & PCM durations
+ * - Complete written form v3, release v6 (LV 65m + HV 40m + SA 75m = 180m) + all 8 WAV hashes & PCM durations
  * - Stub grader + DeepSeek live grader compatibility
  */
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ import { parsePcmWav } from '../server/media-contract.mjs';
 import { supportedWritingPolicy, GOETHE_B2_POLICY, GOETHE_B2_KIND, GOETHE_B2_KEYS } from '../server/writing-policy.mjs';
 import { stubGrade, validateAssessment } from '../server/owned-postgres/worker.mjs';
 import { buildWritingPrompt, parseDeepSeekAssessment } from '../server/writing-grader-deepseek.mjs';
-import { segmentTranscript } from './goethe-b2-listening-tts-build.mjs';
+import { segmentTranscript, GOETHE_B2_VOICES } from './goethe-b2-listening-tts-build.mjs';
 
 let passed = 0;
 function check(name, fn) {
@@ -30,6 +30,7 @@ check('manifest.json passes validatePackage with 30 LV items, 2 writing tasks an
   const validated = validatePackage(manifest);
   assert.equal(validated.exam.id, 'goethe-zertifikat-b2');
   assert.equal(validated.release.state, 'internal');
+  assert.equal(validated.release.version, 'v5');
   assert.equal(validated.sets.length, 5);
   assert.equal(validated.sets.reduce((n, s) => n + s.itemCount, 0), 30);
   assert.deepEqual(validated.sets.map((s) => [s.family, s.itemCount, s.interaction]), [
@@ -90,6 +91,8 @@ check('listening-source.json has 30 HV items across 8 recordings with valid spea
   ]);
   for (const part of listeningSource.parts) {
     for (const rec of part.recordings) {
+      assert.equal(part.version, 'v2');
+      assert.equal(rec.mediaVersion, 'v2');
       assert(segmentTranscript(rec.transcript).length > 0, `${rec.id} has no turns`);
       for (const q of rec.questions) {
         assert(Object.hasOwn(q.options, q.answer), `${rec.id} Q${q.n} answer not in options`);
@@ -99,16 +102,18 @@ check('listening-source.json has 30 HV items across 8 recordings with valid spea
   }
 });
 
-check('listening-package.json (v4) passes validatePackage, validateCompleteForm and all 8 WAV byte/hash/PCM checks', () => {
+check('listening-package.json (v6) passes validatePackage, validateCompleteForm and all 8 WAV byte/hash/PCM checks', () => {
   const pkg = JSON.parse(readFileSync(new URL('../content/exams/goethe-zertifikat-b2/listening-package.json', import.meta.url), 'utf8'));
   const validated = validatePackage(pkg);
-  assert.equal(validated.release.version, 'v4');
+  assert.equal(validated.release.version, 'v6');
   assert.equal(validated.release.state, 'internal');
   assert.equal(validated.forms.length, 3);
   assert.equal(validated.sets.length, 9);
   assert.equal(validated.media.length, 8);
   const complete = validated.forms.find((f) => f.scope === 'complete_supported_written');
   assert(complete, 'missing complete_supported_written form');
+  assert.equal(complete.version, 'v3');
+  assert(validated.media.every(m => m.version === 'v2'));
   validateCompleteForm(validated.exam, validated.blueprint, complete);
   const historicalBlueprint=structuredClone(validated.blueprint),historicalForm=structuredClone(complete);
   historicalBlueprint.version='v2';historicalForm.version='v1';
@@ -128,6 +133,11 @@ check('listening-package.json (v4) passes validatePackage, validateCompleteForm 
     assert.equal(createHash('sha256').update(bytes).digest('hex'), m.sha256, `${m.mediaId} sha256 mismatch`);
     assert.equal(parsePcmWav(bytes).durationMs, m.durationMs, `${m.mediaId} durationMs mismatch`);
   }
+  const weightedMs=listeningSource.parts.reduce((total,part)=>total+part.playback.mock*part.recordings.reduce((sum,recording)=>sum+validated.media.find(m=>m.mediaId===recording.mediaId).durationMs,0),0);
+  assert(weightedMs>=35*60000&&weightedMs<=39*60000,'Expanded listening with permitted repeats must fit the reviewed 35–39 minute audio window');
+  assert.notEqual(GOETHE_B2_VOICES['Sprecherin 1'],GOETHE_B2_VOICES['Sprecherin 2']);
+  assert.notEqual(GOETHE_B2_VOICES.Moderator,GOETHE_B2_VOICES['Prof. Baumann']);
+  assert.equal(new Set(['Moderatorin','Katja','Daniel'].map(name=>GOETHE_B2_VOICES[name])).size,3,'The three attribution speakers use distinct provider voice identities');
 });
 
 console.log(`Goethe-Zertifikat B2 package check: ${passed} passed, 0 failed.`);

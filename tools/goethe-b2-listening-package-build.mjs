@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 /**
  * GOETHE-B2-LISTENING-01 — deterministic builder for `content/exams/goethe-zertifikat-b2/listening-package.json`.
- * Emits blueprint `v2` / release `v2` (`state: "internal"`) containing:
- *   1. `goethe-zertifikat-b2.complete.original01@v1` (LV 3900s + HV 2400s + SA 4500s = 10800s)
- *   2. `goethe-zertifikat-b2.listening.practice@v1`  (untimed HV section practice)
- *   3. `goethe-zertifikat-b2.listening.mock@v1`      (timed 2400s HV section mock)
+ * Emits unchanged structural blueprint `v4` / release `v6` (`state: "internal"`).
+ * Complete, listening-practice and listening-mock forms use `v3` to bind revised content.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -20,7 +18,7 @@ const MANIFEST_PATH = path.join(DIR, 'manifest.json');
 const OUT_PATH = path.join(DIR, 'listening-package.json');
 
 const BLUEPRINT_VERSION = 'v4';
-const RELEASE_VERSION = 'v4';
+const RELEASE_VERSION = 'v6';
 const LV_SECONDS = 3900;
 const HV_SECONDS = 2400;
 const SA_SECONDS = 4500;
@@ -45,6 +43,7 @@ export async function buildGoetheB2ListeningPackage() {
     for (const rec of part.recordings) {
       const desc = descriptors.get(rec.mediaId);
       if (!desc) throw new Error(`missing media descriptor for ${rec.mediaId}`);
+      if (desc.version !== rec.mediaVersion) throw new Error(`missing exact media version for ${rec.mediaId}@${rec.mediaVersion}`);
       const questions = [];
       for (const q of rec.questions) {
         questions.push({ n: q.n, question: q.question, options: q.options });
@@ -71,7 +70,7 @@ export async function buildGoetheB2ListeningPackage() {
 
     hvSets.push({
       setId: `${EXAM}.${part.family.toLowerCase()}.original01`,
-      version: 'v1',
+      version: part.version,
       examId: EXAM,
       family: part.family,
       section: 'HV',
@@ -131,7 +130,7 @@ export async function buildGoetheB2ListeningPackage() {
     forms: [
       {
         id: `${EXAM}.complete.original01`,
-        version: 'v2',
+        version: 'v3',
         title: 'Schriftliche Prüfung · Goethe-Zertifikat B2 (Lesen, Hören, Schreiben)',
         scope: 'complete_supported_written',
         sections: ['LV', 'HV', 'SA'],
@@ -145,7 +144,7 @@ export async function buildGoetheB2ListeningPackage() {
       },
       {
         id: `${EXAM}.listening.practice`,
-        version: 'v2',
+        version: 'v3',
         title: 'Hören · Übung (Goethe-Zertifikat B2)',
         scope: 'section',
         sections: ['HV'],
@@ -157,7 +156,7 @@ export async function buildGoetheB2ListeningPackage() {
       },
       {
         id: `${EXAM}.listening.mock`,
-        version: 'v2',
+        version: 'v3',
         title: 'Hören · Prüfungsmodus (Goethe-Zertifikat B2)',
         scope: 'section',
         sections: ['HV'],

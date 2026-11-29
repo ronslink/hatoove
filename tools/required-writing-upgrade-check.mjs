@@ -19,7 +19,8 @@ const hash=value=>createHash('sha256').update(value).digest('hex');
 if(process.argv.includes('--child')) {
   const config=persistentConfig({...process.env,...credentials}),admin=createAdminPool(config);let pool;
   try {
-    await ensureRolesAndSchema(admin,config);pool=persistentRolePool(config,'migration',{max:1});
+    if(!process.argv.includes('--migration-only'))await ensureRolesAndSchema(admin,config);
+    pool=persistentRolePool(config,'migration',{max:1});
     console.log(JSON.stringify(await applyMigrations(pool,config)));
   } finally {await pool?.end();await admin.end();}
 } else {
@@ -34,14 +35,15 @@ if(process.argv.includes('--child')) {
       if(migration.id<id)fs.writeFileSync(path.join(historical[ending],name),bytes);
     }
   }
-  function child(schema,directory) {
+  function child(schema,directory,{migrationOnly=false}={}) {
     return new Promise((resolve,reject)=>{
       const env={...process.env,...credentials,OWNAPI_PG_SCHEMA:schema,OWNAPI_PG_ROLE_PREFIX:schema,OWNAPI_MIGRATIONS_DIR:directory};
-      const p=spawn(process.execPath,[self,'--child'],{cwd:root,env,windowsHide:true});let stdout='',stderr='';
-      const timer=setTimeout(()=>{p.kill();reject(new Error('migration child timed out'));},180000);
+      const p=spawn(process.execPath,[self,'--child',...(migrationOnly?['--migration-only']:[])],{cwd:root,env,windowsHide:true});let stdout='',stderr='';
+      let failure;
+      const timer=setTimeout(()=>{failure=new Error('migration child timed out');p.kill();},180000);
       p.stdout.on('data',data=>{stdout+=data;});p.stderr.on('data',data=>{stderr+=data;});
-      p.on('error',error=>{clearTimeout(timer);reject(error);});
-      p.on('close',status=>{clearTimeout(timer);resolve({status,stdout,stderr});});
+      p.on('error',error=>{failure=error;});
+      p.on('close',status=>{clearTimeout(timer);if(failure)reject(failure);else resolve({status,stdout,stderr});});
     });
   }
   const succeed=async promise=>{const result=await promise;assert.equal(result.status,0,result.stderr);return JSON.parse(result.stdout);};
@@ -140,8 +142,12 @@ if(process.argv.includes('--child')) {
 
     await fixture('CRLF',async({schema,pool})=>{
       const lock=await pool.connect();await lock.query('SELECT pg_advisory_lock(hashtextextended($1,204))',[schema]);
-      let completed=false;const first=child(schema,complete.LF).then(result=>{completed=true;return result;});
-      const second=child(schema,complete.LF);
+      // fixture() already provisioned roles/schema. Race the migration phase,
+      // not administrator grants/revokes that precede its advisory lock.
+      let completed=false;const first=child(schema,complete.LF,{migrationOnly:true}).then(result=>{completed=true;return result;});
+      const second=child(schema,complete.LF,{migrationOnly:true});
+      const settledPromise=Promise.allSettled([succeed(first),succeed(second)]);
+      let observationError;
       try {
         // Observe actual blocked backends, not a sleep-based race assertion.
         let blocked=false;
@@ -151,8 +157,13 @@ if(process.argv.includes('--child')) {
           blocked=rows[0].n===2;if(!blocked)await new Promise(resolve=>setTimeout(resolve,50));
         }
         assert(blocked,'Both competing runners wait before predecessor/ledger reads');assert.equal(completed,false);
-      } finally {await lock.query('SELECT pg_advisory_unlock(hashtextextended($1,204))',[schema]);lock.release();}
-      const results=await Promise.all([succeed(first),succeed(second)]);
+      } catch(error) {observationError=error;}
+      finally {await lock.query('SELECT pg_advisory_unlock(hashtextextended($1,204))',[schema]);lock.release();}
+      // Drain both processes before fixture teardown, including assertion failures.
+      const settled=await settledPromise;
+      for(const result of settled)if(result.status==='rejected')throw result.reason;
+      if(observationError)throw observationError;
+      const results=settled.map(result=>result.value);
       assert.equal(results.reduce((n,r)=>n+r.applied.filter(item=>item===id).length,0),1);
       assert.equal(results.reduce((n,r)=>n+r.skipped.filter(item=>item===id).length,0),1);
       console.log('PASS concurrent runners serialize, reread ledger and apply0054 exactly once with max=1');
