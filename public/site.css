@@ -102,6 +102,9 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .steps li { display: flex; gap: 16px; }
 .steps li > span { background: var(--peach); color: var(--accent); border-radius: 8px; width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; font-weight: 750; font-size: 12px; }
 .steps h3 { font-size: 18px; }
+.exam-publication .steps h2 { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
+.exam-publication .offer-section p, .exam-publication .faq p { max-width: 75ch; margin-block: 16px; }
+.exam-publication .start-strip .text-link { display: block; margin-block-start: 20px; }
 .steps p { color: var(--muted); font-size: 16px; margin-top: 6px; }
 .start-strip { background: var(--accent); color: var(--on-accent); padding-block: 48px; }
 .start-strip > div { display: grid; grid-template-columns: 1fr 1fr; gap: 85px; align-items: center; }
