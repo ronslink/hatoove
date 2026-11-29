@@ -43,6 +43,8 @@ COPY tools/review-content.mjs ./tools/review-content.mjs
 COPY tools/provider-usage-report.mjs ./tools/provider-usage-report.mjs
 # The media preflight the `media` compose service runs before `app` starts (filesystem only).
 COPY tools/media-mount-check.mjs ./tools/media-mount-check.mjs
+# Deployment validates the rendered model inside this exact image before downtime.
+COPY tools/production-compose-check.mjs ./tools/production-compose-check.mjs
 # NOTE: `data/` is deliberately NOT copied into the image. Every authored corpus is in the database
 # (migrations 0010-0014) and served by the API; the image used to carry 557 KB of JSON that NOTHING in
 # the container read. Removing it means a re-added static route could not serve the corpus even by
