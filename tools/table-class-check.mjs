@@ -436,6 +436,13 @@ export function classifyCatalogue(catalogue, { roles, accountTables = ACCOUNT_TA
           }
         }
       }
+      if (name === 'pilot_exam_credit_grant') {
+        for (const role of [...runtimeRoles, 'PUBLIC']) {
+          const allowed = role === learner ? ['SELECT'] : role === deletion ? ['SELECT','DELETE'] : [];
+          const unexpected = privilegesFor(catalogue,name,role).filter(p => !allowed.includes(p));
+          if (unexpected.length) fail.push(`pilot grant receipt grants unexpected ${unexpected.join('/')} to ${role}`);
+        }
+      }
       if (name.startsWith('payment_')) {
         if (name === 'payment_order' && payments && catalogue.columnGrants.some(g => bare(g.table) === name && g.grantee === payments && g.privilege === 'UPDATE' && ['owner_id','exam_id','product_id','market','currency','amount_minor','allowance','term_days','stripe_price_id'].includes(g.column))) fail.push('payments role may not change order identity or terms');
         for (const role of [learner,worker,auth,provisioner].filter(Boolean)) {
