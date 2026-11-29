@@ -80,7 +80,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { connectionSettings, credentialProperty, poolConnectionOptions, selectedPassword } from './config.mjs';
-import {OWNER_APPROVAL_ID,REPLACEMENT_ID,HISTORICAL_INVENTORY_SHA256,ownerApprovalInventory,lockOwnerApprovalInventory,assertOriginalArtifact,replacementArtifact,hasReplacementMetadata,validateReplacementReceipt} from './owner-approval-upgrade.mjs';
+import {OWNER_APPROVAL_ID,REPLACEMENT_ID,HISTORICAL_INVENTORY_SHA256S,ownerApprovalInventory,lockOwnerApprovalInventory,assertOriginalArtifact,replacementArtifact,hasReplacementMetadata,validateReplacementReceipt} from './owner-approval-upgrade.mjs';
 
 const MIGRATIONS_DIR = process.env.OWNAPI_MIGRATIONS_DIR
   ? new URL(`file://${process.env.OWNAPI_MIGRATIONS_DIR.replaceAll('\\', '/').replace(/\/?$/, '/')}`)
@@ -359,7 +359,7 @@ export async function applyMigrations(pool, config) {
         assertOriginalArtifact(bytes);
         await lockOwnerApprovalInventory(client);
         const inventory=await ownerApprovalInventory(client);
-        if(inventory.sha256!==HISTORICAL_INVENTORY_SHA256) {
+        if(!HISTORICAL_INVENTORY_SHA256S.includes(inventory.sha256)) {
           executed=await replacementArtifact();replacementId=REPLACEMENT_ID;inventorySha=inventory.sha256;
         }
       }

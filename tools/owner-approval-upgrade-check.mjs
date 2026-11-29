@@ -7,7 +7,7 @@ import {randomBytes,randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {persistentConfig,createAdminPool,persistentRolePool,ensureRolesAndSchema,applyMigrations,readLedger,schemaBehind,MIGRATIONS} from '../server/owned-postgres/provision.mjs';
-import {OWNER_APPROVAL_ID,REPLACEMENT_ID,HISTORICAL_INVENTORY_SHA256,ownerApprovalInventory,lockOwnerApprovalInventory} from '../server/owned-postgres/owner-approval-upgrade.mjs';
+import {OWNER_APPROVAL_ID,REPLACEMENT_ID,HISTORICAL_INVENTORY_SHA256S,ownerApprovalInventory,lockOwnerApprovalInventory} from '../server/owned-postgres/owner-approval-upgrade.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const self=fileURLToPath(import.meta.url);
@@ -25,21 +25,30 @@ if(process.argv.includes('--child')) {
   } finally {await pool?.end();await admin.end();}
 } else {
   const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'hatoove-upgrade158-'));
-  const historical=path.join(scratch,'historical');fs.mkdirSync(historical);
-  for(const migration of MIGRATIONS.filter(m=>m.id<OWNER_APPROVAL_ID))fs.copyFileSync(migration.file,path.join(historical,path.basename(fileURLToPath(migration.file))));
+  const historical={},complete={};
+  for(const ending of ['LF','CRLF']) {
+    historical[ending]=path.join(scratch,ending);fs.mkdirSync(historical[ending]);
+    complete[ending]=path.join(scratch,'complete-'+ending);fs.mkdirSync(complete[ending]);
+    for(const migration of MIGRATIONS) {
+      const lf=fs.readFileSync(migration.file,'utf8').replaceAll('\r\n','\n');
+      const bytes=ending==='LF'?lf:lf.replaceAll('\n','\r\n'),name=path.basename(fileURLToPath(migration.file));
+      fs.writeFileSync(path.join(complete[ending],name),bytes);
+      if(migration.id<OWNER_APPROVAL_ID)fs.writeFileSync(path.join(historical[ending],name),bytes);
+    }
+  }
   function child(schema,directory) {
     const env={...process.env,...credentials,OWNAPI_PG_SCHEMA:schema,OWNAPI_PG_ROLE_PREFIX:schema,OWNAPI_PG_ALLOW:'1'};
     if(directory)env.OWNAPI_MIGRATIONS_DIR=directory;else delete env.OWNAPI_MIGRATIONS_DIR;
     return spawnSync(process.execPath,[self,'--child'],{cwd:root,env,encoding:'utf8',timeout:180000});
   }
-  async function fixture(run) {
+  async function fixture(run,ending='LF') {
     const schema='upgrade158_'+randomBytes(6).toString('hex');
     const config=persistentConfig({...process.env,...credentials,OWNAPI_PG_SCHEMA:schema,OWNAPI_PG_ROLE_PREFIX:schema});
     const admin=createAdminPool(config);let pool,learner;
     try {
-      const first=child(schema,historical);assert.equal(first.status,0,first.stderr);
+      const first=child(schema,historical[ending]);assert.equal(first.status,0,first.stderr);
       pool=persistentRolePool(config,'migration');learner=persistentRolePool(config,'learner');
-      assert.equal((await ownerApprovalInventory(pool)).sha256,HISTORICAL_INVENTORY_SHA256,'Production frozen0001–0048 inventory matches pinned historical authorization');
+      assert.equal((await ownerApprovalInventory(pool)).sha256,HISTORICAL_INVENTORY_SHA256S[ending==='LF'?0:1],'Production frozen0001–0048 inventory matches exact pinned checkout variant');
       await run({schema,config,admin,pool,learner});
     } finally {
       await pool?.end();await learner?.end();
@@ -55,8 +64,9 @@ if(process.argv.includes('--child')) {
     await pool.query(`INSERT INTO rubric_version SELECT (jsonb_populate_record(NULL::rubric_version,to_jsonb(r)||jsonb_build_object('rubric_id','synthetic158','content_version_id','synthetic158-rubric','exam_id',$1::text))).* FROM rubric_version r LIMIT 1`,[exam]);
   }
   try {
-    await fixture(async({schema,config,pool,learner})=>{
-      const result=await applyMigrations(pool,config);assert.deepEqual(result.replaced,[]);
+    for(const ending of ['LF','CRLF'])await fixture(async({schema,config,pool,learner})=>{
+      const initial=child(schema,complete[ending]);assert.equal(initial.status,0,initial.stderr);
+      const result=JSON.parse(initial.stdout);assert.deepEqual(result.replaced,[]);
       const original=await receipt(pool,schema),facts=(await ownerApprovalInventory(pool)).sha256;
       assert.equal(original.replacement_id,null);assert.equal(original.superseded_checksum,null);
       assert.equal((await schemaBehind(learner,config)).behind,false);
@@ -68,8 +78,8 @@ if(process.argv.includes('--child')) {
       await assert.rejects(applyMigrations(pool,config),/owner_approval_replacement_invalid/);
       assert.deepEqual(await receipt(pool,schema),incomplete,'Missing0049 checksum is not backfilled into an invented original execution');
       await pool.query('UPDATE hatoove_migrations SET checksum=$1 WHERE id=$2',[original.checksum,OWNER_APPROVAL_ID]);
-    });
-    console.log('PASS exact historical inventory executes original; already-applied facts/checksum survive restart');
+    },ending);
+    console.log('PASS exact LF and CRLF historical inventories execute original; already-applied facts/checksum survive restart');
 
     await fixture(async({schema,config,pool,learner,admin})=>{
       await addRubric(pool);
@@ -90,7 +100,7 @@ if(process.argv.includes('--child')) {
       assert.equal((await schemaBehind(learner,config)).behind,true,'Lost replacement metadata cannot masquerade as original execution');
       await assert.rejects(applyMigrations(pool,config),/checksum mismatch/);
       await pool.query('UPDATE hatoove_migrations SET replacement_id=$1,superseded_checksum=$2,inventory_sha256=$3 WHERE id=$4',[saved.replacement_id,saved.superseded_checksum,saved.inventory_sha256,OWNER_APPROVAL_ID]);
-      for(const [field,value] of [['replacement_id','unknown'],['replacement_id',null],['superseded_checksum','0'.repeat(64)],['checksum','0'.repeat(64)],['inventory_sha256','invalid'],['inventory_sha256',HISTORICAL_INVENTORY_SHA256]]) {
+      for(const [field,value] of [['replacement_id','unknown'],['replacement_id',null],['superseded_checksum','0'.repeat(64)],['checksum','0'.repeat(64)],['inventory_sha256','invalid'],...HISTORICAL_INVENTORY_SHA256S.map(sha=>['inventory_sha256',sha])]) {
         await pool.query(`UPDATE hatoove_migrations SET ${field}=$1 WHERE id=$2`,[value,OWNER_APPROVAL_ID]);
         assert.equal((await schemaBehind(learner,config)).behind,true);
         await assert.rejects(applyMigrations(pool,config),/owner_approval_replacement_invalid/);

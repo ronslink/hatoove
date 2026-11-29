@@ -7,6 +7,8 @@ export const REPLACEMENT_ID='0049-preserve-review-state-v1';
 export const REPLACEMENT_FILE=new URL('../migration-replacements/0049-preserve-review-state-v1.sql',import.meta.url);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 export const HISTORICAL_INVENTORY_SHA256='682192f7c46e93788e41fbcb27c53795a7537a6196c2bbafebff1cae69ca37ef';
+// Exact frozen LF and CRLF SQL inventories; do not normalize arbitrary authored content.
+export const HISTORICAL_INVENTORY_SHA256S=Object.freeze([HISTORICAL_INVENTORY_SHA256,'2715e23ba22a571d3c7928c4602d4675f0306cbfdc70f4d0fd3b81da72dc85b0']);
 const ORIGINAL_SHA256='88d890e0ff010c2e7a2df7cfe776d9a81e9aed079625524cc26ea7c9568369a9';
 const REPLACEMENT_SHA256='9cdb8064721b7fa19f8f2c285209f55d4a000429b2d996ee53402b5df5c92941';
 const invalid=()=>{throw new Error('owner_approval_replacement_invalid');};
@@ -59,7 +61,7 @@ export function hasReplacementMetadata(row) {
 }
 
 export async function validateReplacementReceipt(row,originalBytes) {
-  if(row.id!==OWNER_APPROVAL_ID||row.replacement_id!==REPLACEMENT_ID||!/^[0-9a-f]{64}$/.test(row.inventory_sha256??'')||row.inventory_sha256===HISTORICAL_INVENTORY_SHA256)invalid();
+  if(row.id!==OWNER_APPROVAL_ID||row.replacement_id!==REPLACEMENT_ID||!/^[0-9a-f]{64}$/.test(row.inventory_sha256??'')||HISTORICAL_INVENTORY_SHA256S.includes(row.inventory_sha256))invalid();
   assertOriginalArtifact(originalBytes);
   const compatible=(bytes,sha)=>digest(bytes)===sha||digest(Buffer.from(bytes.toString('utf8').replaceAll('\r\n','\n')) )===sha||digest(Buffer.from(bytes.toString('utf8').replaceAll('\r\n','\n').replaceAll('\n','\r\n')))===sha;
   if(!compatible(originalBytes,row.superseded_checksum)||!compatible(await replacementArtifact(),row.checksum))invalid();
