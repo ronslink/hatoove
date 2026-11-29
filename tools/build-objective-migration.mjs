@@ -112,7 +112,7 @@ export function canonicalSourceRecord(text, file) {
  * Split one authored set into the learner-facing payload and the secret key side.
  * Answers are collected by item id so the key is addressable per item (`texts[0].answer` -> `1`).
  */
-function splitSet(family, set) {
+export function splitSet(family, set) {
   const payload = {};
   const answers = {};
   const explanations = {};

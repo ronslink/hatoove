@@ -86,6 +86,8 @@ jobs:
         run: node tools/seo-check.mjs
       - name: Public exam routes, translations and supported-scope disclosures
         run: node tools/public-exam-check.mjs
+      - name: Held LV2 content shape and learner answer-key separation
+        run: node tools/pool-02-check.mjs
       # THE PILOT WINDOW IS CONFIGURED, NOT PROSE. Leg S10 of the step above holds the landing page's FAQ (and
       # its JSON-LD answer) to the date declared as `PILOT_FREE_UNTIL` in compose.production.yaml, so
       # editing one without the other goes red. This step covers the runtime half of the same value:
