@@ -5,13 +5,14 @@ import { readMediaBytes } from '../media-contract.mjs';
 import { BODY_LIMIT_BYTES } from '../owned-api.mjs';
 
 const fail=message=>{const e=new Error(message);e.code='package_conflict';throw e;};
-export async function importPackage(pool,input,{dryRun=false,publisher='content-cli',mediaRoot,activation='new-release'}={}) {
+export async function importPackage(pool,input,{dryRun=false,publisher='content-cli',mediaRoot,activation='new-release',expectedRelease}={}) {
   const p=validatePackage(input);
   if(typeof publisher!=='string'||!publisher.trim()||publisher.length>200) throw new Error('publisher required');
-  if(!['new-release','none','if-missing'].includes(activation)) throw new Error('invalid release activation');
+  if(!['new-release','none','if-missing','if-current'].includes(activation)) throw new Error('invalid release activation');
+  if(activation==='if-current'?!/^v[1-9][0-9]*$/.test(expectedRelease??''):expectedRelease!==undefined)throw new Error('invalid expected release');
   // Explicit publication verifies bytes before BEGIN. Initialization first locks/checks the head:
   // an existing installation must not need unused bundled media or change its selected release.
-  if(activation!=='if-missing') for(const media of p.media||[]) await readMediaBytes(media,{mediaRoot});
+  if(!['if-missing','if-current'].includes(activation)) for(const media of p.media||[]) await readMediaBytes(media,{mediaRoot});
   const client=await pool.connect();
   const changes=[];
   const commands=[];
@@ -20,10 +21,11 @@ export async function importPackage(pool,input,{dryRun=false,publisher='content-
   try {
     const role=(await client.query(`SELECT current_user=(SELECT pg_get_userbyid(nspowner) FROM pg_namespace WHERE nspname=current_schema()) AS publisher`)).rows[0];
     if(!role.publisher) throw new Error('content publishing requires the schema-owner migration role');
-    if(activation==='if-missing') {
+    if(['if-missing','if-current'].includes(activation)) {
       await client.query('BEGIN');begun=true;
       await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1,7351))",[p.exam.id]);
-      if((await client.query('SELECT 1 FROM exam_release_head WHERE exam_id=$1',[p.exam.id])).rowCount) {
+      const head=(await client.query('SELECT release_version FROM exam_release_head WHERE exam_id=$1',[p.exam.id])).rows[0]?.release_version;
+      if(activation==='if-missing'?head!==undefined:head!==expectedRelease) {
         await client.query('ROLLBACK');
         return {examId:p.exam.id,releaseVersion:p.release.version,sha256:packageHash(p),publisher,dryRun,changes:[],unchanged:true,reviewProof:[]};
       }
@@ -229,6 +231,8 @@ export async function importPackage(pool,input,{dryRun=false,publisher='content-
     if(activation==='if-missing' || (!release && activation==='new-release'))
       plan('activate release '+p.release.version,'INSERT INTO exam_release_head(exam_id,release_version) VALUES($1,$2) ON CONFLICT(exam_id) '
         +(activation==='if-missing'?'DO NOTHING':'DO UPDATE SET release_version=excluded.release_version'),[p.exam.id,p.release.version]);
+    if(activation==='if-current')
+      plan('activate release '+p.release.version,'UPDATE exam_release_head SET release_version=$2 WHERE exam_id=$1 AND release_version=$3',[p.exam.id,p.release.version,expectedRelease]);
     const reviewProof=[];
     if(p.release.state==='available') {
       // Public publication follows an internal import and exact named/baseline review. New
@@ -301,8 +305,11 @@ export async function importBundledGoetheB2Package(pool) {
 
 /** Reference-only v5 available release derived from the approved bundled DTZ v4 package. */
 export async function importBundledIeltsPackage(pool) {
+  // Retain the exact v1 content and audio for existing immutable attempts and receipts.
+  const original=JSON.parse(await readFile(new URL('../../content/exams/ielts-academic/releases/v1.json',import.meta.url),'utf8'));
+  await importPackage(pool,original,{publisher:'bundled-ielts-academic-source',activation:'if-missing'});
   const ielts=JSON.parse(await readFile(new URL('../../content/exams/ielts-academic/manifest.json',import.meta.url),'utf8'));
-  return importPackage(pool,ielts,{publisher:'bundled-ielts-academic-source',activation:'if-missing'});
+  return importPackage(pool,ielts,{publisher:'bundled-ielts-academic-source',activation:'if-current',expectedRelease:'v1'});
 }
 
 /** Reference-only v5 available release derived from the approved bundled DTZ v4 package. */

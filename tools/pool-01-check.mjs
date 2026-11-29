@@ -719,6 +719,7 @@ async function postgresLegs() {
   const telcB2Package = validatePackage(JSON.parse(read('content/exams/telc-deutsch-b2/listening-package.json')));
   const goetheB2Package = validatePackage(JSON.parse(read('content/exams/goethe-zertifikat-b2/listening-package.json')));
   const ieltsPackage = validatePackage(JSON.parse(read('content/exams/ielts-academic/manifest.json')));
+  const ieltsOriginalPackage = validatePackage(JSON.parse(read('content/exams/ielts-academic/releases/v1.json')));
 
   /* ---------------------------------------------------- a real migration into a scratch schema */
   const leg = 'pool01_l1';
@@ -900,8 +901,12 @@ async function postgresLegs() {
         content_version_id:id,kind,family,exam_id:exam,review_status:'unreviewed',rights_status:'generated',
         content_sha256:packageHash(item),source_path:'content/exams/'+exam+'/'+file+'#'+id,
       }));
-      const declared = [...declaredFrom(listeningPackage), ...declaredFrom(dtzPackage), ...declaredFrom(goetheB1Package), ...declaredFrom(telcB2Package), ...declaredFrom(goetheB2Package), ...declaredFrom(ieltsPackage)]
-        .sort((a,b) => a.content_version_id.localeCompare(b.content_version_id));
+      const exactDeclarations=new Map();
+      for(const row of [...declaredFrom(listeningPackage),...declaredFrom(dtzPackage),...declaredFrom(goetheB1Package),...declaredFrom(telcB2Package),...declaredFrom(goetheB2Package),...declaredFrom(ieltsOriginalPackage),...declaredFrom(ieltsPackage)]) {
+        if(exactDeclarations.has(row.content_version_id))assert.deepEqual(row,exactDeclarations.get(row.content_version_id),'Repeated immutable identity must have identical declarations');
+        exactDeclarations.set(row.content_version_id,row);
+      }
+      const declared=[...exactDeclarations.values()].sort((a,b)=>a.content_version_id.localeCompare(b.content_version_id));
       assert.deepEqual(unrecorded, declared, 'only exact imported declarations may lack a later rights override; every migrated row keeps its decision');
       const release = (await legAdmin.query(
         `SELECT sha256, publisher, manifest FROM "${leg}".exam_release WHERE exam_id=$1 AND version=$2`,

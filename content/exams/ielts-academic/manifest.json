@@ -155,14 +155,14 @@
     ]
   },
   "release": {
-    "version": "v1",
+    "version": "v2",
     "state": "internal",
     "resumeBlockedReleases": []
   },
   "forms": [
     {
       "id": "ielts-academic.complete.original01",
-      "version": "v1",
+      "version": "v2",
       "title": "IELTS Academic: Listening, Reading and Writing practice",
       "scope": "complete_supported_written",
       "sections": [
@@ -196,19 +196,19 @@
         },
         {
           "setId": "ielts-academic.hv4.original01",
-          "version": "v1",
+          "version": "v2",
           "interaction": "fixed_audio",
           "itemCount": 10
         },
         {
           "setId": "ielts-academic.lv1.original01",
-          "version": "v1",
+          "version": "v2",
           "interaction": "single_choice",
           "itemCount": 13
         },
         {
           "setId": "ielts-academic.lv2.original01",
-          "version": "v1",
+          "version": "v2",
           "interaction": "single_choice",
           "itemCount": 13
         },
@@ -236,7 +236,7 @@
     },
     {
       "id": "ielts-academic.reading.original01",
-      "version": "v1",
+      "version": "v2",
       "title": "Academic Reading: three passages",
       "scope": "section",
       "sections": [
@@ -248,13 +248,13 @@
       "members": [
         {
           "setId": "ielts-academic.lv1.original01",
-          "version": "v1",
+          "version": "v2",
           "interaction": "single_choice",
           "itemCount": 13
         },
         {
           "setId": "ielts-academic.lv2.original01",
-          "version": "v1",
+          "version": "v2",
           "interaction": "single_choice",
           "itemCount": 13
         },
@@ -268,7 +268,7 @@
     },
     {
       "id": "ielts-academic.listening.original01",
-      "version": "v1",
+      "version": "v2",
       "title": "Listening: four parts",
       "scope": "section",
       "sections": [
@@ -299,7 +299,7 @@
         },
         {
           "setId": "ielts-academic.hv4.original01",
-          "version": "v1",
+          "version": "v2",
           "interaction": "fixed_audio",
           "itemCount": 10
         }
@@ -755,7 +755,7 @@
       "source": "Original Hatoove IELTS Academic listening scripts and items, AI-assisted authorship 2026-11-28; human review pending. Google Cloud TTS fixed recordings, distinct speaker voices. No official exam text copied."
     },
     {
-      "version": "v1",
+      "version": "v2",
       "examId": "ielts-academic",
       "reviewStatus": "unreviewed",
       "rightsStatus": "generated",
@@ -771,7 +771,7 @@
           {
             "id": "hv4-original01",
             "mediaId": "ielts-academic.hv4.original01.audio",
-            "mediaVersion": "v1",
+            "mediaVersion": "v2",
             "label": "Part 4: Designing products for repair",
             "questions": [
               {
@@ -895,7 +895,7 @@
       "source": "Original Hatoove IELTS Academic listening scripts and items, AI-assisted authorship 2026-11-28; human review pending. Google Cloud TTS fixed recordings, distinct speaker voices. No official exam text copied."
     },
     {
-      "version": "v1",
+      "version": "v2",
       "examId": "ielts-academic",
       "reviewStatus": "unreviewed",
       "rightsStatus": "generated",
@@ -951,7 +951,7 @@
           },
           {
             "n": 5,
-            "question": "The redesign removed every printed reference book. Choose TRUE, FALSE or NOT GIVEN.",
+            "question": "The redesign removed every printed book. Choose TRUE, FALSE or NOT GIVEN.",
             "options": {
               "a": "TRUE",
               "b": "FALSE",
@@ -1070,7 +1070,7 @@
       "source": "Original Hatoove practice passages and questions authored with AI assistance on 2026-11-28. Named places and research programmes are fictional teaching scenarios; no official IELTS passages or items copied. Human content review pending."
     },
     {
-      "version": "v1",
+      "version": "v2",
       "examId": "ielts-academic",
       "reviewStatus": "unreviewed",
       "rightsStatus": "generated",
@@ -1192,22 +1192,22 @@
           },
           {
             "n": 25,
-            "question": "Which conclusion is supported by the final paragraph?",
-            "options": {
-              "a": "More recorded calls necessarily mean more individual birds.",
-              "b": "Acoustic evidence is most useful when its limits are considered.",
-              "c": "Visual surveys cannot reveal changes near restored channels.",
-              "d": "Two seasons are sufficient to measure all population changes."
-            }
-          },
-          {
-            "n": 26,
             "question": "Why were both missed calls and false identifications reported?",
             "options": {
               "a": "To show that the equipment had failed completely.",
               "b": "To avoid concealing uneven patterns of error.",
               "c": "To remove the need for specialist judgement.",
               "d": "To establish which site had the most visitors."
+            }
+          },
+          {
+            "n": 26,
+            "question": "Which conclusion is supported by the final paragraph?",
+            "options": {
+              "a": "More recorded calls necessarily mean more individual birds.",
+              "b": "Acoustic evidence is most useful when its limits are considered.",
+              "c": "Visual surveys cannot reveal changes near restored channels.",
+              "d": "Two seasons are sufficient to measure all population changes."
             }
           }
         ]
@@ -1239,8 +1239,8 @@
         "22": "Paragraph E contrasts path-side fence posts with the marsh interior.",
         "23": "Paragraph G discusses retention limits and restricted access to intelligible conversations.",
         "24": "Paragraph F mentions residents' knowledge of a factory's working hours.",
-        "25": "Paragraph H gives alternative explanations and combines recordings with other observations.",
-        "26": "Paragraph D explains that a single correctness percentage would hide errors concentrated in particular conditions."
+        "25": "Paragraph D explains that a single correctness percentage would hide errors concentrated in particular conditions.",
+        "26": "Paragraph H gives alternative explanations and combines recordings with other observations."
       },
       "source": "Original Hatoove practice passages and questions authored with AI assistance on 2026-11-28. Named places and research programmes are fictional teaching scenarios; no official IELTS passages or items copied. Human content review pending."
     },
@@ -1474,12 +1474,12 @@
     },
     {
       "mediaId": "ielts-academic.hv4.original01.audio",
-      "version": "v1",
+      "version": "v2",
       "examId": "ielts-academic",
-      "path": "content/exams/ielts-academic/audio/hv4.original01-v1.wav",
-      "sha256": "6ec54b9d90f83f856942b2eada249d19b57e79d4065dd1151f875c2e00a01c7f",
-      "byteLength": 21634530,
-      "durationMs": 450718,
+      "path": "content/exams/ielts-academic/audio/hv4.original01-v2.wav",
+      "sha256": "c653a440d0e56dff498ab0cc9bb797b1f2297cbc1f5bba9ccdbd8cfddca4ed9d",
+      "byteLength": 21683660,
+      "durationMs": 451742,
       "mimeType": "audio/wav",
       "reviewStatus": "unreviewed",
       "rightsStatus": "generated",
