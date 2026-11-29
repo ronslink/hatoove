@@ -71,6 +71,7 @@
  */
 
 import pg from 'pg';
+import { fulfilPendingPilotExamCredits } from './pilot-exam-credits.mjs';
 import { importDefaultPackage, importBundledDtzPackage, promoteBundledDtzAvailable, importBundledGoetheB1Package, promoteBundledGoetheB1Available, importBundledTelcB2Package, promoteBundledTelcB2Available, importBundledGoetheB2Package, importBundledIeltsPackage } from './package-importer.mjs';
 import { applyDtzApprovedReviews } from './dtz-review-approval.mjs';
 import { applyGoetheB1ApprovedReviews } from './goethe-b1-review-approval.mjs';
@@ -462,6 +463,7 @@ export async function provisionPersistent({ config = persistentConfig() } = {}) 
     await importBundledIeltsPackage(migrationPool);
     await applyExamPublicationApprovedReviews(migrationPool,'ielts-academic');
     await promoteBundledIeltsAvailable(migrationPool);
+    await fulfilPendingPilotExamCredits(migrationPool);
     for (const role of ['auth', 'learner', 'worker', 'deletion', 'payments', 'provisioner']) opened[role] = persistentRolePool(config, role);
     const pools = {
       config,
@@ -512,6 +514,7 @@ export async function migrate({ config = persistentConfig() } = {}) {
     await importBundledIeltsPackage(migrationPool);
     await applyExamPublicationApprovedReviews(migrationPool,'ielts-academic');
     await promoteBundledIeltsAvailable(migrationPool);
+    await fulfilPendingPilotExamCredits(migrationPool);
     return { ...result, schema: config.schema };
   } finally {
     if (migrationPool) await migrationPool.end().catch(() => {});

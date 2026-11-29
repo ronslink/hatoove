@@ -1,0 +1,13 @@
+# Pilot allowance once per exam
+
+Execution PILOT-EXAM-CREDITS-20261129-A; author grading_review; base 3d49e1a70c252ec862622d977423e0300de44697; isolated branch codex/pilot-exam-credits-20261129. Coordinator lease: 60 minutes with 15-minute checkpoints; independent review required.
+
+Ron selected “Existing allowance once per exam (Recommended)” after reviewing the provider-budget/policy question. Default production allowance is ten credits for each of the six enabled exams. A non-null configured registration allowance is recorded unchanged for each supported exam, including zero. Null creates no grant. New grants retain the existing free-pilot policy of null expiry; no new expiry promise is introduced.
+
+Migration 0055 snapshots legacy eligibility once from existence of a telc Deutsch B1 entitlement. It creates fixed-ten intents, never copies a current or purchased balance, and never updates existing allowance, usage, reservations or expiry. Legacy accounts with no telc entitlement are excluded. Historical signup allowance cannot be reconstructed: an account whose telc entitlement was later created by a purchase qualifies at upgrade, while its paid balance remains untouched. This existence-based criterion is explicit because older registration stored no independent allowance receipt.
+
+`pilot_exam_credit_grant` is account-owned operational metadata with a direct owner foreign key, FORCE RLS, learner-only own SELECT, and owner-scoped deletion SELECT/DELETE. Export includes only the learner's own exam, allowance, eligibility basis, timestamps and disposition. Runtime roles cannot insert/update receipts or execute the grant function. It is included in account deletion and its read-back census.
+
+Each receipt has one supported exam ID, amount and pending/fulfilled state. Missing packages leave durable pending intents; provisioning fulfils them after all bundled imports. Fulfilment locks the account and receipt, inserts an entitlement only if absent, then records inserted/existing disposition in the same transaction. Existing expired, exhausted, reserved or purchased balances consume the receipt without mutation. A fulfilled receipt never recreates a removed balance. Exam switching, preparation recreation, retries and later purchases do not infer eligibility or reset receipts.
+
+Scope: new frozen SQL/hash, sessions/provision integration, owner export/deletion/classification, focused PostgreSQL regression and this task record. Tests use randomized schemas on the explicitly authorized disposable PostgreSQL fixture, no learner data or provider/email/payment calls. Deployment, push, CI registration and central records remain coordinator-owned. Validation and final commit are recorded in the author handoff.
