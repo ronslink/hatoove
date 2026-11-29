@@ -1,6 +1,6 @@
 # Goethe-Zertifikat B2 content revision
 
-This is an internal, unreviewed authoring draft. The revised reading/writing input is release `v5`; the complete package builder targets release `v6`. The existing `listening-package.json` remains the historical complete `v4` package until the coordinator reviews the text, synthesizes and checks all eight new `v2` recordings, and rebuilds it. Do not treat an unchanged old recording as evidence for a revised transcript. The builder refuses a source/media version mismatch.
+This is an internal candidate awaiting qualified human review. The revised reading/writing input is release `v5`; `listening-package.json` is the complete `v6` package with eight newly synthesized and verified `v2` recordings. Historical complete `v4` remains in the versioned archive. An old recording is never used as evidence for a revised transcript; the builder refuses a source/media version mismatch.
 
 Original AI-assisted Hatoove practice material is used throughout. The people, conversations and situations are authored teaching scenarios, not interviews with identified real experts or official Goethe-Institut examination questions. Speaking, official scores, calibrated difficulty and readiness claims are excluded. Human content/rubric review, full audio listening and physical-device acceptance remain outstanding.
 
@@ -8,11 +8,13 @@ Original AI-assisted Hatoove practice material is used throughout. The people, c
 
 - All eight listening scripts now contain sustained discourse, with qualifications, alternative proposals and contextual detail. The 30 questions have revised distractors, explicit keys and explanations. The playback policy remains `1/2/1/2`.
 - HV1 true/false keys are `R,F,F,F,R`; question 5 distinguishes the unchanged discussion start from the delayed question-and-answer session.
-- The 25 three-option comprehension questions across LV3/HV1/HV2/HV4 have eight `a`, eight `b` and nine `c` keys. HV3 uses all three speakers: `b,a,c,b,c,a`. Its moderator and Katja need recognisably distinct synthesis voices.
+- The 25 three-option comprehension questions across LV3/HV1/HV2/HV4 have eight `a`, eight `b` and nine `c` keys. HV3 uses all three speakers: `b,a,c,b,c,a`. Its moderator and Katja now use different provider voice identities; human audition remains required.
 - LV2 keys are `d,a,g,b,h,e`; its unused sentences are topical alternatives. LV4 keys are `e,b,g,a,f,c`; LV5 keys are `f,b,d`. The original examples remain excluded from the answer options. LV3 has plausible alternatives and `c,a,b,a,c,b` keys. LV1 is unchanged.
 - Writing Task A requests approximately 150 words and Task B approximately 100 words. The two tasks remain required; rubric `writing.goethe-b2@v1` is unchanged and remains unreviewed.
 
-## Timing estimate before synthesis
+## Measured recordings and original timing estimate
+
+All eight new version2 WAVs were synthesized on29November2026. Their exact PCM durations total **24.90minutes uniquely and36.07minutes with the permitted1/2/1/2 repeats**, including the authored previews and turn boundaries. The sequence fits the40-minute module without artificial speedup or padding. Byte counts, SHA-256 hashes and PCM duration checks pass for all eight files. Distinct voices use Google de-DE-Standard-G/H and de-DE-Studio-B/C; the two women inHV1-05, the interviewer/professor inHV2 and all three attribution speakers inHV3 have different provider voice identities. Human acoustic audition and difficulty acceptance remain pending.
 
 Counts include spoken question-preview instructions and exclude speaker labels and pause markers. They establish script volume, not audio duration or examination validity.
 
@@ -27,7 +29,7 @@ Counts include spoken question-preview instructions and exclude speaker labels a
 | HV3-01 | 753 | 45 | 1 | 137 |
 | HV4-01 | 666 | 45 | 2 | 123 |
 
-There are 2,949 unique spoken words, or 4,221 with the permitted repeats. Preview pauses total 300 seconds with repeats; they are assigned to reading the questions, not padding the timer. The coordinator measured the rates in the last column from the original recordings. Applying each rate to its revised script gives approximately 31.99 minutes of weighted speech. The previews and the current assembler's 700 ms turn boundaries (57.4 seconds weighted) give a provisional total of **37.94 minutes**. This replaces the overly optimistic generic 150–160 words/minute estimate used for the first draft. The revision trims background and repetition while retaining the tested propositions and distractor contrasts; it does not rely on faster speech or additional silence. New voices and longer discourse may behave differently. The coordinator must measure the new WAVs, target approximately 35–39 minutes including meaningful pauses, and ensure the full sequence fits within the 40-minute module. No new audio-duration evidence is claimed here.
+There are 2,949 unique spoken words, or 4,221 with the permitted repeats. Preview pauses total 300 seconds with repeats; they are assigned to reading the questions, not padding the timer. The coordinator measured the rates in the last column from the original recordings. Applying each rate to its revised script gives approximately 31.99 minutes of weighted speech. The previews and the current assembler's 700 ms turn boundaries (57.4 seconds weighted) give a provisional total of **37.94 minutes**. This replaces the overly optimistic generic 150–160 words/minute estimate used for the first draft. The revision trims background and repetition while retaining the tested propositions and distractor contrasts; it does not rely on faster speech or additional silence. New voices and longer discourse may behave differently. This was the pre-synthesis estimate; the measured durations above supersede it and fit the target35–39minute audio window within the40-minute module.
 
 ## Immutable identities
 
@@ -39,4 +41,4 @@ LV2/LV3 become `v2`; LV4/LV5 become `v3`; LV1 remains `v1`. Both writing tasks b
 
 Format reference: [official adult model, including writing on page 24](https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf#page=24), consulted 29 November 2026. [Official practice materials](https://www.goethe.de/ins/de/de/m/prf/gzb2/ue9.html) supply the listening model used as a pacing reference. No official task or transcript has been copied.
 
-Draft checks validate the partial package, all 30 listening keys, supported speaker/pause segmentation, provider turn-length bounds, unchanged original snapshots and refusal to bind old media to new scripts. The full `goethe-b2-package-check.mjs` expects complete `v6` and new recordings, so its final package/media leg cannot pass until coordinator synthesis and rebuilding. These checks do not approve the authored content or establish a B2 difficulty calibration.
+Checks validate the partial package, all30 listening keys, supported speaker/pause segmentation, provider turn-length bounds, unchanged original snapshots and refusal to bind old media to new scripts. The full `goethe-b2-package-check.mjs` now passes completev6 and all new recording byte/hash/PCM checks, enforces a35–39minute weighted audio window and distinct provider voice identities. RealPostgreSQL upgrade checks preserve the oldv4 content/forms/media/receipts while selectingv6, including preloaded-release/retry/future-head cases and a fresh installation. These checks do not approve the authored content or establish a B2 difficulty calibration.

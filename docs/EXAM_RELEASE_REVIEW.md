@@ -1,6 +1,6 @@
 # Goethe B2 and IELTS Academic release review
 
-Engineering completion, content acceptance and catalogue publication are separate. Goethe B2v4 and IELTS Academicv2 remain internal. The runtime uses the configured live DeepSeek grader; offline synthetic fixtures do not represent learner grading. Original authored practice scenarios are teaching material, not claims about real learner data or official exam ownership.
+Engineering completion, content acceptance and catalogue publication are separate. Revised Goethe B2v6 and IELTS Academicv2 remain internal. The runtime uses the configured live DeepSeek grader; offline synthetic fixtures do not represent learner grading. Original authored practice scenarios are teaching material, not claims about real learner data or official exam ownership.
 
 ## Review packets
 
@@ -16,15 +16,15 @@ The current package has40 reading and40 listening items, two required writing ta
 
 Sources checked29November2026: [official Academic Reading format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading), [official Academic Writing format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing), and [shared Listening FAQ, page3](https://www.cambridgeenglish.org/it/Images/269899-ielts-general-training-faqs.pdf#page=3). These establish ordering, writing structure and Part4 preview behavior; they do not validate the difficulty of Hatoove's original content.
 
-## Goethe content blockers
+## Goethe corrections and remaining acceptance
 
-The independent AI preflight checked all60 objective items, both writing tasks and the rubric. Media integrity passes, but the package is not ready for a full-length exam claim:
+The independent AI preflight identified abbreviated listening, answer patterns and writing-length guidance in originalv4. Version6 addresses those findings while retaining every historicalv4 content/media/form identity:
 
-- Audio totals7.59minutes uniquely,11.42minutes with permitted repeats, despite a40-minute module timer. The [official adult model](https://www.goethe.de/en/spr/prf/ueb/pb2.html) has substantially longer listening material. Expand content/pacing or explicitly scope the product as abbreviated practice; a long timer alone is insufficient.
-- LV2 andLV4 keys each runa–f; LV5 runsa–c. All25 three-option comprehension items use onlya/b, andHV3 alternatesb/c. Revise distractors and answer placement so the pattern does not reveal answers.
-- Writing guidance needs alignment with the [official model, page24](https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf#page=24): approximately150 words for TaskA and100 forTaskB. Current TaskB asks120–150.
+- Eight expanded original scripts now have2,949 unique spoken words. New realGoogleTTS recordings measure24.90minutes uniquely and36.07minutes with the required repeats, fitting the40-minute module. Preview pauses serve question reading; no speedup or artificial timer padding was used. Voices are distinct within the two-woman dialogue, interview and three-speaker attribution task. Compare the [official adult model](https://www.goethe.de/en/spr/prf/ueb/pb2.html) during qualified review; timing alone does not establish difficulty.
+- Matching keys and speaker assignments are varied, and the25 three-option comprehension items distribute correct answersa8/b8/c9. Distractors were revised. The independent reviewer checked all60 keys against stimuli, then rechecked all30 listening keys after shortening the scripts; no unsupported key remained in that AI preflight.
+- Both version2 writing tasks now request approximately150 and100 words, matching the [official model, page24](https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf#page=24). Required two-task behavior and the existing four-criterion rubric remain unchanged.
 
-These are content-development findings, not a request to approve known defects. Revisions require new immutable identities and a new review packet. Do not activate Goethe B2 until corrected and reviewed.
+The corrected24-subject packet still requires qualified human content/rubric/audio review and physical-device acceptance. AI review, byte/hash/PCM checks and plausible timing do not constitute human audition or calibrated B2 difficulty. The earlierv4 packet is a historical defect-review baseline; use the newv6 packet for decisions. No approval or public activation is recorded.
 
 ## Physical-device acceptance
 
@@ -38,4 +38,4 @@ Use a separate source-only preview deployment and disposable accounts, with thes
 
 ## Publication sequence after acceptance
 
-Collect qualified human decisions for the exact IELTS20-subject packet and physical-device evidence. Record named-review authority/decisions through the existing ledger, prepare a reference-only available release and eligibility checks, then add catalogue/landing-page translations and desktop/mobile evidence. Independent review and CI precede integration. Ron has already authorized deployment; only the missing content/device evidence remains to be obtained. Goethe requires the content corrections above before this sequence.
+Collect qualified human decisions for the exact IELTS20-subject and Goethe24-subject candidate packets and physical-device evidence. Record named-review authority/decisions through the existing ledger, prepare reference-only available releases and eligibility checks, then add catalogue/landing-page translations and desktop/mobile evidence. Independent review and CI precede integration. Ron has already authorized deployment and will reviewIELTS/arrange device checks; actual decisions/results remain pending. The same acceptance sequence applies to correctedGoethev6.

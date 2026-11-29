@@ -14,7 +14,7 @@ import { parsePcmWav } from '../server/media-contract.mjs';
 import { supportedWritingPolicy, GOETHE_B2_POLICY, GOETHE_B2_KIND, GOETHE_B2_KEYS } from '../server/writing-policy.mjs';
 import { stubGrade, validateAssessment } from '../server/owned-postgres/worker.mjs';
 import { buildWritingPrompt, parseDeepSeekAssessment } from '../server/writing-grader-deepseek.mjs';
-import { segmentTranscript } from './goethe-b2-listening-tts-build.mjs';
+import { segmentTranscript, GOETHE_B2_VOICES } from './goethe-b2-listening-tts-build.mjs';
 
 let passed = 0;
 function check(name, fn) {
@@ -133,6 +133,11 @@ check('listening-package.json (v6) passes validatePackage, validateCompleteForm 
     assert.equal(createHash('sha256').update(bytes).digest('hex'), m.sha256, `${m.mediaId} sha256 mismatch`);
     assert.equal(parsePcmWav(bytes).durationMs, m.durationMs, `${m.mediaId} durationMs mismatch`);
   }
+  const weightedMs=listeningSource.parts.reduce((total,part)=>total+part.playback.mock*part.recordings.reduce((sum,recording)=>sum+validated.media.find(m=>m.mediaId===recording.mediaId).durationMs,0),0);
+  assert(weightedMs>=35*60000&&weightedMs<=39*60000,'Expanded listening with permitted repeats must fit the reviewed 35–39 minute audio window');
+  assert.notEqual(GOETHE_B2_VOICES['Sprecherin 1'],GOETHE_B2_VOICES['Sprecherin 2']);
+  assert.notEqual(GOETHE_B2_VOICES.Moderator,GOETHE_B2_VOICES['Prof. Baumann']);
+  assert.equal(new Set(['Moderatorin','Katja','Daniel'].map(name=>GOETHE_B2_VOICES[name])).size,3,'The three attribution speakers use distinct provider voice identities');
 });
 
 console.log(`Goethe-Zertifikat B2 package check: ${passed} passed, 0 failed.`);

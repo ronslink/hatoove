@@ -718,6 +718,7 @@ async function postgresLegs() {
   const goetheB1Package = validatePackage(JSON.parse(read('content/exams/goethe-zertifikat-b1/listening-package.json')));
   const telcB2Package = validatePackage(JSON.parse(read('content/exams/telc-deutsch-b2/listening-package.json')));
   const goetheB2Package = validatePackage(JSON.parse(read('content/exams/goethe-zertifikat-b2/listening-package.json')));
+  const goetheB2OriginalPackage = validatePackage(JSON.parse(read('content/exams/goethe-zertifikat-b2/releases/complete-v4.json')));
   const ieltsPackage = validatePackage(JSON.parse(read('content/exams/ielts-academic/manifest.json')));
   const ieltsOriginalPackage = validatePackage(JSON.parse(read('content/exams/ielts-academic/releases/v1.json')));
 
@@ -902,7 +903,7 @@ async function postgresLegs() {
         content_sha256:packageHash(item),source_path:'content/exams/'+exam+'/'+file+'#'+id,
       }));
       const exactDeclarations=new Map();
-      for(const row of [...declaredFrom(listeningPackage),...declaredFrom(dtzPackage),...declaredFrom(goetheB1Package),...declaredFrom(telcB2Package),...declaredFrom(goetheB2Package),...declaredFrom(ieltsOriginalPackage),...declaredFrom(ieltsPackage)]) {
+      for(const row of [...declaredFrom(listeningPackage),...declaredFrom(dtzPackage),...declaredFrom(goetheB1Package),...declaredFrom(telcB2Package),...declaredFrom(goetheB2OriginalPackage),...declaredFrom(goetheB2Package),...declaredFrom(ieltsOriginalPackage),...declaredFrom(ieltsPackage)]) {
         if(exactDeclarations.has(row.content_version_id))assert.deepEqual(row,exactDeclarations.get(row.content_version_id),'Repeated immutable identity must have identical declarations');
         exactDeclarations.set(row.content_version_id,row);
       }
