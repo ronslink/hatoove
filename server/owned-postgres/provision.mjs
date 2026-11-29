@@ -80,6 +80,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { connectionSettings, credentialProperty, poolConnectionOptions, selectedPassword } from './config.mjs';
+import {OWNER_APPROVAL_ID,REPLACEMENT_ID,HISTORICAL_INVENTORY_SHA256S,ownerApprovalInventory,lockOwnerApprovalInventory,assertOriginalArtifact,replacementArtifact,hasReplacementMetadata,validateReplacementReceipt} from './owner-approval-upgrade.mjs';
 
 const MIGRATIONS_DIR = process.env.OWNAPI_MIGRATIONS_DIR
   ? new URL(`file://${process.env.OWNAPI_MIGRATIONS_DIR.replaceAll('\\', '/').replace(/\/?$/, '/')}`)
@@ -262,6 +263,9 @@ export async function ensureLedger(pool, config) {
     applied_at timestamptz NOT NULL DEFAULT now()
   )`);
   await pool.query(`ALTER TABLE ${ident(config.schema)}.hatoove_migrations ADD COLUMN IF NOT EXISTS checksum text`);
+  for(const column of ['replacement_id','superseded_checksum','inventory_sha256']) {
+    await pool.query(`ALTER TABLE ${ident(config.schema)}.hatoove_migrations ADD COLUMN IF NOT EXISTS ${column} text`);
+  }
   await pool.query(`GRANT SELECT ON ${ident(config.schema)}.hatoove_migrations
     TO ${ident(config.roles.auth)}, ${ident(config.roles.learner)}`);
 }
@@ -274,7 +278,12 @@ export async function appliedMigrations(pool, schema) {
 
 /** The ledger rows, id and recorded checksum. */
 export async function readLedger(pool, schema) {
-  const { rows } = await pool.query(`SELECT id, checksum FROM ${ident(schema)}.hatoove_migrations ORDER BY id`);
+  // to_jsonb also works against an older ledger before the additive receipt columns exist.
+  const { rows } = await pool.query(`SELECT id, checksum,
+    to_jsonb(m)->>'replacement_id' AS replacement_id,
+    to_jsonb(m)->>'superseded_checksum' AS superseded_checksum,
+    to_jsonb(m)->>'inventory_sha256' AS inventory_sha256
+    FROM ${ident(schema)}.hatoove_migrations m ORDER BY id`);
   return rows;
 }
 
@@ -284,7 +293,10 @@ export async function readLedger(pool, schema) {
  * provisioned after it agree. Existing rows are updated, never deleted. Returns the row count.
  */
 export async function backfillChecksums(pool, config) {
-  const recorded = new Map((await readLedger(pool, config.schema)).map((row) => [row.id, row.checksum]));
+  const rows=await readLedger(pool,config.schema);
+  // 0049 was introduced after checksummed ledgers. Never invent its execution identity.
+  if(rows.some(row=>!row.checksum&&(row.id===OWNER_APPROVAL_ID||hasReplacementMetadata(row))))throw new Error('owner_approval_replacement_invalid');
+  const recorded = new Map(rows.map((row) => [row.id, row.checksum]));
   let backfilled = 0;
   for (const migration of MIGRATIONS) {
     if (!recorded.has(migration.id)) continue; // not applied here
@@ -311,14 +323,24 @@ export async function backfillChecksums(pool, config) {
 export async function applyMigrations(pool, config) {
   await ensureLedger(pool, config);
   const backfilled = await backfillChecksums(pool, config);
-  const recorded = new Map((await readLedger(pool, config.schema)).map((row) => [row.id, row.checksum]));
+  const recorded = new Map((await readLedger(pool, config.schema)).map((row) => [row.id, row]));
+  for(const row of recorded.values()) {
+    if(hasReplacementMetadata(row)&&row.id!==OWNER_APPROVAL_ID)throw new Error('owner_approval_replacement_invalid');
+  }
   const applied = [];
   const skipped = [];
+  const replaced = [];
   for (const migration of MIGRATIONS) {
     const bytes = await readFile(migration.file);
     const digest = checksumOf(bytes);
     if (recorded.has(migration.id)) {
-      const prior = recorded.get(migration.id);
+      const row=recorded.get(migration.id);
+      if(hasReplacementMetadata(row)) {
+        await validateReplacementReceipt(row,bytes);
+        skipped.push(migration.id);
+        continue;
+      }
+      const prior = row.checksum;
       if (!prior) {
         throw new Error(`migration ${migration.id} is recorded without a checksum that the frozen file can supply; refusing to continue`);
       }
@@ -332,12 +354,23 @@ export async function applyMigrations(pool, config) {
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      await client.query(sql);
+      let executed=bytes,replacementId=null,inventorySha=null;
+      if(migration.id===OWNER_APPROVAL_ID) {
+        assertOriginalArtifact(bytes);
+        await lockOwnerApprovalInventory(client);
+        const inventory=await ownerApprovalInventory(client);
+        if(!HISTORICAL_INVENTORY_SHA256S.includes(inventory.sha256)) {
+          executed=await replacementArtifact();replacementId=REPLACEMENT_ID;inventorySha=inventory.sha256;
+        }
+      }
+      await client.query(replacementId?executed.toString('utf8'):sql);
+      if(replacementId&&(await ownerApprovalInventory(client)).sha256!==inventorySha)throw new Error('owner_approval_inventory_changed');
       await client.query(
-        `INSERT INTO ${ident(config.schema)}.hatoove_migrations (id, checksum) VALUES ($1, $2)`,
-        [migration.id, digest]);
+        `INSERT INTO ${ident(config.schema)}.hatoove_migrations (id, checksum, replacement_id, superseded_checksum, inventory_sha256) VALUES ($1,$2,$3,$4,$5)`,
+        [migration.id, checksumOf(executed),replacementId,replacementId?digest:null,inventorySha]);
       await client.query('COMMIT');
       applied.push(migration.id);
+      if(replacementId)replaced.push(migration.id);
     } catch (error) {
       await client.query('ROLLBACK').catch(() => {});
       throw error;
@@ -345,7 +378,7 @@ export async function applyMigrations(pool, config) {
       client.release();
     }
   }
-  return { applied, skipped, backfilled };
+  return { applied, skipped, backfilled, replaced };
 }
 
 /**
@@ -456,7 +489,14 @@ export async function migrate({ config = persistentConfig() } = {}) {
  */
 export async function schemaBehind(pool, config) {
   try {
-    const { rows } = await pool.query(`SELECT id FROM ${ident(config.schema)}.hatoove_migrations`);
+    const rows=await readLedger(pool,config.schema);
+    for(const row of rows.filter(row=>hasReplacementMetadata(row)||row.id===OWNER_APPROVAL_ID)) {
+      const migration=MIGRATIONS.find(item=>item.id===row.id);
+      if(!migration)throw new Error('owner_approval_replacement_invalid');
+      const bytes=await readFile(migration.file);
+      if(hasReplacementMetadata(row))await validateReplacementReceipt(row,bytes);
+      else if(!migrationChecksumMatches(bytes,row.checksum))throw new Error('owner_approval_replacement_invalid');
+    }
     const applied = new Set(rows.map((row) => row.id));
     const missing = EXPECTED_MIGRATIONS.filter((id) => !applied.has(id));
     return {
