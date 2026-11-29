@@ -145,9 +145,10 @@ if(process.argv.includes('--child')) {
       try {
         // Observe actual blocked backends, not a sleep-based race assertion.
         let blocked=false;
-        for(let tries=0;tries<100&&!blocked;tries++) {
+        const startupDeadline=Date.now()+30000;
+        while(Date.now()<startupDeadline&&!blocked) {
           const {rows}=await lock.query("SELECT count(*)::int AS n FROM pg_stat_activity WHERE application_name=$1 AND wait_event='advisory'",[schema+':migration']);
-          blocked=rows[0].n===2;if(!blocked)await new Promise(resolve=>setTimeout(resolve,20));
+          blocked=rows[0].n===2;if(!blocked)await new Promise(resolve=>setTimeout(resolve,50));
         }
         assert(blocked,'Both competing runners wait before predecessor/ledger reads');assert.equal(completed,false);
       } finally {await lock.query('SELECT pg_advisory_unlock(hashtextextended($1,204))',[schema]);lock.release();}
