@@ -84,7 +84,7 @@ docker run --rm --network none --read-only --memory 256m --pids-limit 64 \
   "$image" node --input-type=module -e 'import {readDeepSeekConfig} from "./server/writing-grader-deepseek.mjs"; if(readDeepSeekConfig().mode!=="live")process.exit(1); console.log("Worker secret readable; live configuration valid");'
 sed -i '/^HATOVE_DEEPSEEK_API_KEY_SOURCE=/d' "$config"
 printf 'HATOVE_DEEPSEEK_API_KEY_SOURCE=%s\n' "$provider_key" >> "$config"
-dc_from "$build" config --format json | docker run --rm -i --network none --read-only \
+dc_from "$build" --profile operator config --format json | docker run --rm -i --network none --read-only \
   --memory 256m --pids-limit 64 "$image" node --input-type=module -e 'import fs from "node:fs"; import {assertProductionModel} from "./tools/production-compose-check.mjs"; assertProductionModel(JSON.parse(fs.readFileSync(0,"utf8")),"local",{liveGrading:true}); console.log("Production composition verified; provider secret belongs only to worker");'
 
 db_user="$(grep '^HATOVE_PG_ADMIN_USER=' "$config" | cut -d= -f2)"

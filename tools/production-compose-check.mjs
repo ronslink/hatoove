@@ -44,7 +44,7 @@ const withoutComments = text => text.replace(/#[^\r\n]*/g, '');
 /** Compose releases whose `config --format json` dialect has been empirically verified to
  * retain an explicit `bind.create_host_path`. CI pins 5.6.0 — the version the droplet runs —
  * so this check compares like with like instead of interpreting an older release's JSON. */
-const VERIFIED_COMPOSE_VERSIONS = ['5.5.0', '5.6.0', '5.7.0'];
+const VERIFIED_COMPOSE_VERSIONS = ['5.5.0', '5.6.0', '5.7.0', '5.7.1'];
 
 export function assertCaddy(text) {
   const source = withoutComments(text);
