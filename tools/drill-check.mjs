@@ -1199,7 +1199,17 @@ async function migrationLegs() {
       await admin.query(`DROP ROLE IF EXISTS "${rolname}"`).catch(() => {});
     }
   };
-  const migrate = (dir) => runNode(['server/migrate.mjs'], {
+  // Historical-schema proof: current package/credit completion requires the current head.
+  const migrate = (dir) => runNode(['--input-type=module', '-e', `
+    import {persistentConfig,createAdminPool,persistentRolePool,ensureRolesAndSchema,applyMigrations} from './server/owned-postgres/provision.mjs';
+    const config=persistentConfig(),admin=createAdminPool(config);let pool;
+    try {
+      await ensureRolesAndSchema(admin,config);
+      pool=persistentRolePool(config,'migration');
+      const result=await applyMigrations(pool,config);
+      console.log('applied='+result.applied.length);
+    } finally {await pool?.end();await admin.end();}
+  `], {
     OWNAPI_PG_SCHEMA: leg, OWNAPI_PG_ROLE_PREFIX: leg, OWNAPI_PG_ALLOW: '1', OWNAPI_MIGRATIONS_DIR: dir,
   });
   const insertSitting = (mode) => admin.query(
