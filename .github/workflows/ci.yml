@@ -314,6 +314,8 @@ jobs:
         run: node tools/owner-approval-upgrade-check.mjs
       - name: Pending writing upgrades preserve function security across checkout conventions
         run: node tools/required-writing-upgrade-check.mjs
+      - name: IELTS editorial upgrades retain immutable original content and media
+        run: node tools/ielts-upgrade-pg-check.mjs
       - name: The account API over real HTTP, including the restart property
         run: node tools/accounts-http-check.mjs
       - name: The owned API on the persistent backend

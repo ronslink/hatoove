@@ -57,7 +57,7 @@
         },
         {
           "n": 5,
-          "question": "The redesign removed every printed reference book. Choose TRUE, FALSE or NOT GIVEN.",
+          "question": "The redesign removed every printed book. Choose TRUE, FALSE or NOT GIVEN.",
           "options": {
             "a": "TRUE",
             "b": "FALSE",
@@ -160,7 +160,8 @@
           "explanation": "The conclusion combines retaining core library functions with carefully supported new services."
         }
       ],
-      "family": "LV1"
+      "family": "LV1",
+      "version": "v2"
     },
     {
       "title": "Listening to a changing landscape",
@@ -296,18 +297,6 @@
         },
         {
           "n": 25,
-          "question": "Which conclusion is supported by the final paragraph?",
-          "options": {
-            "a": "More recorded calls necessarily mean more individual birds.",
-            "b": "Acoustic evidence is most useful when its limits are considered.",
-            "c": "Visual surveys cannot reveal changes near restored channels.",
-            "d": "Two seasons are sufficient to measure all population changes."
-          },
-          "answer": "b",
-          "explanation": "Paragraph H gives alternative explanations and combines recordings with other observations."
-        },
-        {
-          "n": 26,
           "question": "Why were both missed calls and false identifications reported?",
           "options": {
             "a": "To show that the equipment had failed completely.",
@@ -317,9 +306,22 @@
           },
           "answer": "b",
           "explanation": "Paragraph D explains that a single correctness percentage would hide errors concentrated in particular conditions."
+        },
+        {
+          "n": 26,
+          "question": "Which conclusion is supported by the final paragraph?",
+          "options": {
+            "a": "More recorded calls necessarily mean more individual birds.",
+            "b": "Acoustic evidence is most useful when its limits are considered.",
+            "c": "Visual surveys cannot reveal changes near restored channels.",
+            "d": "Two seasons are sufficient to measure all population changes."
+          },
+          "answer": "b",
+          "explanation": "Paragraph H gives alternative explanations and combines recordings with other observations."
         }
       ],
-      "family": "LV2"
+      "family": "LV2",
+      "version": "v2"
     },
     {
       "title": "When a shorter route takes longer",

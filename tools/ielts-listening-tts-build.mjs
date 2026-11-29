@@ -40,7 +40,7 @@ export function segmentTranscript(transcript) {
   if (tail) parts.push({ speaker, text: tail });
   for (const part of parts) {
     if (part.speaker !== null && part.speaker!=='Pause' && !(part.speaker in IELTS_VOICES)) throw new Error('unmapped speaker label: ' + part.speaker);
-    if(part.speaker==='Pause'&&!/^(15|30|45|60)$/.test(part.text))throw new Error('invalid pause');
+    if(part.speaker==='Pause'&&!/^(5|15|30|45|60)$/.test(part.text))throw new Error('invalid pause');
     if (!part.text) throw new Error('empty speaker turn');
     if (part.text.length > 4500) throw new Error('turn exceeds provider limit');
   }
