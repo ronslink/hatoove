@@ -310,6 +310,8 @@ jobs:
         run: node tools/postgres-provision-check.mjs
       - name: Migration line-ending upgrades preserve recorded checksums and reject SQL edits
         run: node tools/migration-eol-check.mjs --postgres
+      - name: Historical multi-exam upgrades preserve review facts and verify execution receipts
+        run: node tools/owner-approval-upgrade-check.mjs
       - name: The account API over real HTTP, including the restart property
         run: node tools/accounts-http-check.mjs
       - name: The owned API on the persistent backend

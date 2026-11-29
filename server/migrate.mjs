@@ -49,6 +49,7 @@ if (invokedDirectly) {
     const summary = await migrate();
     console.log(`migrate: schema=${summary.schema} applied=${summary.applied.length} skipped=${summary.skipped.length} backfilled=${summary.backfilled}`);
     console.log(`  applied: ${summary.applied.length ? summary.applied.join(', ') : '(none)'}`);
+    if(summary.replaced?.length)console.log(`  review-preserving replacements: ${summary.replaced.join(', ')}; no owner approvals granted`);
     if (summary.backfilled) console.log(`  backfilled checksums: ${summary.backfilled} row(s) from the frozen files`);
     console.log(summary.applied.length || summary.backfilled ? 'migrate: OK' : 'migrate: already at the expected head');
     process.exit(0);
