@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 import { migrate, persistentConfig, persistentRolePool } from '../server/owned-postgres/provision.mjs';
 import { stubGrade } from '../server/owned-postgres/worker.mjs';
-import { INITIAL_EXAM_ID } from '../server/preparation-contract.mjs';
+import { INITIAL_EXAM_ID, ENABLED_EXAM_IDS } from '../server/preparation-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FORBIDDEN = new Set(['postgres', 'template0', 'template1']);
@@ -375,7 +375,12 @@ leg('J10', 'export exact owned work, change settings, sign out, sign in and dele
   assert.equal(exported.objective_evidence.length, 2);
   // EXAM-S1: the export carries the learner's preparation and exam balance, and every record's context.
   assert.deepEqual(exported.preparations.map(row => row.id), [a.prep.id]);
-  assert.deepEqual(exported.balances.map(row => row.exam_id), [a.prep.exam_id]);
+  assert.deepEqual(exported.balances.map(row => row.exam_id).sort(), [...ENABLED_EXAM_IDS].sort());
+  for (const row of exported.balances) assert.deepEqual(
+    { allowance: row.allowance, used: row.used, reserved: row.reserved },
+    await ctx.entitlement(a.userId, row.exam_id), 'export preserves this owner\'s actual per-exam usage');
+  assert.deepEqual(exported.pilot_exam_credit_grants.map(row => row.exam_id).sort(), [...ENABLED_EXAM_IDS].sort());
+  assert.ok(exported.pilot_exam_credit_grants.every(row => row.allowance === 10 && row.eligibility_basis === 'registration_allowance' && row.disposition === 'inserted' && Date.parse(row.fulfilled_at)), 'export includes the fulfilled signup receipts');
   assert.ok(exported.attempts.every(row => row.preparation_id === a.prep.id), 'every live attempt carries its preparation');
   assert.equal(exported.submissions[0].preparation_id, a.prep.id);
   assert.equal(exported.results[0].credit_exam_id, a.prep.exam_id, 'the result settled against its own exam');
