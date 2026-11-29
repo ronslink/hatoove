@@ -1,0 +1,467 @@
+{
+  "reviewerId": "ron-product-owner",
+  "reviewerName": "Ron (product owner)",
+  "reviewDate": "2026-11-29",
+  "instruction": "reviewed and approved lets move to the next task on the plan after deploy",
+  "deviceEvidenceWaiver": "evidence not needed in this instance",
+  "exams": [
+    {
+      "examId": "goethe-zertifikat-b2",
+      "reviewedRelease": "v6",
+      "availableRelease": "v7",
+      "bundleSha256": "c97ad678d4087a0a458b5ab847a1df38b07e330d5ac31bb0bfc02134905f93cb",
+      "manifestSha256": "725042691d508a648b242ab1af9e584fe551439a1733feb4a6ecd50c1c17fd6a",
+      "subjects": [
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.lv1.original01@v1",
+          "version": "",
+          "sha256": "3dee5ba153fae113a9ff4c44acc7d6f819aec3eb6b56e1d21b66d0ea97461262",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "27b476753163fbaa28bb4a3de6178a3b841a9364945f479a968f785efd340011"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.lv2.original01@v2",
+          "version": "",
+          "sha256": "9b33b3053a6513c7c3f36e4e372ffe65b252d6f4be6eebe92397fc7e6d2c701a",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "2648fb02231b6a4c6711e29432bcfde1e152b04f070679c1def54384f0b8b8e8"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.lv3.original01@v2",
+          "version": "",
+          "sha256": "1839c0e55b09f1cfac35325175cad381845a674d9ca970ccfdd3ef7e963118b4",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "b08adc75b35c6063f978fc5b4139cb3ef83a8aa07e313ff58a1ebf175d239ae5"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.lv4.original01@v3",
+          "version": "",
+          "sha256": "86387a98a5f9009e7ab35e9643dff3f51c1cce14347a244ca0d8dfb93eb3adee",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "5f7eceff3209bfa8c1c1ec0e4d210ff763636f34d42689a8d9c0f41c10ef3333"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.lv5.original01@v3",
+          "version": "",
+          "sha256": "0066f86e1f9fc1d0369fef6f059a2eb2ed9f2c8e3b93636fbbf71fab0f139dc1",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "31bac7af61320483b34df1607b15b52510facc54f78bb59a8b6ff2c8f6a73694"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv1.original01@v2",
+          "version": "",
+          "sha256": "148c4e039b56f26a612c9439c5f42992e59809c0f61bb48b27f0175e4a1976c2",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "7eb89ba97659bfa995458a5a551e9b6749684bac630053988b3f97f0b8be991c"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv2.original01@v2",
+          "version": "",
+          "sha256": "ba944ff6d149342f86b3fdcab6091417a82288de29cab0596a3286bb458dd3c9",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "6fca9d2f1c3a9d37962c15bf5e17585bf91f812bba1620e4a2c5a6a2830f9a6d"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv3.original01@v2",
+          "version": "",
+          "sha256": "65b6290ed00f3efa964c450d8698bb53f172c96ccddfe33ec2857d96fa22dd8d",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "78f082d722ef0d500ccf116371e96ae5cbf5aaf5b5ad73b37be8622d958804ec"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv4.original01@v2",
+          "version": "",
+          "sha256": "327c86a67fd9c9ab281ed255cf6315e8e60ef1d7277722f8ea607052a3698a51",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "46e7ffecdea0f5d79c7ca34491f7237604111aba49bc9afe65ad9b8a02a5cc18"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv1.01.audio@v2",
+          "version": "",
+          "sha256": "0a4fafed754355adf4e272b018a36244ece595f6e80852cedacdbdfc354e7f32",
+          "category": "audio",
+          "language": "de",
+          "packetSha256": "f2e17c70e91a517251a493d861bd745a866d29b0f4f6e1983ce8f981646ded0f"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv1.02.audio@v2",
+          "version": "",
+          "sha256": "bc958f2809eb7aaa85f06dec7ce0984af02a641cd2b9904816fe9447d72d1fd5",
+          "category": "audio",
+          "language": "de",
+          "packetSha256": "e4e54bb060505a2211e5cef18d916be0c1650a7bd16f510fb85c2e64fa231238"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv1.03.audio@v2",
+          "version": "",
+          "sha256": "9127440e1e1dbba8fcc7d0818d3ac37188c8959e78e740104a72c9eaa0a80fe2",
+          "category": "audio",
+          "language": "de",
+          "packetSha256": "4fcc6bff42a02268f21262371a9b3051dc83f6737fec547e80089e6d2d44aeb8"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv1.04.audio@v2",
+          "version": "",
+          "sha256": "dd22b9f78518cc2060fb500b8897dbbed41d5555dfa5ada871bbc2b7f02bc495",
+          "category": "audio",
+          "language": "de",
+          "packetSha256": "b8451cbdd1ed9ee697acea8a9f93aee0abac63d09ee699da93624fc3607d47fb"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv1.05.audio@v2",
+          "version": "",
+          "sha256": "3f8deaf27375f3e56bf098b1a5ff62d336e2319db5eb197942bd816ad612464d",
+          "category": "audio",
+          "language": "de",
+          "packetSha256": "d232f358c08a347f16ff82a49a8c7770e081863edf51927c16cbb5518d8339d0"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv2.01.audio@v2",
+          "version": "",
+          "sha256": "3b8624bbfe04bc7ccb2344d5ea87ef139e8ec5f3b52af4facf3af340b1ecb4c1",
+          "category": "audio",
+          "language": "de",
+          "packetSha256": "113a8975f8b63f45faac9cd5230d208c7dfbb37bd728db0e799a0265496d1d1c"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv3.01.audio@v2",
+          "version": "",
+          "sha256": "8301eb62efa6f51a55638b280886262097a78c9f1dcdc882309df3b7730e5967",
+          "category": "audio",
+          "language": "de",
+          "packetSha256": "abce15c3be7fd5c6c7ec143fc47cbc45dde546617b25cef5c504630fd26a76c9"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.hv4.01.audio@v2",
+          "version": "",
+          "sha256": "145501d6fa4c39710e9aa5986762e19f8b5a8cfab5bec619d3797bce261c2f2e",
+          "category": "audio",
+          "language": "de",
+          "packetSha256": "bf85ab28f106e2a5fcbbce1abe7ed2c34d97dd6c88f0aa46d318e590a28551c0"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.writing.original01.a@v2",
+          "version": "",
+          "sha256": "65d9645c3926cd725ef6f1cff5dec41eae6d7bddc66983fbae9ca8a4237a038b",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "fc959f693f9f36c22d1c840b41779ba80a27d4c714b50a9b2b0e37e2ef009ebd"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.writing.original01.b@v2",
+          "version": "",
+          "sha256": "051aa83e05e11077a882c9739545c8a777b48e37d7c1bf9b25ea6fe9c7178025",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "a830618d28c1bf94d7dd44bc2c176ad193fa659b2333f2f645f1400a1d8878e6"
+        },
+        {
+          "kind": "content",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "writing.goethe-b2@v1",
+          "version": "",
+          "sha256": "481a5a7e45622634e4fc0f84fcbce287f7e6640ee2ec7406cd523e35e2f480de",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "e733bbac9e5722c8945bbf123be983a65c03aaef57fe61ae31d48b853f4036db"
+        },
+        {
+          "kind": "blueprint",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2",
+          "version": "v4",
+          "sha256": "f137d17ff9372fffa3baf72ac9c58e3e7c4ccb71cce441de3875a2a7725524f9",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "cdd762fb0fd22ad460357d91781fbccef0771b4638216d4cfb96d0671dbd2ad9"
+        },
+        {
+          "kind": "form",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.complete.original01",
+          "version": "v3",
+          "sha256": "2b717aaef095175e0d2bdbb92048937bc49c714434ce42f9d64ac643f72afcde",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "d45a9e98d467684a0010a082c2c62bfe1c8db572c47afdba10367fdb3688ea4c"
+        },
+        {
+          "kind": "form",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.listening.practice",
+          "version": "v3",
+          "sha256": "03770e0d7e64bd95ca00f3cedb7cfb3ce14b7be8edd081a52224ac5ba734248d",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "0670aa4ef76e2815296f83733f1693d94c3910b0d4afd39f484aa84f4edf4b3d"
+        },
+        {
+          "kind": "form",
+          "examId": "goethe-zertifikat-b2",
+          "subjectId": "goethe-zertifikat-b2.listening.mock",
+          "version": "v3",
+          "sha256": "9ddfaeaf7aca9dbdd7f949c26f09db2aa3b1c44843c9086334b3ee441c913258",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "8e2011e898424c1bf85737f56515853cb1bd9dae36dd3f0b98f92685dbc8e7e3"
+        }
+      ]
+    },
+    {
+      "examId": "ielts-academic",
+      "reviewedRelease": "v2",
+      "availableRelease": "v3",
+      "bundleSha256": "86634967cc1464fc1ef2f05f6532b3bb55fb8ff4de2a28df763e0f30f1c9f627",
+      "manifestSha256": "867fadeb74cd654b06d10083ea55412133f036271247913f9efef02a35bc3d81",
+      "subjects": [
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.hv1.original01@v1",
+          "version": "",
+          "sha256": "ef87f67eebcbb6203d1fc90d8e8d4dbe641e2425b8358a06578cd0cad7b63c5c",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "88fddea9dbdedb19c94126701d06a8cc7472e12db8b001245e2e50ab1c317696"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.hv2.original01@v1",
+          "version": "",
+          "sha256": "cf828b7130bb70927646439d1c58ee64d11dbd0fe84dbf1ec4bb97f7bc8b32a0",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "908dfec2e1a47a2faed5947570f42252896c706f413166f7358ccc321a548038"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.hv3.original01@v1",
+          "version": "",
+          "sha256": "08271596e4b6e1762e3b7b74913039b9e09f219bd7a2cbbf5d25e29a21edc291",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "98d2a2b8fa3d47f9c287d0cb6233320272eba2cddc6d57ef305515240e935ba2"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.hv4.original01@v2",
+          "version": "",
+          "sha256": "ddc65e0e16763c91f47aedb173b199ced330c5a667bd9ae410ca6956c93ab75b",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "e1c8f51e5b55ac76561565c6588fd7bf3ab2edfbe6e3511ce5f04d123b29c8af"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.lv1.original01@v2",
+          "version": "",
+          "sha256": "f2658b7fc3e0785ef1aaa3b5739e609acd5a2fbf92e414fba38b9e4836c637c0",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "7afe1b8bf2884daa1a98c288f1d5604024b4bab2bcbae87bf4d0637d5014adb5"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.lv2.original01@v2",
+          "version": "",
+          "sha256": "3651c51a8c397d842c3636a41c918319b3e307573aaff31203cc4267b3cdaef7",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "81a2f95287a4aeb2450e33ad72f4596d02fa5088c4875f7d13a41b198b8e04e9"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.lv3.original01@v1",
+          "version": "",
+          "sha256": "5f1c37b9d3b196e0b1717986121d6dfb302152d25c1c62eec6e2b1ec2cb8ca26",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "6080ed9b54d65007443edb2c2666d531ec4915ba93a37b7b2eba490d60f3e348"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.hv1.original01.audio@v1",
+          "version": "",
+          "sha256": "bd2c2c0a2af1b339ba486174cc13ab245a621cc9fdc39f51dfb8e2fb0c441157",
+          "category": "audio",
+          "language": "en",
+          "packetSha256": "a9e56d74d8dbb6f38d8c5c40f80431a57fb8bc4ee931fa0a9d43162d4126dc93"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.hv2.original01.audio@v1",
+          "version": "",
+          "sha256": "222e28b911830ca692e646e6b557dfc4821940ca20c732bfddf975e4112d6089",
+          "category": "audio",
+          "language": "en",
+          "packetSha256": "19ef8ebfc7cac1a337fabc115359d2e596e9472e6bab0fa8494e38fa87e9ff9b"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.hv3.original01.audio@v1",
+          "version": "",
+          "sha256": "23142ed9994cded6ed576dfff359e8afbd730ca39e65f80d4013457593f1eeb1",
+          "category": "audio",
+          "language": "en",
+          "packetSha256": "62d02d3ce9f761eed30dc19f95bada5206513d58e9bc41eb149061c62882f9d4"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.hv4.original01.audio@v2",
+          "version": "",
+          "sha256": "b83c33d7abdaf06304834b9d4cbedca28f1c4ef2f1031c8064a60d5a63dac65d",
+          "category": "audio",
+          "language": "en",
+          "packetSha256": "bef36bd5ea564dfcd304c76ca0474e2226839563b57656fca593824b9ef4c183"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.writing.original01.task1@v1",
+          "version": "",
+          "sha256": "23e9f1640ea47a6f698adf2b7c902f8ba2d69e050a287bb7a6b0d6e8b18d738a",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "362b44e64776cf2ef08494f5c836b4bcbeedeeb7452c82bd9574d320962af27f"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.writing.original01.task2@v1",
+          "version": "",
+          "sha256": "bef9befb9170b2e80509e784b83afd80d76f3cc7c82dcc5fa7b930ca4fde9519",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "a0ffa8c0f300607559528b0c7e0e107df00940b50fe2cc391fe92dc884bae0da"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "writing.ielts-academic.task1@v1",
+          "version": "",
+          "sha256": "5476d738aaa0d7c31518477e546da835022261dc07181ff34d2bcbb41e8b20c1",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "1a858d4ed865354ebbaca93ef1d5aa7a8c36e0f308abc2d02af6732c2b4b35d3"
+        },
+        {
+          "kind": "content",
+          "examId": "ielts-academic",
+          "subjectId": "writing.ielts-academic.task2@v1",
+          "version": "",
+          "sha256": "676d503c9184cd11911f24fd2d084f1dd3b9b7861a263fc032cb5ea5522c1036",
+          "category": "educational",
+          "language": "",
+          "packetSha256": "97d32327520e748ba38bc578e6653ec0e7f076218113b700ce616bcaac6100d0"
+        },
+        {
+          "kind": "blueprint",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic",
+          "version": "v1",
+          "sha256": "3c7d913b8065d3de6849d16b95a37986fa37720ec493ea4016736691c3fac03b",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "54a1fc2a221dd4f30deb36efb4d59b27c05128658746259b9dd2cdc9aa434a3f"
+        },
+        {
+          "kind": "form",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.complete.original01",
+          "version": "v2",
+          "sha256": "09c2c6c6e71cd000acb1344edbb17419c855f322b514333f5a0c9d14be3f4128",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "1bde6cd2a0af939528e8c3107ec43c890441ea0fedade6542f1a1ad00bb0d3aa"
+        },
+        {
+          "kind": "form",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.reading.original01",
+          "version": "v2",
+          "sha256": "c14826de3ac3d40d1ab6c79fab457c5b12ab13b0a84f7a9fa4df008c01fa4cc4",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "2441dfb3d4585a2b7c5d597094a162da9c64d206a49bceb58c7b5dfbfa4761a6"
+        },
+        {
+          "kind": "form",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.listening.original01",
+          "version": "v2",
+          "sha256": "183fa2635fe92beb04931ef676646e1d4b5ff30c6faf63d8847501cd426185cd",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "1521f9f5cfcec4ec4d6849c56145730306c68355c2ad53da788d85166e6a30c6"
+        },
+        {
+          "kind": "form",
+          "examId": "ielts-academic",
+          "subjectId": "ielts-academic.writing.original01",
+          "version": "v1",
+          "sha256": "4391abbc8fec243b45e226cbd2c1212053ae7cecb3ad6220a65f91b63084fa2c",
+          "category": "exam_format",
+          "language": "",
+          "packetSha256": "36b961d0247e21e342083f83f83dfd9bc052edac41574c45f6a9a8a5f0833d1f"
+        }
+      ]
+    }
+  ]
+}
