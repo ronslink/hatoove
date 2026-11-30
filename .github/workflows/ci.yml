@@ -92,6 +92,8 @@ jobs:
         run: node tools/pool-03-check.mjs
       - name: Held SB1 gap shape and learner answer-key separation
         run: node tools/pool-04-check.mjs
+      - name: Held SB2 word-bank shape and learner answer-key separation
+        run: node tools/pool-05-check.mjs
       - name: Approved LV2 forward import matches the exact reviewed source
         run: node tools/pool-02-release-build.mjs
       - name: Approved LV3 forward import matches the exact reviewed source
