@@ -1,5 +1,7 @@
 # POOL-01 — released objective sets per part (inventory)
 
+**Reviewed SB2 release candidate, 30 November 2026:** additive0059 imports three SB2 sets/30items. Measured PostgreSQL corpus42 distinct sets/322items: LV1=6/30, LV2=6/30, LV3=6/60, SB1=6/62, SB2=6/60, HV1=4/20, HV2=4/40, HV3=4/20. Historical versions count once per set identity. The single labelled twelve-item SB1 grammar drill remains distinct; non-drill41/310. Actual deployment is tracked in POOL-05-RELEASE-20261130.md; current verified production is d2be10e until that rollout succeeds.
+
 **Approved SB1 release candidate, 30 November 2026:** additive0058 imports two exam-format SB1 sets/20items. Measured PostgreSQL census39distinct sets/292items: LV1=6/30, LV2=6/30, LV3=6/60, SB1=6/62, SB2=3/30, HV1=4/20, HV2=4/40, HV3=4/20. SB1 has five ten-item exam-format sets plus the separately labelled twelve-item grammar drill. Non-drill corpus38/280; historical versions count once per identity. Actual rollout is tracked in POOL-04-RELEASE-20261130.md; until then the verified production release is LV3 at0d0b568.
 
 **Approved LV3 release candidate, 30 November 2026:** migration0057 adds three LV3 sets / 30 items,
