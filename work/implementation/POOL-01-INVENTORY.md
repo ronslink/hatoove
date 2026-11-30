@@ -1,5 +1,11 @@
 # POOL-01 — released objective sets per part (inventory)
 
+**Approved LV3 release candidate, 30 November 2026:** migration0057 adds three LV3 sets / 30 items,
+bringing the source pool to37 distinct sets / 272 items. LV3 becomes6/60; LV2 remains6/30.
+SB1 remains4/42: three exam-format sets plus one disclosed twelve-item grammar drill. The next
+two-set SB1 tranche targets six practice sets while keeping that distinction explicit.
+Actual deployment is tracked in `POOL-03-RELEASE-20261130.md`; earlier snapshots below are historical.
+
 **30 November 2026 release candidate:** approved batch 2 adds three LV2 sets through migration0056.
 The source corpus is now34 distinct sets: LV1=6, LV2=6, LV3=3, SB1=4, SB2=3, HV1=4, HV2=4,
 HV3=4. The fresh synthetic migrated census has242 items, counting each set identity once across

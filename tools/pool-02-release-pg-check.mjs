@@ -40,9 +40,9 @@ try {
   const after=await snapshot(db);
   for(const [table,rows]of Object.entries(before)) {
     const key=row=>table==='objective_key'?row.set_id+'@'+row.version:row.content_version_id;
-    const preserved=after[table].filter(row=>!ids.includes(key(row)));
-    assert.deepEqual(preserved,rows,'Historical '+table+' rows preserved byte-for-byte');
-    assert.equal(after[table].length,rows.length+3);
+    const byIdentity=new Map(after[table].map(row=>[key(row),row]));
+    for(const row of rows)assert.deepEqual(byIdentity.get(key(row)),row,'Historical '+table+' row preserved byte-for-byte');
+    assert.equal(after[table].filter(row=>ids.includes(key(row))).length,3,'This tranche adds exactly its three identities; later migrations may add other identities');
   }
   const port=createPostgresDatastore({pool:db.learner}),owner=randomUUID();
   for(const subject of meta.subjects)assert.equal(await port.readObjectiveSet(owner,{setId:subject.setId,version:subject.version}),null,'Public policy denies imported-but-unreviewed set');
