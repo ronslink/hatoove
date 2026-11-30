@@ -58,6 +58,31 @@ if(process.argv.includes('--child')) {
     }
   }
   const receipt=async(pool,schema)=>(await readLedger(pool,schema)).find(row=>row.id===OWNER_APPROVAL_ID);
+  // A current upgrade may append reviewed content after0049. Preserve every old row and
+  // projected subject instead of requiring the entire catalogue to remain frozen forever.
+  async function reviewFacts(pool) {
+    const tables=['content_version','rubric_version','task_version','exam_package','objective_set','objective_key','vocab_entry','noun_entry','guide','guide_section','exam_blueprint','exam_form','exam_form_member','exam_media','content_review_baseline','guide_translation','noun_translation','content_review_authority','content_review_decision'];
+    const facts={};
+    for(const table of tables)facts[table]=(await pool.query(`SELECT to_jsonb(t)::text AS value FROM ${table} t`)).rows.map(row=>row.value);
+    facts.subjects=(await pool.query(`WITH subjects AS (
+      SELECT 'content'::text AS kind,NULL::text AS exam_id,content_version_id AS subject_id,''::text AS version FROM content_version
+      UNION ALL SELECT 'blueprint',exam_id,exam_id,version FROM exam_blueprint
+      UNION ALL SELECT 'form',exam_id,form_id,version FROM exam_form
+    ) SELECT jsonb_build_array(s.kind,s.exam_id,s.subject_id,s.version,to_jsonb(r),to_jsonb(p))::text AS value
+      FROM subjects s LEFT JOIN LATERAL resolve_review_subject(s.kind,s.exam_id,s.subject_id,s.version) r ON true
+      LEFT JOIN LATERAL project_content_review(s.kind,s.exam_id,s.subject_id,s.version) p ON true`)).rows.map(row=>row.value);
+    return facts;
+  }
+  async function assertFactsPreserved(pool,before) {
+    const after=await reviewFacts(pool);
+    for(const [table,rows]of Object.entries(before)) {
+      const remaining=new Map();for(const row of after[table])remaining.set(row,(remaining.get(row)||0)+1);
+      for(const row of rows) {
+        assert((remaining.get(row)||0)>0,`Existing ${table} fact must survive the full upgrade unchanged`);
+        remaining.set(row,remaining.get(row)-1);
+      }
+    }
+  }
   async function addRubric(pool,exam='a-fixture-exam') {
     if(exam!=='telc-deutsch-b1')await pool.query("INSERT INTO exam_package(exam_id,exam,level,exam_language,blueprint_version) VALUES($1,'Synthetic exam','B1','de','synthetic-v1')",[exam]);
     await pool.query(`INSERT INTO content_version SELECT (jsonb_populate_record(NULL::content_version,to_jsonb(c)||jsonb_build_object('content_version_id','synthetic158-rubric','exam_id',$1::text,'source_path','synthetic/158'))).* FROM content_version c WHERE c.kind='rubric' LIMIT 1`,[exam]);
@@ -86,7 +111,7 @@ if(process.argv.includes('--child')) {
       const subject=(await pool.query("SELECT * FROM resolve_review_subject('content','a-fixture-exam','synthetic158-rubric','')")).rows[0];assert(subject);
       const authority=(await pool.query('SELECT * FROM append_review_authority($1::jsonb)',[JSON.stringify({eventId:randomUUID(),reviewerId:'fixture-reviewer',reviewerName:'Synthetic reviewer',examId:'a-fixture-exam',category:'educational',language:'',action:'grant',expectedAuthorityId:null,evidenceRef:'fixture://synthetic',evidenceSha256:'a'.repeat(64),rationale:'Synthetic negative-decision fixture only.'})])).rows[0];
       await pool.query('SELECT * FROM append_content_review($1::jsonb)',[JSON.stringify({eventId:randomUUID(),subject:{kind:'content',examId:'a-fixture-exam',subjectId:'synthetic158-rubric',version:'',sha256:subject.subject_sha256},category:'educational',language:'',authorityId:authority.authority_id,expectedDecisionId:null,decision:'reject',evidenceRef:'fixture://synthetic',evidenceSha256:'a'.repeat(64),rationale:'Synthetic negative-decision fixture only.'})]);
-      const before=await ownerApprovalInventory(pool);
+      const before=await ownerApprovalInventory(pool),beforeFacts=await reviewFacts(pool);
       await pool.query(`CREATE FUNCTION fail_receipt158() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.id='0049-review-owner-approval' THEN RAISE EXCEPTION 'synthetic_receipt_failure'; END IF; RETURN NEW; END $$; CREATE TRIGGER fail_receipt158 BEFORE INSERT ON hatoove_migrations FOR EACH ROW EXECUTE FUNCTION fail_receipt158()`);
       await assert.rejects(applyMigrations(pool,config),/synthetic_receipt_failure/);
       assert.equal(await receipt(pool,schema),undefined);assert.deepEqual(await ownerApprovalInventory(pool),before);
@@ -94,7 +119,7 @@ if(process.argv.includes('--child')) {
       await pool.query('DROP TRIGGER fail_receipt158 ON hatoove_migrations; DROP FUNCTION fail_receipt158()');
       const retry=child(schema);assert.equal(retry.status,0,retry.stderr);
       const saved=await receipt(pool,schema);assert.equal(saved.replacement_id,REPLACEMENT_ID);assert.notEqual(saved.checksum,saved.superseded_checksum);assert.equal(saved.inventory_sha256,before.sha256);
-      assert.deepEqual(await ownerApprovalInventory(pool),before);assert.equal((await schemaBehind(learner,config)).behind,false);
+      await assertFactsPreserved(pool,beforeFacts);assert.equal((await schemaBehind(learner,config)).behind,false);
       assert.equal(child(schema).status,0);assert.deepEqual(await receipt(pool,schema),saved);
       await pool.query('UPDATE hatoove_migrations SET replacement_id=NULL,superseded_checksum=NULL,inventory_sha256=NULL WHERE id=$1',[OWNER_APPROVAL_ID]);
       assert.equal((await schemaBehind(learner,config)).behind,true,'Lost replacement metadata cannot masquerade as original execution');
@@ -118,9 +143,9 @@ if(process.argv.includes('--child')) {
       else if(variant==='shared-content-version')await pool.query(`INSERT INTO task_version SELECT (jsonb_populate_record(NULL::task_version,to_jsonb(t)||'{"task_id":"synthetic158-added-task","situation":"Synthetic new material sharing the old content version"}'::jsonb)).* FROM task_version t LIMIT 1`);
       else if(variant==='translation')await pool.query("INSERT INTO noun_translation(entry_id,locale,meaning,example,rule,source_content_version) SELECT entry_id,'uk','Synthetic meaning','Synthetic example','Synthetic rule',content_version_id FROM noun_entry LIMIT 1");
       else await pool.query(`INSERT INTO content_version SELECT (jsonb_populate_record(NULL::content_version,to_jsonb(c)||'{"content_version_id":"synthetic-unresolved"}'::jsonb)).* FROM content_version c LIMIT 1`);
-      const before=await ownerApprovalInventory(pool);
+      const before=await ownerApprovalInventory(pool),beforeFacts=await reviewFacts(pool);
       assert.deepEqual((await applyMigrations(pool,config)).replaced,[OWNER_APPROVAL_ID]);
-      assert.deepEqual(await ownerApprovalInventory(pool),before);assert.equal((await receipt(pool,schema)).inventory_sha256,before.sha256);
+      await assertFactsPreserved(pool,beforeFacts);assert.equal((await receipt(pool,schema)).inventory_sha256,before.sha256);
     });
     console.log('PASS same-exam additions, changed translation inventory and unresolved subjects receive no approval');
 

@@ -77,6 +77,7 @@ import { applyDtzApprovedReviews } from './dtz-review-approval.mjs';
 import { applyGoetheB1ApprovedReviews } from './goethe-b1-review-approval.mjs';
 import { applyTelcB2ApprovedReviews } from './telc-b2-review-approval.mjs';
 import { applyExamPublicationApprovedReviews } from './exam-publication-approval.mjs';
+import { applyPool02ApprovedReviews } from './pool-02-approval.mjs';
 import { promoteBundledGoetheB2Available, promoteBundledIeltsAvailable } from './package-importer.mjs';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
@@ -448,6 +449,7 @@ export async function provisionPersistent({ config = persistentConfig() } = {}) 
     const result = await applyMigrations(migrationPool, config);
     await grantProvisionerRights(migrationPool, config);
     await importDefaultPackage(migrationPool,{initializeListening:true});
+    await applyPool02ApprovedReviews(migrationPool);
     await importBundledDtzPackage(migrationPool);
     await applyDtzApprovedReviews(migrationPool);
     await promoteBundledDtzAvailable(migrationPool);
@@ -499,6 +501,7 @@ export async function migrate({ config = persistentConfig() } = {}) {
     const result = await applyMigrations(migrationPool, config);
     await grantProvisionerRights(migrationPool, config);
     await importDefaultPackage(migrationPool,{initializeListening:true});
+    await applyPool02ApprovedReviews(migrationPool);
     await importBundledDtzPackage(migrationPool);
     await applyDtzApprovedReviews(migrationPool);
     await promoteBundledDtzAvailable(migrationPool);
