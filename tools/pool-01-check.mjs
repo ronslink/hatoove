@@ -788,12 +788,12 @@ async function postgresLegs() {
       assert.ok(rows.every((row) => row.checksum), 'every migration carries a checksum');
     });
 
-    await pgLeg('P2 SQL: the v1 corpus retains batch1 plus approved LV2, LV3 and SB1 tranches beside the exact v2 listening package', async () => {
+    await pgLeg('P2 SQL: the v1 corpus retains batch1 plus approved LV2, LV3, SB1 and SB2 tranches beside the exact v2 listening package', async () => {
       const counts = (await legAdmin.query(
         `SELECT family, count(*)::int AS sets FROM "${leg}".objective_set WHERE exam_id = $1 AND version = 'v1' GROUP BY family ORDER BY family`, [EXAM])).rows;
       const perFamily = Object.fromEntries(counts.map((row) => [row.family, row.sets]));
-      assert.deepEqual(perFamily, {...RELEASED_AFTER, LV2: 6, LV3: 6, SB1: 6}, 'both halves of batch1 plus the approved LV2, LV3 and SB1 tranches');
-      assert.equal(counts.reduce((total, row) => total + row.sets, 0), 39, '39 released sets');
+      assert.deepEqual(perFamily, {...RELEASED_AFTER, LV2: 6, LV3: 6, SB1: 6, SB2: 6}, 'both halves of batch1 plus the approved LV2, LV3, SB1 and SB2 tranches');
+      assert.equal(counts.reduce((total, row) => total + row.sets, 0), 42, '42 released sets');
       const added = (await legAdmin.query(
         `SELECT set_id, version, item_count FROM "${leg}".objective_set WHERE exam_id = $1 AND version <> 'v1' ORDER BY set_id, version`, [EXAM])).rows;
       assert.deepEqual(added, listeningPackage.sets.map(set => ({set_id:set.setId,version:set.version,item_count:set.itemCount}))

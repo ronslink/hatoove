@@ -1,0 +1,27 @@
+{
+  "reviewerId": "ron-product-owner",
+  "reviewerName": "Ron (product owner)",
+  "reviewDate": "2026-11-30",
+  "instruction": "reviewed",
+  "examId": "telc-deutsch-b1",
+  "canonicalBatchSha256": "8e7e513acb3daf49fdcbb213aab6f79fc82493c5376a7e9dfe8cb19c7311d472",
+  "packetSha256": "01c4bd0322a1e88175af813cbfbf774eb625370a2fd14bc254671065dee8f3a5",
+  "packetHashBasis": "SHA-256 of JSON.stringify(private editorial review-packet.json as delivered 2026-11-30)",
+  "subjects": [
+    {
+      "setId": "telc-deutsch-b1.sb2.04",
+      "version": "v1",
+      "sha256": "f670219df496639e06be736b8fb0c9266ad46f9f5392a03d06b8fa5b53e0bd02"
+    },
+    {
+      "setId": "telc-deutsch-b1.sb2.05",
+      "version": "v1",
+      "sha256": "7bf449ee1f6e67f536c5394ecd3380c662c9b6659837da7865162bc10eb579f7"
+    },
+    {
+      "setId": "telc-deutsch-b1.sb2.06",
+      "version": "v1",
+      "sha256": "121cc320682a4dbaec6175c6ba0e2a718dcedc0b92e91aaf6340dc03c783ff78"
+    }
+  ]
+}

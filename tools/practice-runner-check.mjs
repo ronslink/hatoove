@@ -1261,10 +1261,10 @@ const STORED_KEYS = new Map(OBJECTIVE_MIGRATIONS.flatMap((name) => [...parseStor
  * carries the `exam_media` rows their `recordings[]` bindings resolve against. So each HV part now has its
  * seeded three PLUS one released batch set. The approved batch 2 LV2 tranche adds three more
  * through 0056; approved batch 3 adds three LV3 sets through 0057. Both reading parts now have six,
- * and batch 4 adds two SB1 exam-format sets through 0058. The complete pool contains 39 sets,
+ * batch 4 adds two SB1 exam-format sets through 0058, and batch 5 adds three SB2 sets through 0059. The complete pool contains 42 sets,
  * including the disclosed grammar drill; SB1 has five exam-format sets plus that drill.
  */
-const POOL_FIGURES = Object.freeze({ LV1: 6, LV2: 6, LV3: 6, SB1: 6, SB2: 3, HV1: 4, HV2: 4, HV3: 4 });
+const POOL_FIGURES = Object.freeze({ LV1: 6, LV2: 6, LV3: 6, SB1: 6, SB2: 6, HV1: 4, HV2: 4, HV3: 4 });
 /** The key values the payload's own options cannot reach. The server resolves LV3's "no ad fits" with the
  *  `x` sentinel, so this is EMPTY; a non-empty map means a part whose key can never be given correctly. */
 const EXPECTED_UNREACHABLE = {};
@@ -1274,7 +1274,7 @@ const DRILL = STORED_SETS.find(stored => stored.set_id === DRILL_ID) ?? null;
 const POOL_TOTAL = Object.values(POOL_FIGURES).reduce((total, sets) => total + sets, 0);
 
 leg('12 corpus: every migration that publishes content is parsed, and the pool matches the inventory', () => {
-  assert.deepEqual(OBJECTIVE_MIGRATIONS, ['0010-objective-catalogue.sql', '0022-recovered-grammar-drills.sql', '0047-pool-01-batch-1.sql', '0048-pool-01-listening-release.sql', '0056-pool-02-lv2-release.sql', '0057-pool-03-lv3-release.sql', '0058-pool-04-sb1-release.sql'],
+  assert.deepEqual(OBJECTIVE_MIGRATIONS, ['0010-objective-catalogue.sql', '0022-recovered-grammar-drills.sql', '0047-pool-01-batch-1.sql', '0048-pool-01-listening-release.sql', '0056-pool-02-lv2-release.sql', '0057-pool-03-lv3-release.sql', '0058-pool-04-sb1-release.sql', '0059-pool-05-sb2-release.sql'],
     'the content-publishing migrations, discovered from the directory (INSERT or UPDATE on objective_set)');
   /* A migration that touches objective_set but yields no parsed set must be a DECLARED release-only change:
      this is what makes a release done by UPDATE visible instead of silently uncovered. */
