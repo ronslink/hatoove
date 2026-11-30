@@ -1,0 +1,13 @@
+# Approved SB1 release
+
+Execution POOL-04-RELEASE-20261130-A, based on independently reviewed held integration dbbe55332568e605a0ec7e32eafc9880378de85e. Ron accepted the exact current packet in voice on30November2026: "Okay I've reviewed. They're ready", then reaffirmed "That is also approved". Existing deployment authorization persists; no reviewer qualifications or device tests are invented.
+
+Canonical source SHA256 f0c3cc03dabe42ad1631bd5b9bc7a89efccaf4eb0eae9040aa90d17638f576c6; canonical packet52b8e23e64fda572836560902c97db0e5d2221cc14365545ae234ff507060bd4. Exact subjects use JSON.stringify({title,letter,gaps}): sb1.04@v1=f533e03eac49d9da617453d6fd05f7c959b6c39790c8d2949a7b930d10e0ce7f; sb1.05@v1=af2b6b19fdea260f4375cb51329c0a426e6ad57f45de8b98b049ebb135fcd4fe. The source and private packet remain immutable historical artifacts; current acceptance is separate.
+
+Scope: additive migration0058 imports only the two accepted sets and twenty items with accurate batch4 provenance. Provisioning records exact owner approval through the review ledger after validating every subject, preserving revoked authority and later review decisions. Existing learner records, balances, earlier content and the labelled grammar drill remain intact.
+
+Expected upgraded census:39 distinct sets/292 items, SB1six sets/62 items comprising five ten-item exam-format sets plus one twelve-item grammar drill; non-drill38/280. Require measured PostgreSQL evidence, real learner letter/options parity and key/grammar/explanation privacy, fresh and historical upgrade checks, retry and atomic refusal. Independent R1 runtime review, staged guard, all required hosted checks and actual deployment verification precede completion. No new live payment or provider call.
+
+Release implementation and independent R1 diff review are CLEAR. Author and root independently ran focused SB1 real PostgreSQL checks: exact upgrade/public DTO privacy/retry, later rejection and authority revocation, fresh install and atomic mismatch refusal. Root also passed all six persistent-provision checks. Retained LV2/LV3 real PostgreSQL suites, pool16 groups plus mutations, corpus48, workflow15, held-source17 mutations, generator/changed-source refusal, migration-EOL5 and frozen0010 identity pass. Full Docker/browser checks were not rerun for this content-only release; retained census assertions match the measured database.
+
+Measured census matches39sets/292items, SB1=6/62 and non-drill38/280. Source/packet preflight, owner acceptance and local runtime verification are complete. Final integrated-SHA review, staged guard, required hosted CI, merge and actual deployment remain separate pending gates.
