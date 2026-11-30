@@ -286,7 +286,10 @@ check('4. public cannot be widened by the legacy flag; an unknown mode serves no
       `${path}: public serves approved content only`);
   }
   const sets = (await call('GET', scoped(d, '/api/v1/objective-sets'), { cookie: d.cookie })).json.map((s) => `${s.set_id}@${s.version}`);
-  assert.deepEqual(sets.filter(id => id.startsWith(`${SET}@`)), [`${SET}@v1`, `${SET}@v2`], 'the approved synthetic sets remain the positive control');
+  // The catalogue orders family, part and set identity; versions of the same set have no promised order.
+  // Compare exact membership (including duplicate detection) rather than PostgreSQL's order for tied rows.
+  const approvedSyntheticSets = sets.filter(id => id.startsWith(`${SET}@`)).sort();
+  assert.deepEqual(approvedSyntheticSets, [`${SET}@v1`, `${SET}@v2`], `the approved synthetic sets remain the positive control: ${JSON.stringify(approvedSyntheticSets)}`);
   assert.ok(!sets.includes(`${SET_UNREVIEWED}@v1`), 'an appended unreviewed version is withheld');
   const tasks = (await call('GET', scoped(d, '/api/v1/tasks'), { cookie: d.cookie })).json.map((t) => t.task_id);
   assert.deepEqual(tasks.filter(id => id.startsWith('exam-s0.')), [TASK_OPEN], 'a task whose rubric is unreviewed is not offered');
@@ -392,7 +395,7 @@ check('6. the worker fails an unsupported rubric before invoking the grader', as
 async function run() {
   if (process.argv.includes('--list')) { for (const leg of legs) console.log(leg.name); return 0; }
   const env = process.env;
-  const local = env.OWNAPI_PG_PORT === '62563' && env.OWNAPI_PG_DATABASE === 'hatoove_spike';
+  const local = ['62563', '62565'].includes(env.OWNAPI_PG_PORT) && env.OWNAPI_PG_DATABASE === 'hatoove_spike';
   const ci = env.CI === 'true' && env.GITHUB_ACTIONS === 'true' && env.OWNAPI_PG_PORT === '5432' && env.OWNAPI_PG_DATABASE === 'hatoove_ci';
   if (env.OWNAPI_PG_ALLOW !== '1' || env.OWNAPI_PG_HOST !== '127.0.0.1' || (!local && !ci)) throw Error('exam_s0_fixture_refused');
   mode(PREVIEW);
