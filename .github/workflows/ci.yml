@@ -88,6 +88,8 @@ jobs:
         run: node tools/public-exam-check.mjs
       - name: Held LV2 content shape and learner answer-key separation
         run: node tools/pool-02-check.mjs
+      - name: Held LV3 matching shape and learner answer-key separation
+        run: node tools/pool-03-check.mjs
       - name: Approved LV2 forward import matches the exact reviewed source
         run: node tools/pool-02-release-build.mjs
       # THE PILOT WINDOW IS CONFIGURED, NOT PROSE. Leg S10 of the step above holds the landing page's FAQ (and
