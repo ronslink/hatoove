@@ -88,6 +88,8 @@ jobs:
         run: node tools/public-exam-check.mjs
       - name: Held LV2 content shape and learner answer-key separation
         run: node tools/pool-02-check.mjs
+      - name: Approved LV2 forward import matches the exact reviewed source
+        run: node tools/pool-02-release-build.mjs
       # THE PILOT WINDOW IS CONFIGURED, NOT PROSE. Leg S10 of the step above holds the landing page's FAQ (and
       # its JSON-LD answer) to the date declared as `PILOT_FREE_UNTIL` in compose.production.yaml, so
       # editing one without the other goes red. This step covers the runtime half of the same value:
@@ -324,6 +326,8 @@ jobs:
         run: node tools/goethe-b2-upgrade-pg-check.mjs
       - name: Approved IELTS and Goethe publication preserves review and release boundaries
         run: node tools/exam-publication-pg-check.mjs
+      - name: Approved LV2 pool import preserves content and later review decisions
+        run: node tools/pool-02-release-pg-check.mjs
       - name: Pilot writing credits are granted once per exam without refills
         run: node tools/pilot-exam-credits-pg-check.mjs
       - name: The account API over real HTTP, including the restart property
