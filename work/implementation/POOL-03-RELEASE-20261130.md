@@ -1,5 +1,7 @@
 # Approved LV3 release
 
+**30 November 2026 — LV3 release CI ordering correction.** PR213 at229dba3 passed four required jobs; the version-specific content gate expected tied catalogue rows in v1/v2 order despite no version ordering contract. The reproduced result was v2/v1 with both approved versions present. POOL-03-RELEASE-20261130-B sorts only the filtered identities before exact comparison, still rejecting missing, extra or duplicate versions; all negative content-policy checks remain. All six real PostgreSQL cases pass locally. Runtime is unchanged. Independent R2 review and fresh-head hosted CI precede merge and deployment.
+
 Execution POOL-03-RELEASE-20261130-A, base c019aee8c54e6b9213c5eb8a22e02ac4bee3ec5f. Ron stated on 30 November 2026: "LV3 is approved and reviewed next task". This accepts the exact current LV3 review packet. The existing deployment authorization remains in force; no reviewer qualifications or device tests are invented.
 
 Root verified the canonical source SHA256 a4fcd4cc8ef6ac329bfee0556f4058da1b0b6e78e1736ec86cef1fc7b79cb023, canonical packet SHA256 c43380109bfcae4e9539a1676f4f636c55717fe47401cbde938b29bde931fdb3, and all three subject hashes. The held source remains an immutable historical artifact; current owner approval is recorded separately.
