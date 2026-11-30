@@ -1,0 +1,15 @@
+{
+  "reviewerId": "ron-product-owner",
+  "reviewerName": "Ron (product owner)",
+  "reviewDate": "2026-11-30",
+  "instruction": "Okay I've reviewed. They're ready",
+  "confirmation": "That is also approved",
+  "examId": "telc-deutsch-b1",
+  "canonicalBatchSha256": "f0c3cc03dabe42ad1631bd5b9bc7a89efccaf4eb0eae9040aa90d17638f576c6",
+  "packetSha256": "52b8e23e64fda572836560902c97db0e5d2221cc14365545ae234ff507060bd4",
+  "packetHashBasis": "SHA-256 of JSON.stringify(private editorial review-packet.json as delivered 2026-11-30)",
+  "subjects": [
+    {"setId":"telc-deutsch-b1.sb1.04","version":"v1","sha256":"f533e03eac49d9da617453d6fd05f7c959b6c39790c8d2949a7b930d10e0ce7f"},
+    {"setId":"telc-deutsch-b1.sb1.05","version":"v1","sha256":"af2b6b19fdea260f4375cb51329c0a426e6ad57f45de8b98b049ebb135fcd4fe"}
+  ]
+}
