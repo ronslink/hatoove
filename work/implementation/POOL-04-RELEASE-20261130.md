@@ -1,5 +1,9 @@
 # Approved SB1 release
 
+Correction validation: full mirror-db12/12 gates pass on assigned disposable62566. Focused selection47/47, all six pure mutations and both PostgreSQL mutation proofs pass. Independent R2 diff review is CLEAR; source/runtime and fixture guard unchanged. Final correction SHA and fresh hosted CI remain pending.
+
+**30 November 2026 — SB1 release CI practice-selection correction.** PR214 at8cc679b passed four required jobs; the retained PostgreSQL selection test still expected four SB1 sets. The reproduced catalogue correctly contained six. POOL-04-RELEASE-20261130-B updates only the test: a fresh synthetic learner completes all five exam-format identities and the labelled drill exactly once, every pre-wrap round is checked, and wrapping is required only after all six. All47 selection legs, six pure mutations and both PostgreSQL mutation proofs pass locally. Runtime and approved content are unchanged; independent R2 review and fresh-head CI precede merge/deployment.
+
 Execution POOL-04-RELEASE-20261130-A, based on independently reviewed held integration dbbe55332568e605a0ec7e32eafc9880378de85e. Ron accepted the exact current packet in voice on30November2026: "Okay I've reviewed. They're ready", then reaffirmed "That is also approved". Existing deployment authorization persists; no reviewer qualifications or device tests are invented.
 
 Canonical source SHA256 f0c3cc03dabe42ad1631bd5b9bc7a89efccaf4eb0eae9040aa90d17638f576c6; canonical packet52b8e23e64fda572836560902c97db0e5d2221cc14365545ae234ff507060bd4. Exact subjects use JSON.stringify({title,letter,gaps}): sb1.04@v1=f533e03eac49d9da617453d6fd05f7c959b6c39790c8d2949a7b930d10e0ce7f; sb1.05@v1=af2b6b19fdea260f4375cb51329c0a426e6ad57f45de8b98b049ebb135fcd4fe. The source and private packet remain immutable historical artifacts; current acceptance is separate.
