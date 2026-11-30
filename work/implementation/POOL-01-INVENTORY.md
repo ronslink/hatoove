@@ -1,8 +1,11 @@
 # POOL-01 — released objective sets per part (inventory)
 
-**Status: the pre-batch tables below are historical. POOL-01 batch 1 (task-37) is RELEASED and carries the
-current figures — see "POOL-01 batch 1" at the end of this file, which is the table to read for today's
-pool. Ron's go-ahead was given on 5 October 2026 (contract A11).**
+**30 November 2026 release candidate:** approved batch 2 adds three LV2 sets through migration0056.
+The source corpus is now34 distinct sets: LV1=6, LV2=6, LV3=3, SB1=4, SB2=3, HV1=4, HV2=4,
+HV3=4. The fresh synthetic migrated census has242 items, counting each set identity once across
+historical versions. LV2 has30 items; LV3 remains3 sets/30 items. PostgreSQL upgrade checks preserve all
+previous content rows. This is the candidate inventory; actual deployment is tracked in
+`POOL-02-RELEASE-20261130.md`. The pre-batch and batch1 tables below are historical.
 
 Measured on 5 October 2026 from the source of truth `data/seed.json` (sha256
 `ef26279dfaf3399de1039e0528f385465a5c1a2bc414f0bd0b5c270df2023bac`, recorded in the header of the

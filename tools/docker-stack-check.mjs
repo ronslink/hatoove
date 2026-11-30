@@ -587,13 +587,13 @@ try{
    */
   const scored=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT sum(item_count) FROM hatoove.objective_set WHERE version='v1'"]).trim();
-  assert.equal(scored,'227','180 corpus + 12 grammar + 35 POOL-01 items expected, got '+scored);
+  assert.equal(scored,'242','180 corpus + 12 grammar + 35 batch1 + 15 batch2 items expected, got '+scored);
   const sets=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT count(*) FROM hatoove.objective_set WHERE version='v1'"]).trim();
-  assert.equal(sets,'31','24 corpus + 1 grammar + 6 POOL-01 sets expected, got '+sets);
+  assert.equal(sets,'34','24 corpus + 1 grammar + 6 batch1 + 3 batch2 sets expected, got '+sets);
   const originalCorpus=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT count(*) || ':' || sum(item_count) FROM hatoove.objective_set WHERE version='v1' AND COALESCE(payload->>'practice_kind','') <> 'grammar-drill'"]).trim();
-  assert.equal(originalCorpus,'30:215','the authored corpus plus POOL-01 must remain intact, got '+originalCorpus);
+  assert.equal(originalCorpus,'33:230','the authored corpus plus both POOL-01 batches must remain intact, got '+originalCorpus);
   const grammarPractice=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT count(*) || ':' || sum(item_count) FROM hatoove.objective_set WHERE payload->>'practice_kind' = 'grammar-drill'"]).trim();
   assert.equal(grammarPractice,'1:12','one separate twelve-item grammar-practice set expected, got '+grammarPractice);
@@ -610,7 +610,7 @@ try{
   const learnerKey=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT has_table_privilege('hatoove_learner','hatoove.objective_key','SELECT')"]).trim();
   assert.equal(learnerKey,'f','the learner role MUST NOT be able to read objective_key, got '+learnerKey);
-  passed('v1 retains 31 sets / 227 items alongside the v2 listening package; payloads and learner grants keep keys private');
+  passed('v1 retains 34 sets / 242 items alongside the v2 listening package; payloads and learner grants keep keys private');
 
   // The route that SERVES the corpus, and must never serve the key side of it.
   assert.equal((await request('GET','/api/v1/objective-sets')).status,401,'/api/v1/objective-sets must require a session');
