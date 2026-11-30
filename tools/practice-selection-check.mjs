@@ -230,8 +230,9 @@ const legs = (mod) => [
     assert.throws(() => mod.normalisePracticeSet({ version: 'v1' }), /practice_set_invalid/);
   }],
   /*
-   * REVIEW-PRACTICE-01-SERVER D2 — SB1 has FOUR released sets, not three. `0010` seeds 24 sets; the 25th is
-   * `telc-deutsch-b1.sb1.grammar-wortstellung-v1`, the recovered grammar drill from migration `0022`. It is
+   * REVIEW-PRACTICE-01-SERVER D2 — SB1 includes the recovered grammar drill from migration `0022` alongside
+   * its exam-format sets (now five after POOL-01 batch 4). The drill's identity is
+   * `telc-deutsch-b1.sb1.grammar-wortstellung-v1`. It is
    * released practice content, so it is disclosed rather than filtered out: the drill's own `practice_kind`
    * and `instruction` say in as many words that it is not a telc exam set, and both used to be dropped.
    */
@@ -252,12 +253,15 @@ const legs = (mod) => [
     assert.equal(served.items.length, 2);
     assert.equal(served.items[0].answer_kind, 'choice');
   }],
-  ['20 the wrap counts what the part SERVES: SB1 wraps on the FIFTH tap, a three-set part on the fourth', () => {
-    const sb1 = mod.practiceRoundState({ setCount: 4, checkedSets: 3 });
-    assert.deepEqual([sb1.wrapped, sb1.notice, sb1.round], [false, null, 4], 'three of SB1 four is not yet a wrap');
-    const wrapped = mod.practiceRoundState({ setCount: 4, checkedSets: 4 });
-    assert.deepEqual([wrapped.wrapped, wrapped.notice, wrapped.round], [true, 'practiceAllSets', 4],
-      'the fifth tap of SB1 wraps, and no round beyond the part is reported');
+  ['20 the wrap counts what the part serves, including all six SB1 practice sets', () => {
+    for (const setCount of [3, 4, 6]) {
+      const unfinished = mod.practiceRoundState({ setCount, checkedSets: setCount - 1 });
+      assert.deepEqual([unfinished.wrapped, unfinished.notice, unfinished.round], [false, null, setCount],
+        `${setCount - 1} of ${setCount} checked is not yet a wrap`);
+      const wrapped = mod.practiceRoundState({ setCount, checkedSets: setCount });
+      assert.deepEqual([wrapped.wrapped, wrapped.notice, wrapped.round], [true, 'practiceAllSets', setCount],
+        `only the tap after all ${setCount} sets are checked wraps, without a round beyond the part`);
+    }
   }],
 ];
 
@@ -858,55 +862,64 @@ const postgresLegs = async () => {
     });
 
     /*
-     * REVIEW-PRACTICE-01-SERVER D2. SB1 has FOUR released sets: the three `0010` sets and the recovered grammar
-     * drill from `0022`. It is released practice content, so it is DISCLOSED rather than filtered out — and the
-     * wrap therefore fires on the FIFTH tap of SB1, not the fourth.
+     * SB1 now has five ten-item exam-format sets plus the disclosed twelve-item grammar drill.
+     * Use a fresh learner so earlier key-reveal legs cannot pre-check part of this pool. Visit and check
+     * every identity, regardless of where the selection rule places the drill, before expecting a wrap.
      */
-    await pgLeg('P16 SB1: four released sets, the fourth is the recovered drill, and its disclosure is served', async () => {
+    await pgLeg('P16 SB1: all six sets are checked, the drill is disclosed, and only then does round 6/6 wrap', async () => {
       const sets = (await db.admin.query(
         `SELECT s.set_id, s.item_count, s.payload->>'practice_kind' AS practice_kind, c.source_path
            FROM objective_set s JOIN reviewed_content_version c ON c.content_version_id = s.content_version_id
           WHERE s.exam_id = $1 AND s.family = 'SB1' ORDER BY s.set_id`, [EXAM])).rows;
-      assert.equal(sets.length, 4, `SB1 has four released sets, found ${sets.length}`);
+      const expectedIds = ['01', '02', '03', '04', '05'].map(n => `telc-deutsch-b1.sb1.${n}`)
+        .concat('telc-deutsch-b1.sb1.grammar-wortstellung-v1');
+      assert.deepEqual(sets.map(row => row.set_id).sort(), [...expectedIds].sort(), 'SB1 contains the five exam-format sets and the retained drill');
       const drill = sets.find((row) => row.set_id.endsWith('grammar-wortstellung-v1'));
-      assert.ok(drill, 'the fourth set is the recovered grammar drill');
+      assert.ok(drill, 'the recovered grammar drill remains in the pool');
       assert.equal(drill.practice_kind, 'grammar-drill');
       assert.match(drill.source_path, /^content\/drills\//, 'and it does NOT come from migration 0010');
+      assert.equal(drill.item_count, 12);
+      assert.ok(sets.filter(row => row.set_id !== drill.set_id).every(row => row.item_count === 10 && row.practice_kind !== 'grammar-drill'));
+      assert.equal(sets.reduce((sum, row) => sum + row.item_count, 0), 62, 'five ten-item sets plus the twelve-item drill');
+      const signup = await world.sessions.signUp({
+        name: 'SB1 full-pool coverage', email: `sb1-coverage-${randomUUID()}@example.invalid`,
+        password: 'synthetic-sb1-coverage-password',
+      });
+      const sb1Owner = (await world.sessions.getSession({ cookie: String(signup.setCookie).split(';')[0] })).userId;
+      const preparation = await port.createPreparation(sb1Owner, EXAM);
+      const sb1PreparationId = (preparation.preparation ?? preparation).id;
+      const serve = () => port.practiceSetForPart(sb1Owner, { preparationId: sb1PreparationId, family: 'SB1' });
       const served = [];
-      /*
-       * Earlier legs legitimately check an SB1 sitting (P12 proves the key is withheld on this family), so this
-       * leg drives taps until the part serves the drill rather than assuming it is the fourth TAP — what it
-       * asserts is the CORPUS (four sets, the fourth being the drill) and the WRAP (the tap after all four).
-       */
-      let fourth = null;
-      for (let tap = 0; tap < 4 && !fourth; tap += 1) {
-        const serving = await servedNow('SB1');
+      let drillSeen = false;
+      for (let tap = 0; tap < sets.length; tap += 1) {
+        const serving = await serve();
         assert.ok(serving, `SB1 tap ${tap + 1} served nothing`);
+        assert.ok(expectedIds.includes(serving.set.set_id), 'the served identity belongs to the actual SB1 pool');
+        assert.ok(!served.includes(serving.set.set_id), 'a checked set cannot replace an unseen set before complete coverage');
+        assert.deepEqual(serving.round, { setCount: sets.length, checkedSets: tap, wrapped: false, round: tap + 1, notice: null },
+          'each round reports only previously checked sets and never wraps prematurely');
         served.push(serving.set.set_id);
-        assert.equal(serving.round.setCount, 4, 'SB1 must report the four sets it serves');
-        if (serving.set.set_id === drill.set_id) { fourth = serving; break; }
+        if (serving.set.set_id === drill.set_id) {
+          drillSeen = true;
+          assert.equal(serving.set.item_count, 12);
+          assert.equal(serving.set.material.practice_kind, 'grammar-drill', 'the DTO discloses the practice kind');
+          assert.match(serving.set.material.instruction, /kein telc-Prüfungssatz/, 'the drill instruction reaches the learner');
+        } else {
+          assert.equal(serving.set.item_count, 10);
+          assert.notEqual(serving.set.material.practice_kind, 'grammar-drill');
+        }
         const keys = await keysFor(serving.set.set_id);
-        await port.checkPracticeAttempt(owner, {
-          preparationId, attemptId: serving.attempt.attempt_id,
+        await port.checkPracticeAttempt(sb1Owner, {
+          preparationId: sb1PreparationId, attemptId: serving.attempt.attempt_id,
           answers: serving.set.items.map((item) => ({ item_id: item.item_id, answer: keys[item.item_id] })),
         });
       }
-      assert.ok(fourth, `the drill must be served within four taps; saw [${served.join(', ')}]`);
-      assert.equal(fourth.set.item_count, 12, 'and it is 12 gap items');
-      assert.equal(fourth.set.material.practice_kind, 'grammar-drill', 'the DTO must disclose what kind of practice it is');
-      assert.match(fourth.set.material.instruction, /kein telc-Prüfungssatz/, 'and its own instruction must reach the learner');
-      assert.deepEqual([fourth.round.checkedSets, fourth.round.wrapped], [3, false],
-        'three of four checked is not yet a wrap');
-      const keys = await keysFor(fourth.set.set_id);
-      await port.checkPracticeAttempt(owner, {
-        preparationId, attemptId: fourth.attempt.attempt_id,
-        answers: fourth.set.items.map((item) => ({ item_id: item.item_id, answer: keys[item.item_id] })),
-      });
-      const fifth = await servedNow('SB1');
-      assert.equal(fifth.round.wrapped, true, 'the FIFTH tap of SB1 wraps, not the fourth');
-      assert.equal(fifth.round.notice, 'practiceAllSets');
-      assert.equal(fifth.round.round, 4, 'and no round beyond the part is reported');
-      return `${served.join(', ')} → the drill (12 items, disclosed); the tap after all four wraps at round 4/4`;
+      assert.deepEqual([...served].sort(), [...expectedIds].sort(), 'every set was served and checked exactly once');
+      assert.ok(drillSeen, 'the full traversal included the disclosed drill');
+      const wrapped = await serve();
+      assert.deepEqual(wrapped.round, { setCount: 6, checkedSets: 6, wrapped: true, round: 6, notice: 'practiceAllSets' },
+        'only after all six checks does the next tap wrap at round 6/6');
+      return `${served.join(', ')}; all six checked, drill disclosed, then wrap at round 6/6`;
     });
 
     /*
