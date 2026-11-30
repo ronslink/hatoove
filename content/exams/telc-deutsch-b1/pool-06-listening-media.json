@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "examId": "telc-deutsch-b1",
+  "generatedBy": "tools/listening-tts-build.mjs",
+  "media": [
+    {
+      "mediaId": "telc-deutsch-b1.hv1.05.audio",
+      "version": "v1",
+      "examId": "telc-deutsch-b1",
+      "path": "content/exams/telc-deutsch-b1/audio/hv1.05-v1.wav",
+      "sha256": "5504b058d472b3694380a81d3cdeef7ea831c670451838b5d5195af6b998fcc3",
+      "byteLength": 6942930,
+      "durationMs": 144643,
+      "mimeType": "audio/wav",
+      "reviewStatus": "unreviewed",
+      "rightsStatus": "generated",
+      "source": "Google Cloud Text-to-Speech, de-DE-Standard-G/H (machine speech); script authored in content/pool-01/batch-6.json#telc-deutsch-b1.hv1.05"
+    },
+    {
+      "mediaId": "telc-deutsch-b1.hv1.06.audio",
+      "version": "v1",
+      "examId": "telc-deutsch-b1",
+      "path": "content/exams/telc-deutsch-b1/audio/hv1.06-v1.wav",
+      "sha256": "8b6de9431afc8e0286cda3e8314bfdcc09030ccb8b4a0e89673cdbe5b2fa8cb4",
+      "byteLength": 6831472,
+      "durationMs": 142321,
+      "mimeType": "audio/wav",
+      "reviewStatus": "unreviewed",
+      "rightsStatus": "generated",
+      "source": "Google Cloud Text-to-Speech, de-DE-Standard-G/H (machine speech); script authored in content/pool-01/batch-6.json#telc-deutsch-b1.hv1.06"
+    }
+  ]
+}
