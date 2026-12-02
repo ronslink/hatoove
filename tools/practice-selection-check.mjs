@@ -565,26 +565,32 @@ const postgresLegs = async () => {
      * they serve — and the sitting the serving call opens is exactly what the playback port needs. The rule is
      * per SET, so the assertion is about which sets, not about how many.
      */
-    const RELEASED_LISTENING = { HV1: 'telc-deutsch-b1.hv1.04', HV2: 'telc-deutsch-b1.hv2.04', HV3: 'telc-deutsch-b1.hv3.04' };
+    const RELEASED_LISTENING = {
+      HV1: ['04','05','06'].map(n=>`telc-deutsch-b1.hv1.${n}`),
+      HV2: ['telc-deutsch-b1.hv2.04'], HV3: ['telc-deutsch-b1.hv3.04'],
+    };
     for (const name of ['HV1', 'HV2', 'HV3']) {
       await pgLeg(`P8f ${name}: a listening part serves the set whose recording this deployment HAS, and refuses the rest`, async () => {
         const before = await counts();
         const served = await servedNow(name);
         assert.ok(served, `${name} must serve the released set that carries a playable recording`);
-        assert.equal(served.set.set_id, RELEASED_LISTENING[name], `${name} serves its released recording set`);
+        assert.equal(served.set.set_id, RELEASED_LISTENING[name][0], `${name} starts with its first released recording set`);
         assert.ok(served.attempt && served.attempt.attempt_id, 'and the sitting it opened is the one playback needs');
         assert.ok(Array.isArray(served.set.material.recordings) && served.set.material.recordings.length,
           `${name}: the served set carries the recordings[] binding the player resolves`);
         /*
-         * THE REFUSED HALF, EXACTLY. Every other released set of this part is one the deployment cannot play
+         * THE REFUSED HALF, EXACTLY. Every set outside the declared playable releases is one the deployment cannot play
          * (it has no `recordings[]` binding at all), and the rule must refuse each of them BY NAME. If the
          * playability half were dropped, one of these would be served and this assertion is what fails.
          */
         const others = (await db.admin.query(
           `SELECT s.set_id, s.version FROM objective_set s
-            WHERE s.exam_id = $1 AND s.family = $2 AND s.set_id <> $3
+            WHERE s.exam_id = $1 AND s.family = $2 AND NOT (s.set_id = ANY($3::text[]))
             ORDER BY s.set_id`, [EXAM, name, RELEASED_LISTENING[name]])).rows;
-        assert.ok(others.length >= 1, `${name}: the fixture carries the recordingless sets the rule must refuse`);
+        assert.deepEqual(others.map(row=>row.set_id), ['01','02','03'].map(n=>`telc-deutsch-b1.${name.toLowerCase()}.${n}`),
+          `${name}: exactly the three recordingless seeds remain withheld`);
+        const actual=(await db.admin.query('SELECT set_id FROM objective_set WHERE exam_id=$1 AND family=$2 ORDER BY set_id',[EXAM,name])).rows.map(row=>row.set_id);
+        assert.deepEqual(actual,[...others.map(row=>row.set_id),...RELEASED_LISTENING[name]].sort(),`${name}: exact complete corpus`);
         for (const row of others) {
           const playable = (await db.admin.query(
             `SELECT count(*)::int AS n
@@ -598,7 +604,26 @@ const postgresLegs = async () => {
         }
         const after = await counts();
         assert.equal(after.evidence, before.evidence, 'serving a playable listening set records no answer by itself');
-        return `${name}: serves ${RELEASED_LISTENING[name]} and refuses ${others.length} recordingless set(s)`;
+        if(name==='HV1') {
+          const signup=await world.sessions.signUp({name:'HV1 full-pool coverage',email:`hv1-coverage-${randomUUID()}@example.invalid`,password:'synthetic-hv1-coverage-password'});
+          const listener=(await world.sessions.getSession({cookie:String(signup.setCookie).split(';')[0]})).userId;
+          const created=await port.createPreparation(listener,EXAM),listeningPreparation=(created.preparation??created).id;
+          const serve=()=>port.practiceSetForPart(listener,{preparationId:listeningPreparation,family:'HV1'});
+          const visited=[];
+          for(let index=0;index<RELEASED_LISTENING.HV1.length;index++) {
+            const sitting=await serve();assert.ok(sitting);assert.ok(!visited.includes(sitting.set.set_id));
+            assert.ok(RELEASED_LISTENING.HV1.includes(sitting.set.set_id),'Only playable .04/.05/.06 may serve');
+            assert.deepEqual(sitting.round,{setCount:3,checkedSets:index,wrapped:false,round:index+1,notice:null});
+            assert.ok(sitting.set.material.recordings.length);visited.push(sitting.set.set_id);
+            const keys=await keysFor(sitting.set.set_id);
+            await port.checkPracticeAttempt(listener,{preparationId:listeningPreparation,attemptId:sitting.attempt.attempt_id,
+              answers:sitting.set.items.map(item=>({item_id:item.item_id,answer:keys[item.item_id]}))});
+          }
+          assert.deepEqual([...visited].sort(),RELEASED_LISTENING.HV1,'Every playable HV1 set is served and checked exactly once');
+          assert.deepEqual((await serve()).round,{setCount:3,checkedSets:3,wrapped:true,round:3,notice:'practiceAllSets'},
+            'HV1 wraps only after all three playable sets; the three inaudible seeds never count');
+        }
+        return `${name}: serves ${RELEASED_LISTENING[name].join(', ')} and refuses ${others.length} recordingless set(s)`;
       });
     }
 

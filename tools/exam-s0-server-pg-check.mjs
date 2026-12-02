@@ -395,7 +395,7 @@ check('6. the worker fails an unsupported rubric before invoking the grader', as
 async function run() {
   if (process.argv.includes('--list')) { for (const leg of legs) console.log(leg.name); return 0; }
   const env = process.env;
-  const local = ['62563', '62565', '62567'].includes(env.OWNAPI_PG_PORT) && env.OWNAPI_PG_DATABASE === 'hatoove_spike';
+  const local = ['62563', '62565', '62567', '62568'].includes(env.OWNAPI_PG_PORT) && env.OWNAPI_PG_DATABASE === 'hatoove_spike';
   const ci = env.CI === 'true' && env.GITHUB_ACTIONS === 'true' && env.OWNAPI_PG_PORT === '5432' && env.OWNAPI_PG_DATABASE === 'hatoove_ci';
   if (env.OWNAPI_PG_ALLOW !== '1' || env.OWNAPI_PG_HOST !== '127.0.0.1' || (!local && !ci)) throw Error('exam_s0_fixture_refused');
   mode(PREVIEW);

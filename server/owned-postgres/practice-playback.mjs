@@ -23,8 +23,10 @@ import { createHash } from 'node:crypto';
 import { Fault } from '../owned-api.mjs';
 import { validatePlaybackEvent } from '../media-route.mjs';
 import { readMediaBytes } from '../media-contract.mjs';
+import { contentPolicy } from '../content-policy.mjs';
 import { requireActivePreparation } from './preparations.mjs';
 import { lockMockOwner } from './mock-runs.mjs';
+import { readCurrentReleaseEligibility } from './release-eligibility.mjs';
 import { playbackDto, playbackTransition } from './playback.mjs';
 
 const fail = (status, code) => { throw new Fault(status, code); };
@@ -75,6 +77,14 @@ export function practicePlaybackMethods({ settle, catalogue, note = () => {}, me
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,7351))', [attempt.exam_id]);
     const prep = await requireActivePreparation(client, owner, attempt.preparation_id);
     if (!catalogue.isEnabled(prep.exam_id)) fail(422, 'exam_unavailable');
+    if (!(await readCurrentReleaseEligibility(client,prep.exam_id,{catalogue,lock:true})).eligible) fail(404,'not_found');
+    const policy=contentPolicy();
+    const set=first(await client.query(`SELECT s.set_id FROM objective_set s
+      JOIN reviewed_content_version c USING(content_version_id) LEFT JOIN content_rights r USING(content_version_id)
+      WHERE s.set_id=$1 AND s.version=$2 AND s.exam_id=$3 AND c.review_status=ANY($4::text[])
+        AND COALESCE(r.basis,c.rights_status)=ANY($5::text[])`,
+    [attempt.set_id,attempt.version,attempt.exam_id,policy.review,policy.rights]));
+    if(!set)fail(404,'not_found');
     return { attempt, recordings: await recordingsOf(client, attempt) };
   }
 
@@ -111,10 +121,13 @@ export function practicePlaybackMethods({ settle, catalogue, note = () => {}, me
     if (maxPlays === null || maxPlays === undefined || !Number.isInteger(Number(maxPlays)) || Number(maxPlays) < 1) {
       fail(409, 'practice_playback_unavailable');
     }
+    const policy=contentPolicy();
     const media = (await client.query(
-      `SELECT media_id, version, duration_ms, mime_type, sha256, byte_length, path FROM exam_media
-        WHERE exam_id=$1 AND media_id = ANY($2::text[]) AND version = ANY($3::text[])`,
-      [attempt.exam_id, authored.map((r) => String(r.mediaId)), authored.map((r) => String(r.mediaVersion))])).rows;
+      `SELECT m.media_id, m.version, m.duration_ms, m.mime_type, m.sha256, m.byte_length, m.path FROM exam_media m
+        JOIN reviewed_content_version c USING(content_version_id) LEFT JOIN content_rights r USING(content_version_id)
+        WHERE m.exam_id=$1 AND m.media_id = ANY($2::text[]) AND m.version = ANY($3::text[])
+          AND c.review_status=ANY($4::text[]) AND COALESCE(r.basis,c.rights_status)=ANY($5::text[])`,
+      [attempt.exam_id, authored.map((r) => String(r.mediaId)), authored.map((r) => String(r.mediaVersion)),policy.review,policy.rights])).rows;
     return authored.map((authoredRecording) => {
       const found = media.find((row) => row.media_id === String(authoredRecording.mediaId)
         && row.version === String(authoredRecording.mediaVersion));
@@ -163,6 +176,8 @@ export function practicePlaybackMethods({ settle, catalogue, note = () => {}, me
           'SELECT * FROM practice_playback_event WHERE owner_id=$1 AND event_id=$2', [owner, body.eventId]));
         if (prior && (prior.attempt_id !== attemptId || prior.request_sha256 !== sha)) fail(409, 'playback_conflict');
         if (prior) {
+          // A receipt replay must not reopen an existing playback after content/audio withdrawal.
+          await context(client,owner,attemptId);
           const saved = first(await client.query(
             `SELECT *, clock_timestamp() AS server_now FROM practice_playback
               WHERE owner_id=$1 AND attempt_id=$2 AND media_id=$3 AND media_version=$4`,
