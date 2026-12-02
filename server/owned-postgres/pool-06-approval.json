@@ -1,0 +1,19 @@
+{
+  "reviewerId": "ron-product-owner",
+  "reviewerName": "Ron (product owner)",
+  "reviewDate": "2026-12-02",
+  "instruction": "yes there are reviewed",
+  "acceptanceContext": "Ron confirmed that both POOL-06 listening sets and recordings had been reviewed and accepted.",
+  "examId": "telc-deutsch-b1",
+  "canonicalBatchSha256": "1fbf0ee9f137d7fc1b1c94f108f704972ebd98fbaaf61cca8b8c8676ee8b8c0e",
+  "packetSha256": "1e22eecf5a0c7e56f9ea7edc18b49f49eb913f4d451463e22223af055f932da3",
+  "packetHashBasis": "SHA-256 of JSON.stringify(private editorial review-packet.json as delivered 2026-11-30)",
+  "subjects": [
+    {"setId":"telc-deutsch-b1.hv1.05","version":"v1","sha256":"bb2977e764be9409f96d39950dbdd5bdaeb5e0f88c246f1120d02a48e4cdee7b"},
+    {"setId":"telc-deutsch-b1.hv1.06","version":"v1","sha256":"a03cb435ed95d459e37b7be17cfa2c2129f52684535f2f2828e4c4d32e2ba5d3"}
+  ],
+  "audio": [
+    {"mediaId":"telc-deutsch-b1.hv1.05.audio","version":"v1","category":"audio","language":"de","descriptorSubjectSha256":"ae6b43615ace5525dad41f1e1a6bc73e08f37e228ecfa0f7768afd828e073947","wavSha256":"5504b058d472b3694380a81d3cdeef7ea831c670451838b5d5195af6b998fcc3"},
+    {"mediaId":"telc-deutsch-b1.hv1.06.audio","version":"v1","category":"audio","language":"de","descriptorSubjectSha256":"57d7ba133dadc34a2a9d65166a9647a60d3a7111445254a91530e89511d2c8d0","wavSha256":"8b6de9431afc8e0286cda3e8314bfdcc09030ccb8b4a0e89673cdbe5b2fa8cb4"}
+  ]
+}

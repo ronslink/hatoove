@@ -788,12 +788,12 @@ async function postgresLegs() {
       assert.ok(rows.every((row) => row.checksum), 'every migration carries a checksum');
     });
 
-    await pgLeg('P2 SQL: the v1 corpus retains batch1 plus approved LV2, LV3, SB1 and SB2 tranches beside the exact v2 listening package', async () => {
+    await pgLeg('P2 SQL: the v1 corpus retains batch1 plus approved LV2, LV3, SB1, SB2 and HV1 tranches beside the exact v2 listening package', async () => {
       const counts = (await legAdmin.query(
         `SELECT family, count(*)::int AS sets FROM "${leg}".objective_set WHERE exam_id = $1 AND version = 'v1' GROUP BY family ORDER BY family`, [EXAM])).rows;
       const perFamily = Object.fromEntries(counts.map((row) => [row.family, row.sets]));
-      assert.deepEqual(perFamily, {...RELEASED_AFTER, LV2: 6, LV3: 6, SB1: 6, SB2: 6}, 'both halves of batch1 plus the approved LV2, LV3, SB1 and SB2 tranches');
-      assert.equal(counts.reduce((total, row) => total + row.sets, 0), 42, '42 released sets');
+      assert.deepEqual(perFamily, {...RELEASED_AFTER, LV2: 6, LV3: 6, SB1: 6, SB2: 6, HV1: 6}, 'both halves of batch1 plus the approved LV2, LV3, SB1, SB2 and HV1 tranches');
+      assert.equal(counts.reduce((total, row) => total + row.sets, 0), 44, '44 released sets');
       const added = (await legAdmin.query(
         `SELECT set_id, version, item_count FROM "${leg}".objective_set WHERE exam_id = $1 AND version <> 'v1' ORDER BY set_id, version`, [EXAM])).rows;
       assert.deepEqual(added, listeningPackage.sets.map(set => ({set_id:set.setId,version:set.version,item_count:set.itemCount}))
@@ -1055,9 +1055,10 @@ async function postgresLegs() {
       for (const family of ['HV1', 'HV2', 'HV3']) {
         const rows = (await db.admin.query(
           `SELECT set_id, media_required FROM objective_set WHERE family = $1 ORDER BY set_id`, [family])).rows;
-        assert.equal(rows.length, 4, `${family} carries its three seeded sets AND the released batch set`);
-        assert.deepEqual(rows.map((row) => row.set_id), [`telc-deutsch-b1.${family.toLowerCase()}.01`, `telc-deutsch-b1.${family.toLowerCase()}.02`, `telc-deutsch-b1.${family.toLowerCase()}.03`, `telc-deutsch-b1.${family.toLowerCase()}.04`].sort(),
-          `${family}: the seeded three plus .04`);
+        const suffixes=family==='HV1'?['01','02','03','04','05','06']:['01','02','03','04'];
+        assert.equal(rows.length, suffixes.length, `${family} retains the seeded and released sets`);
+        assert.deepEqual(rows.map((row) => row.set_id), suffixes.map(n=>`telc-deutsch-b1.${family.toLowerCase()}.${n}`).sort(),
+          `${family}: exact seeded and released identities`);
         assert.ok(rows.every((row) => row.media_required === true), `${family}: every set is audio material`);
         /*
          * FIX-F1 SURVIVES THE RELEASE (A13), narrowed to the truth by POOL-01/task-49. A listening part serves
@@ -1074,7 +1075,7 @@ async function postgresLegs() {
         const served = await port.practiceSetForPart(owner, { preparationId, family });
         assert.ok(served, `${family} serves its released, playable set`);
         assert.equal(served.set.set_id, `telc-deutsch-b1.${family.toLowerCase()}.04`,
-          `${family}: the only servable set is the one whose recording resolves`);
+          `${family}: the first servable set is the one whose recording resolves`);
         assert.ok(Array.isArray(served.set.material.recordings) && served.set.material.recordings.length,
           `${family}: and the served DTO carries the binding the practice player resolves`);
       }

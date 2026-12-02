@@ -49,16 +49,20 @@ import { selectPracticeSet, normalisePracticeSet, practiceRoundState } from '../
 /** The same released-set/review/rights/audio admission for the index and part serving. */
 export function servablePartSetSql(reviewParameter, rightsParameter) {
   const recordings = "CASE WHEN jsonb_typeof(s.payload->'recordings') = 'array' THEN s.payload->'recordings' ELSE '[]'::jsonb END";
+  const mediaAllowed = `SELECT 1 FROM exam_media m
+    JOIN reviewed_content_version mc ON mc.content_version_id=m.content_version_id
+    LEFT JOIN content_rights mr ON mr.content_version_id=m.content_version_id
+    WHERE m.exam_id=s.exam_id AND m.media_id=rec->>'mediaId' AND m.version=rec->>'mediaVersion'
+      AND mc.review_status=ANY(${reviewParameter}::text[])
+      AND COALESCE(mr.basis,mc.rights_status)=ANY(${rightsParameter}::text[])`;
   return `(
     s.media_required = false OR EXISTS (
       SELECT 1 FROM jsonb_array_elements(${recordings}) AS rec
-      WHERE EXISTS (SELECT 1 FROM exam_media m WHERE m.exam_id = s.exam_id
-        AND m.media_id = rec->>'mediaId' AND m.version = rec->>'mediaVersion')
+      WHERE EXISTS (${mediaAllowed})
     )
   ) AND NOT EXISTS (
     SELECT 1 FROM jsonb_array_elements(${recordings}) AS rec
-    WHERE NOT EXISTS (SELECT 1 FROM exam_media m WHERE m.exam_id = s.exam_id
-      AND m.media_id = rec->>'mediaId' AND m.version = rec->>'mediaVersion')
+    WHERE NOT EXISTS (${mediaAllowed})
   ) AND ${importedSetGate()}
     AND c.review_status = ANY(${reviewParameter}::text[])
     AND COALESCE(cr.basis, c.rights_status) = ANY(${rightsParameter}::text[])`;
@@ -1018,8 +1022,11 @@ export function createPostgresDatastore({ pool, onCall, examCatalogue = createEx
           const recordings = Array.isArray(set.payload?.recordings) ? set.payload.recordings : [];
           if (!recordings.length) fail(409, 'media_unavailable');
           for (const recording of recordings) {
-            const imported = first(await client.query('SELECT media_id FROM exam_media WHERE exam_id=$1 AND media_id=$2 AND version=$3',
-              [prep.exam_id, recording.mediaId, recording.mediaVersion]));
+            const imported = first(await client.query(`SELECT m.media_id FROM exam_media m
+              JOIN reviewed_content_version c USING(content_version_id) LEFT JOIN content_rights r USING(content_version_id)
+              WHERE m.exam_id=$1 AND m.media_id=$2 AND m.version=$3 AND c.review_status=ANY($4::text[])
+                AND COALESCE(r.basis,c.rights_status)=ANY($5::text[])`,
+              [prep.exam_id, recording.mediaId, recording.mediaVersion, statuses, contentPolicy().rights]));
             if (!imported) fail(409, 'media_unavailable');
           }
         }

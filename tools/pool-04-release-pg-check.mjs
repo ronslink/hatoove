@@ -14,7 +14,7 @@ import {splitSet} from './build-objective-migration.mjs';
 import {buildPool04Release,TARGET} from './pool-04-release-build.mjs';
 
 const env=process.env;
-const local=['62566','62567'].includes(env.OWNAPI_PG_PORT)&&env.OWNAPI_PG_DATABASE==='hatoove_spike';
+const local=['62566','62567','62568'].includes(env.OWNAPI_PG_PORT)&&env.OWNAPI_PG_DATABASE==='hatoove_spike';
 const ci=env.CI==='true'&&env.GITHUB_ACTIONS==='true'&&env.OWNAPI_PG_PORT==='5432'&&env.OWNAPI_PG_DATABASE==='hatoove_ci';
 assert(env.OWNAPI_PG_ALLOW==='1'&&env.OWNAPI_PG_HOST==='127.0.0.1'&&(local||ci),'isolated pool release fixture required');
 assert.equal(readFileSync(TARGET,'utf8').replaceAll('\r\n','\n'),buildPool04Release());
