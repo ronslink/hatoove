@@ -82,6 +82,7 @@ import { applyPool03ApprovedReviews } from './pool-03-approval.mjs';
 import { applyPool04ApprovedReviews } from './pool-04-approval.mjs';
 import { applyPool05ApprovedReviews } from './pool-05-approval.mjs';
 import { applyPool06ApprovedReviews } from './pool-06-approval.mjs';
+import { applyPool07ApprovedReviews } from './pool-07-approval.mjs';
 import { promoteBundledGoetheB2Available, promoteBundledIeltsAvailable } from './package-importer.mjs';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
@@ -458,6 +459,7 @@ export async function provisionPersistent({ config = persistentConfig() } = {}) 
     await applyPool04ApprovedReviews(migrationPool);
     await applyPool05ApprovedReviews(migrationPool);
     await applyPool06ApprovedReviews(migrationPool);
+    await applyPool07ApprovedReviews(migrationPool);
     await importBundledDtzPackage(migrationPool);
     await applyDtzApprovedReviews(migrationPool);
     await promoteBundledDtzAvailable(migrationPool);
@@ -514,6 +516,7 @@ export async function migrate({ config = persistentConfig() } = {}) {
     await applyPool04ApprovedReviews(migrationPool);
     await applyPool05ApprovedReviews(migrationPool);
     await applyPool06ApprovedReviews(migrationPool);
+    await applyPool07ApprovedReviews(migrationPool);
     await importBundledDtzPackage(migrationPool);
     await applyDtzApprovedReviews(migrationPool);
     await promoteBundledDtzAvailable(migrationPool);

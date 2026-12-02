@@ -562,12 +562,13 @@ const postgresLegs = async () => {
      * POOL-01 (task-49) keeps that protection and narrows it to the truth. The seeded HV sets (`hv1.01`-
      * `hv3.03`, migration `0010`) have NO recordings, so they are still refused; the three released sets
      * (`hv1.04`/`hv2.04`/`hv3.04`, migration `0048`) bind a recording that resolves to an `exam_media` row, so
-     * they serve — and the sitting the serving call opens is exactly what the playback port needs. The rule is
+     * they serve, together with the accepted HV1/HV2 .05/.06 additions — and the sitting the serving call opens
+     * is exactly what the playback port needs. The rule is
      * per SET, so the assertion is about which sets, not about how many.
      */
     const RELEASED_LISTENING = {
       HV1: ['04','05','06'].map(n=>`telc-deutsch-b1.hv1.${n}`),
-      HV2: ['telc-deutsch-b1.hv2.04'], HV3: ['telc-deutsch-b1.hv3.04'],
+      HV2: ['04','05','06'].map(n=>`telc-deutsch-b1.hv2.${n}`), HV3: ['telc-deutsch-b1.hv3.04'],
     };
     for (const name of ['HV1', 'HV2', 'HV3']) {
       await pgLeg(`P8f ${name}: a listening part serves the set whose recording this deployment HAS, and refuses the rest`, async () => {
@@ -604,24 +605,24 @@ const postgresLegs = async () => {
         }
         const after = await counts();
         assert.equal(after.evidence, before.evidence, 'serving a playable listening set records no answer by itself');
-        if(name==='HV1') {
-          const signup=await world.sessions.signUp({name:'HV1 full-pool coverage',email:`hv1-coverage-${randomUUID()}@example.invalid`,password:'synthetic-hv1-coverage-password'});
+        if(name==='HV1'||name==='HV2') {
+          const signup=await world.sessions.signUp({name:`${name} full-pool coverage`,email:`${name.toLowerCase()}-coverage-${randomUUID()}@example.invalid`,password:'synthetic-listening-coverage-password'});
           const listener=(await world.sessions.getSession({cookie:String(signup.setCookie).split(';')[0]})).userId;
           const created=await port.createPreparation(listener,EXAM),listeningPreparation=(created.preparation??created).id;
-          const serve=()=>port.practiceSetForPart(listener,{preparationId:listeningPreparation,family:'HV1'});
+          const serve=()=>port.practiceSetForPart(listener,{preparationId:listeningPreparation,family:name});
           const visited=[];
-          for(let index=0;index<RELEASED_LISTENING.HV1.length;index++) {
+          for(let index=0;index<RELEASED_LISTENING[name].length;index++) {
             const sitting=await serve();assert.ok(sitting);assert.ok(!visited.includes(sitting.set.set_id));
-            assert.ok(RELEASED_LISTENING.HV1.includes(sitting.set.set_id),'Only playable .04/.05/.06 may serve');
+            assert.ok(RELEASED_LISTENING[name].includes(sitting.set.set_id),'Only playable .04/.05/.06 may serve');
             assert.deepEqual(sitting.round,{setCount:3,checkedSets:index,wrapped:false,round:index+1,notice:null});
             assert.ok(sitting.set.material.recordings.length);visited.push(sitting.set.set_id);
             const keys=await keysFor(sitting.set.set_id);
             await port.checkPracticeAttempt(listener,{preparationId:listeningPreparation,attemptId:sitting.attempt.attempt_id,
               answers:sitting.set.items.map(item=>({item_id:item.item_id,answer:keys[item.item_id]}))});
           }
-          assert.deepEqual([...visited].sort(),RELEASED_LISTENING.HV1,'Every playable HV1 set is served and checked exactly once');
+          assert.deepEqual([...visited].sort(),RELEASED_LISTENING[name],`Every playable ${name} set is served and checked exactly once`);
           assert.deepEqual((await serve()).round,{setCount:3,checkedSets:3,wrapped:true,round:3,notice:'practiceAllSets'},
-            'HV1 wraps only after all three playable sets; the three inaudible seeds never count');
+            `${name} wraps only after all three playable sets; the three inaudible seeds never count`);
         }
         return `${name}: serves ${RELEASED_LISTENING[name].join(', ')} and refuses ${others.length} recordingless set(s)`;
       });
