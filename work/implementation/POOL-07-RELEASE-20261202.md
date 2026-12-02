@@ -1,0 +1,20 @@
+# POOL-07 accepted HV2 listening release
+
+Execution: POOL-07-RELEASE-20261202-A. Reviewed source: PR219 at cff134225834984f345604033a1ebe48417e00e0. Source-phase independent review and all five required CI jobs passed before release preparation. Release author58e02ec96ac70aac5a5ee7a3ca553a0e96b6d519 was independently reviewed CLEAR and integrated as0c85ad3. Final integration record/SHA confirmation and hosted CI remain separate gates.
+
+Ron replied "Lets proceed review is done" on 2 December 2026 after receiving the complete text/audio packet and explicit request to review the scripts, answers and both recordings. This records the owner's stated acceptance of HV2.05/.06 and both recordings, without asserting additional professional qualifications, exam calibration or physical-device checks. Original held source, descriptors and private packet remain unchanged; a separate pool-07 ledger carries the later decision.
+
+Canonical accepted source SHA-256: e1c6e85a76a9832cf5e71d514d14d2153588e4f93d4a7acd7769c0aa5484d1c9. Canonical full packet SHA-256: 09926353a2962f5900d0f296b51a7fc574d3ea419eb466ab2fd178a111faec42. Exact educational, descriptor and WAV identities are recorded in the ledger. Coordinator and independent reviewer recomputed their bindings to the unchanged delivered packet.
+
+Migration0061 adds only HV2.05/.06 at v1, twenty items, two fixed audio descriptors and provenance. The approved text and audio subjects must validate before any review writes. Review application follows the existing transactional/idempotent pattern and preserves subsequent rejection, withdrawal and category-specific authority revocation. Both persistent provisioning paths apply the acceptance ledger. No runtime gate, API or UI behavior is changed.
+
+Measured latest-version-per-identity telc corpus in the migrated persistent fixture:46sets/352items. HV2=6/60; LV1=6/30, LV2=6/30, LV3=6/60, SB1=6/62, SB2=6/60, HV1=6/30, HV3=4/20. The separately labelled twelve-item SB1 grammar drill remains; non-drill corpus45/340. Three historical recordingless HV2 seeds stay excluded from playable selection, while .04/.05/.06 each serve before wraparound. Required full-pool tests check these exact identities and counts. The fixture records exactly two educational and two audio/de acceptance decisions for this release.
+
+Validation completed before final integration review:
+
+- Author and coordinator independently passed the release builder and three focused PostgreSQL groups: exact historical preservation/import, two permitted playback completions with actual WAV hashes, rejection of replay before checking and a third play, deterministic marking, owner/key/transcript privacy, public refusal before audio acceptance, later text rejection/audio withdrawal and category-specific authority revocation, retries, fresh install and atomic rollback on final descriptor or WAV mismatch.
+- Coordinator persistent provisioning:6passed. Selection:47legs and its mutation checks passed, including traversal of each playable HV2 set before wrap. Practice runner:48passed. Full POOL-01 corpus PostgreSQL and mutation checks passed.
+- Coordinator source19/media7 negative checks, shipped-reader3groups/all72recordings, eight safe offline baseline checks and workflow-shape15 passed. Migration-EOL7 passed, including both real PostgreSQL checkout-conversion upgrades.
+- Author staged repository guard:1082tracked files/923text blobs. Whitespace clean. The new migration uses escaped SQL transcript literals to preserve the accepted source's exact whitespace; database equality checks confirm unchanged transcripts. Original migrations and reviewed source/media remain unchanged.
+
+Independent author and integration code/test review is CLEAR; final record/SHA confirmation, final staged guard, hosted CI, merge and verified deployment remain pending. Production remains d510668,44/332. Root checks used only task-owned Docker Compose tmpfs at127.0.0.1:62578/hatoove_spike. Author fixture62579 was removed after delivery. No new generation or payment calls, app UI changes or physical-device claims are included.
