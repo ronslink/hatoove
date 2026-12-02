@@ -98,8 +98,8 @@ jobs:
         run: node tools/pool-06-check.mjs
       - name: Held HV2 source, fixed audio integrity and learner key separation
         run: node tools/pool-07-check.mjs
-      - name: Held HV3 source and learner key separation
-        run: node tools/pool-08-check.mjs --source-only
+      - name: Held HV3 source, fixed audio integrity and learner key separation
+        run: node tools/pool-08-check.mjs
       - name: Approved LV2 forward import matches the exact reviewed source
         run: node tools/pool-02-release-build.mjs
       - name: Approved LV3 forward import matches the exact reviewed source
