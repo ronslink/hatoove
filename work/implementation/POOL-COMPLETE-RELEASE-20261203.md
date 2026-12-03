@@ -1,5 +1,7 @@
 # Accepted objective-pool completion release
 
+CI follow-up: the first release run exposed one remaining whole-family count in the historical SB1 release guard (six versus seven stored SB1 identities after0064). Only that expected count was corrected; all historical import/review/immutability assertions remain unchanged. The affected guard passed all three PostgreSQL groups on a recreated task-only tmpfs fixture. Independent correction review and staged guard precede a fresh exact-head CI run; the earlier failure is not waived.
+
 Execution POOL-COMPLETE-RELEASE-20261203-A, source PR225 at 7aa47bc308f8c61cc8f9040c23ac63fb2b0a3295. On 3 December 2026 Ron replied "accepted" directly to the combined packet delivery and final text/audio acceptance gate. Earlier instructions requested deployment and completion of the remaining tasks. This release adds the exact accepted seven sets/55 items and six fixed recordings; it does not extend acceptance to future content.
 
 The immutable delivered packet byte SHA256 is b7b82db33993cf23d4ee8248968744a3d4a7f8577169bac72780e5443ac4a08e, including its terminal LF. This is a raw file-byte identity, not a canonicalized JSON hash. The original source packet remains1224e2db. Separate acceptance records bind seven educational and six descriptor subjects, including their six exact WAV hashes. Original held source/descriptors and all old migrations remain unchanged. No additional reviewer qualification, physical-device check or examination timing fidelity is asserted.

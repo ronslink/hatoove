@@ -66,7 +66,7 @@ try {
     for(const item of normal.items)assert(item.options.some(option=>option.value===key.answers[item.item_id]),'Every imported key is selectable');
   }
   await assert.rejects(db.learner.query('SELECT * FROM objective_key'),error=>error.code==='42501');
-  assert.equal((await db.migration.query("SELECT count(*)::int AS n FROM objective_set WHERE exam_id='telc-deutsch-b1' AND family='SB1'")).rows[0].n,6);
+  assert.equal((await db.migration.query("SELECT count(*)::int AS n FROM objective_set WHERE exam_id='telc-deutsch-b1' AND family='SB1'")).rows[0].n,7);
   assert.deepEqual(await snapshot(db),after,'Review decisions never rewrite immutable authored rows');
   const allDecisions=(await db.migration.query('SELECT * FROM content_review_decision ORDER BY decision_id')).rows;
   for(const prior of priorDecisions)assert.deepEqual(allDecisions.find(row=>row.decision_id===prior.decision_id),prior,'Earlier review decisions are retained exactly');
