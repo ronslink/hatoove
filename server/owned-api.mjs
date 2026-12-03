@@ -215,16 +215,9 @@ export const DELETION_NOT_REMOVED = Object.freeze([
       + 'holds locally, is not reachable by the server.',
   }),
   Object.freeze({
-    what: 'legacy_progress_file',
-    detail: 'A server that is not running in hosted mode also keeps learner progress in a file outside '
-      + 'this account database, and serves it at /api/progress. This deletion removes the account '
-      + 'database rows only; it does not touch that file. Whether that route is served depends on how '
-      + 'the deployment is configured, so this response cannot promise it is refused.',
-  }),
-  Object.freeze({
     what: 'model_provider',
-    detail: 'Text you submitted for assessment was sent to the model provider configured for this '
-      + 'installation. Copies that provider keeps, and for how long, are outside the application\'s '
+    detail: 'If text was sent to a model provider for assessment, copies that provider keeps, '
+      + 'and for how long, are outside the application\'s '
       + 'reach, and no retention period for them is known. This response cannot say when they expire.',
   }),
 ]);

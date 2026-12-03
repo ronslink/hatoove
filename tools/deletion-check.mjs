@@ -396,6 +396,9 @@ try {
     assert.equal(body.accountExisted, true);
     assert.equal(body.completeErasure, false);
     assert.ok(Array.isArray(body.notRemoved));
+    assert.deepEqual(body.notRemoved.map(item => item.what),
+      ['operator_backups', 'copies_outside_the_service', 'model_provider'],
+      'hosted-only deletion must not claim that a retired progress-file service still exists');
     const backups = body.notRemoved.find((item) => item.what === 'operator_backups');
     assert.ok(backups, 'the reply does not name the operator backups');
     assert.match(backups.detail, /No retention period/);
@@ -403,10 +406,12 @@ try {
     // is named for the same reason. No period for it either.
     const provider = body.notRemoved.find((item) => item.what === 'model_provider');
     assert.ok(provider, 'the reply does not name the model provider');
+    assert.match(provider.detail, /^If text was sent/, 'provider transfer must not be asserted for every account');
     assert.match(provider.detail, /no retention period for them is known/i);
     // F7: absence is proved by the port's read-back, not by the delete's own counts.
     assert.equal(body.verifiedAbsent, true, 'the reply does not report the read-back as the proof');
     const text = JSON.stringify(body);
+    assert.doesNotMatch(text, /legacy_progress_file|\/api\/progress/, 'retired single-user data surface is still advertised');
     assert.doesNotMatch(text, /\b\d+\s*(?:day|days|week|weeks|month|months|year|years)\b/i, 'a retention period was stated');
     assert.doesNotMatch(text, /permanently|all (?:of )?your data|completely|irrecoverabl/i, 'a total-erasure claim');
     assert.equal(body.removed.user, 1);

@@ -2,7 +2,7 @@
 import {pathToFileURL} from 'node:url';
 import {persistentConfig,persistentRolePool} from '../server/owned-postgres/provision.mjs';
 import {readProviderUsageSummary,validateReportWindow} from '../server/owned-postgres/provider-attempts.mjs';
-const help='Usage: node tools/provider-usage-report.mjs --from=<UTC ISO milliseconds> --to=<UTC ISO milliseconds>\nPrivate stub-only engineering estimates; real spend is not measured.';
+const help='Usage: node tools/provider-usage-report.mjs --from=<UTC ISO milliseconds> --to=<UTC ISO milliseconds>\nPrivate engineering usage and cost estimates for stub or HTTPS provider attempts; real invoiced spend is not measured.';
 const outputError=code=>console.error(JSON.stringify({event:'provider_report_error',code}));
 export async function main(argv=process.argv.slice(2)){
  let window,config,pool,client,output,exit=0;
