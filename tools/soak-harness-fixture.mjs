@@ -35,6 +35,10 @@ export async function runFixture(input,{failureProbe=null}={}) {
     mediaRoot=await mkdtemp(path.join(tmpdir(),'hatoove-soak-'));
     db=await createFixture();
     observer=new pg.Pool({...db.config,max:1,connectionTimeoutMillis:3000,statement_timeout:3000});
+    const postgresVersion=(await observer.query("SELECT current_setting('server_version') AS version")).rows[0].version;
+    check(typeof postgresVersion==='string'&&/^[0-9]+(?:\.[0-9]+)*(?:[ (].*)?$/.test(postgresVersion)&&postgresVersion.length<160);
+    const runtime={nodeVersion:process.versions.node,postgresVersion,platform:process.platform,architecture:process.arch,workerConcurrency:1,
+      poolMax:Object.fromEntries(['admin','learner','auth','worker','deletion','payments','migration','operator'].map(role=>[role,db[role].options.max])),observerPoolMax:observer.options.max};
     // Measure checkout latency, which includes connection creation; do not call it server queue wait.
     for(const key of ['learner','auth','worker','deletion','payments']) {
       const pool=db[key];pool.options.statement_timeout=4000;pool.options.lock_timeout=1500;pool.options.connectionTimeoutMillis=4000;
@@ -127,7 +131,7 @@ export async function runFixture(input,{failureProbe=null}={}) {
     });
     eventLoop.disable();sampling=false;await sampleTask;
     const cpuUsed=process.cpuUsage(cpu);
-    report={...scheduler.report,transport:'loopback_owned_http',environment:environment.kind,failureProbe,setupMs:Number(setupMs.toFixed(3)),
+    report={...scheduler.report,transport:'loopback_owned_http',environment:environment.kind,runtime,failureProbe,setupMs:Number(setupMs.toFixed(3)),
       requests:{measured:counters.httpRequests-measured.httpRequests,responses:counters.httpResponses-measured.httpResponses,
         transportErrors:counters.httpTransportErrors-measured.httpTransportErrors,unexpectedStatus:counters.httpUnexpectedStatus-measured.httpUnexpectedStatus,
         responseBytes:counters.httpBytes-measured.httpBytes,latency:distribution(httpLatencies),latencyObserved:httpLatencyObserved,
@@ -141,7 +145,7 @@ export async function runFixture(input,{failureProbe=null}={}) {
         hostCpuSteal:'unobserved',networkBandwidth:'unobserved',databaseHostResources:'unobserved'},
       limitations:['synthetic_fixture_only','setup_authentication_outside_measurement','fixture_trusted_origin_no_tls_caddy',
         'no_production_auth_throttle','closed_loop_not_open_arrival','no_real_provider_email_payment','local_results_are_not_production_capacity'],
-      invariants:{ownership:false,replay:false,oneDebit:false,textPreserved:false,objectiveRecorded:false},ok:false};
+      invariantStatus:'unverified',invariants:{ownership:null,replay:null,oneDebit:null,textPreserved:null,objectiveRecorded:null},ok:false};
     check(report.drained);
     if(['duration','operation_limit'].includes(report.stopReason)&&report.errors===0){
     for(const a of owners){
@@ -164,6 +168,7 @@ export async function runFixture(input,{failureProbe=null}={}) {
     }
     const objective=(await db.admin.query('SELECT count(*)::int AS n FROM item_evidence')).rows[0].n;
     report.invariants={ownership:owners.length>1,replay:true,oneDebit:true,textPreserved:true,objectiveRecorded:objective>0};
+    report.invariantStatus=Object.values(report.invariants).every(Boolean)?'verified':'unverified';
     report.coverage={owners:owners.length,objectiveItems:objective,expectedRefusals:counters.expectedRefusals,workerClaims:counters.workerClaims};
     report.ok=report.errors===0&&counters.workerErrors===0&&Object.values(report.invariants).every(Boolean)&&report.operations.audio.count>0;
     }
