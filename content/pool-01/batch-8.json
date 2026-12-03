@@ -1,0 +1,55 @@
+{
+  "batch": "POOL-01-B8",
+  "exam_id": "telc-deutsch-b1",
+  "version": "v1",
+  "authored_by": "OpenAI Codex, POOL-08-HV3-20261202-A, 2 December 2026",
+  "provenance": "Original AI-generated German B1 practice announcements, statements, boolean answer keys and explanations authored for Hatoove. All services, places and situations are fictional teaching contexts. No published telc passage or item and no existing Hatoove listening text has been copied or adapted. Each set contains five independent short texts supporting five selective-understanding judgments numbered 56–60. The publisher format uses two hearings of each text. The existing practice contract reserves one combined recording per set; this does not assert publisher-equivalent per-text playback sequencing or exam timing and does not change the pinned mock package. Text-length guidance is editorial, not an asserted official limit. Recording bindings do not claim that audio exists or has been reviewed. Earlier packet acceptance does not apply to this new content.",
+  "review_status": "unreviewed",
+  "apply_hold": "Separate human text and audio review pending. Both sets remain held. Reserved combined practice recording bindings do not authorise external synthesis, production import or approval carryover, and do not certify exam playback sequencing.",
+  "sets": [
+    {
+      "set_id": "telc-deutsch-b1.hv3.05",
+      "family": "HV3",
+      "release": "held",
+      "title": "Nachrichten für praktische Aufgaben im Alltag",
+      "recordings": [
+        {
+          "id": "hv3.05-recording",
+          "mediaId": "telc-deutsch-b1.hv3.05.audio",
+          "mediaVersion": "v1",
+          "label": "Nachrichten für praktische Aufgaben im Alltag"
+        }
+      ],
+      "script": "[Ansage 1]: Willkommen im Gemeinschaftsgarten Sonnenwinkel. Am Samstag möchten wir zusammen neue Beete vorbereiten. Auch ohne Erfahrung können Sie mithelfen. Spaten, Schaufeln und andere Gartengeräte stellen wir bereit; eigene Geräte brauchen Sie nicht mitzubringen. Bitte denken Sie aber an Arbeitshandschuhe und feste Schuhe. Getränke stehen im Gartenhaus. Zu Beginn teilen wir die Aufgaben gemeinsam ein, damit niemand allein eine zu schwere Arbeit übernehmen muss.\n\n[Ansage 2]: Guten Tag, hier ist das Reparaturcafé im Nachbarschaftshaus. Wenn Sie mit einem kaputten Gerät zu uns kommen, bleiben Sie bitte während der Reparatur dabei. Wir möchten gemeinsam mit Ihnen herausfinden, was nicht funktioniert. Geräte einfach abzugeben und später wieder abzuholen ist bei uns nicht möglich. Bringen Sie nach Möglichkeit auch die Anleitung mit. Manchmal lässt sich ein Problem schon beim gemeinsamen Ausprobieren lösen.\n\n[Ansage 3]: Eine Information für alle, die am offenen Besuchstag in unser Tierheim kommen möchten: Bitte lassen Sie Ihre eigenen Hunde zu Hause. Hunde von Besucherinnen und Besuchern dürfen an diesem Tag nicht auf das Gelände, damit unsere Tiere ruhig bleiben. Unsere Mitarbeiter führen Sie in kleinen Gruppen durch die Anlage. Wer sich für ein bestimmtes Tier interessiert, kann anschließend in Ruhe mit dem zuständigen Team sprechen.\n\n[Ansage 4]: Guten Tag, hier ist die Änderungsschneiderei Fadenweg. Für die Anprobe Ihrer gekürzten Hose bringen Sie bitte die Schuhe mit, die Sie später dazu tragen möchten. Die Höhe der Schuhe beeinflusst, ob die Länge gut passt. Wir prüfen den Sitz gemeinsam, bevor wir die letzte Naht machen. Sie müssen die Hose deshalb noch nicht sofort mitnehmen. Falls Sie mehrere Hosen ändern lassen, legen wir für jede die passende Länge fest.\n\n[Ansage 5]: Herzlich willkommen auf dem Campingplatz Waldwiese. Wenn Sie nach Schließung der Rezeption ankommen, müssen Sie nicht bis zum nächsten Morgen warten. Für Gäste mit einer Reservierung liegt ein beschrifteter Umschlag in der Schlüsselbox neben dem Eingang. Den Code erhalten Sie vor Ihrer Anreise. Im Umschlag finden Sie den Schlüssel und einen Lageplan. Bitte folgen Sie dem eingezeichneten Weg und erledigen Sie die Anmeldung am nächsten Morgen an der Rezeption.",
+      "items": [
+        { "n": 56, "statement": "Zum gemeinsamen Arbeiten im Garten müssen die Teilnehmer eigene Gartengeräte mitbringen.", "answer": false, "why": "Spaten, Schaufeln und andere Geräte werden im Gemeinschaftsgarten bereitgestellt. Mitgebracht werden sollen nur persönliche Dinge wie Arbeitshandschuhe und feste Schuhe." },
+        { "n": 57, "statement": "Im Reparaturcafé sollen die Besitzer während der Arbeit an ihrem Gerät anwesend bleiben.", "answer": true, "why": "Die Reparatur soll gemeinsam mit den Besitzern stattfinden. Die Ansage schließt ausdrücklich aus, Geräte nur abzugeben und später wieder abzuholen." },
+        { "n": 58, "statement": "Besucher dürfen zum offenen Tag im Tierheim ihren eigenen Hund mitbringen.", "answer": false, "why": "Eigene Hunde sollen zu Hause bleiben und dürfen am Besuchstag nicht auf das Gelände. Dadurch sollen die Tiere im Tierheim ruhig bleiben." },
+        { "n": 59, "statement": "Für die Hosenanprobe werden die Schuhe benötigt, die später zur Hose getragen werden sollen.", "answer": true, "why": "Die Schneiderei bittet um die später passenden Schuhe, weil deren Höhe für die richtige Hosenlänge bei der Anprobe entscheidend ist." },
+        { "n": 60, "statement": "Campinggäste mit einer Reservierung erhalten nach Schließung der Rezeption ihren Schlüssel erst am nächsten Morgen.", "answer": false, "why": "Spät ankommende Gäste mit Reservierung finden den Schlüssel bereits in einem Umschlag in der Schlüsselbox. Nur die Anmeldung wird am nächsten Morgen erledigt." }
+      ]
+    },
+    {
+      "set_id": "telc-deutsch-b1.hv3.06",
+      "family": "HV3",
+      "release": "held",
+      "title": "Hinweise für Veranstaltungen und persönliche Erledigungen",
+      "recordings": [
+        {
+          "id": "hv3.06-recording",
+          "mediaId": "telc-deutsch-b1.hv3.06.audio",
+          "mediaVersion": "v1",
+          "label": "Hinweise für Veranstaltungen und persönliche Erledigungen"
+        }
+      ],
+      "script": "[Ansage 1]: Eine Information für die Gäste unseres Abendkonzerts: Am Eingang können Sie Ihr Ticket auf dem Handy zeigen. Ein Ausdruck auf Papier ist nicht erforderlich. Öffnen Sie das Ticket bitte schon, bevor Sie an die Kontrolle kommen, und stellen Sie den Bildschirm hell genug ein. Wer eine gedruckte Karte gekauft hat, kann diese selbstverständlich ebenfalls benutzen. Nach der Kontrolle helfen Ihnen unsere Mitarbeiter, den richtigen Saal zu finden.\n\n[Ansage 2]: Liebe Gäste des Hotels Lindenhof, für Ihren Tagesausflug bereiten wir auf Wunsch ein Lunchpaket vor. Bestellen Sie es bitte am Vorabend an der Rezeption, damit unsere Küche alles rechtzeitig einkaufen und vorbereiten kann. Spontane Bestellungen am Abreisemorgen sind leider nicht möglich. Sie holen Ihr Paket dann beim Frühstück ab. Es enthält belegte Brote, Obst und ein Getränk und lässt sich gut im Rucksack mitnehmen.\n\n[Ansage 3]: Willkommen zu unserem Töpfernachmittag. Die Schalen und Tassen, die Sie heute gestalten, können Sie anschließend noch nicht mit nach Hause nehmen. Der Ton muss erst trocknen und später in unserem Ofen gebrannt werden. Wir beschriften jedes Stück mit Ihrem Namen, damit es nicht verwechselt wird. Sobald alles fertig ist, geben wir Ihnen Bescheid. Für den Transport nach Hause bringen Sie dann bitte eine stabile Tasche mit.\n\n[Ansage 4]: Liebe Besucherinnen und Besucher unseres Büchertauschtages, auf den Tischen im Saal liegen gespendete Bücher zum Mitnehmen. Sie dürfen sich auch dann etwas aussuchen, wenn Sie selbst kein Buch mitgebracht haben. Niemand muss zuerst etwas abgeben. Wer Bücher spenden möchte, legt sie bitte auf den Tisch beim Eingang, damit wir sie kurz sortieren können. Stark beschädigte Bücher nehmen wir nicht an. Für Kinder gibt es eine eigene Ecke.\n\n[Ansage 5]: Guten Tag, hier ist das Fundbüro im Rathaus. Wenn Sie einen verlorenen Gegenstand bei uns abholen möchten, sollten Sie ihn möglichst genau beschreiben können. Nennen Sie beispielsweise Farbe, Material oder besondere Merkmale. So prüfen wir, ob das gefundene Stück wirklich Ihnen gehört. Eine allgemeine Aussage wie „Ich suche eine Tasche“ reicht dafür nicht aus. Überlegen Sie deshalb vor Ihrem Besuch, woran sich Ihr Gegenstand eindeutig erkennen lässt.",
+      "items": [
+        { "n": 56, "statement": "Für den Einlass zum Konzert genügt es, das Ticket auf dem Handy vorzuzeigen.", "answer": true, "why": "Das Ticket darf am Eingang auf dem Handy gezeigt werden. Die Ansage erklärt ausdrücklich, dass dafür kein Ausdruck auf Papier erforderlich ist." },
+        { "n": 57, "statement": "Gäste müssen ein Lunchpaket bereits am Abend vor ihrem Ausflug bestellen.", "answer": true, "why": "Die Küche braucht die Bestellung am Vorabend für Einkauf und Vorbereitung. Eine spontane Bestellung am Morgen ist laut Ansage nicht möglich." },
+        { "n": 58, "statement": "Die Teilnehmer können ihre selbst gestalteten Töpferarbeiten direkt nach dem Kurs mitnehmen.", "answer": false, "why": "Die Gegenstände müssen nach dem Gestalten zunächst trocknen und gebrannt werden. Erst danach informiert die Werkstatt die Teilnehmer über die Abholung." },
+        { "n": 59, "statement": "Beim Büchertauschtag darf nur ein Buch mitnehmen, wer selbst eines abgibt.", "answer": false, "why": "Auch Personen ohne mitgebrachtes Buch dürfen sich etwas aussuchen. Die Ansage betont ausdrücklich, dass niemand zuerst ein Buch abgeben muss." },
+        { "n": 60, "statement": "Vor einem Besuch im Fundbüro sollte man überlegen, woran man den verlorenen Gegenstand erkennen kann.", "answer": true, "why": "Eine genaue Beschreibung hilft dem Fundbüro, den Besitzer festzustellen. Die Ansage fordert deshalb dazu auf, vor dem Besuch über die erkennbaren Merkmale nachzudenken." }
+      ]
+    }
+  ]
+}

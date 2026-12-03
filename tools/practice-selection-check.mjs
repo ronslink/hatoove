@@ -562,13 +562,14 @@ const postgresLegs = async () => {
      * POOL-01 (task-49) keeps that protection and narrows it to the truth. The seeded HV sets (`hv1.01`-
      * `hv3.03`, migration `0010`) have NO recordings, so they are still refused; the three released sets
      * (`hv1.04`/`hv2.04`/`hv3.04`, migration `0048`) bind a recording that resolves to an `exam_media` row, so
-     * they serve, together with the accepted HV1/HV2 .05/.06 additions — and the sitting the serving call opens
+     * they serve, together with the accepted HV1/HV2/HV3 .05/.06 additions — and the sitting the serving call opens
      * is exactly what the playback port needs. The rule is
      * per SET, so the assertion is about which sets, not about how many.
      */
     const RELEASED_LISTENING = {
       HV1: ['04','05','06'].map(n=>`telc-deutsch-b1.hv1.${n}`),
-      HV2: ['04','05','06'].map(n=>`telc-deutsch-b1.hv2.${n}`), HV3: ['telc-deutsch-b1.hv3.04'],
+      HV2: ['04','05','06'].map(n=>`telc-deutsch-b1.hv2.${n}`),
+      HV3: ['04','05','06'].map(n=>`telc-deutsch-b1.hv3.${n}`),
     };
     for (const name of ['HV1', 'HV2', 'HV3']) {
       await pgLeg(`P8f ${name}: a listening part serves the set whose recording this deployment HAS, and refuses the rest`, async () => {
@@ -605,7 +606,7 @@ const postgresLegs = async () => {
         }
         const after = await counts();
         assert.equal(after.evidence, before.evidence, 'serving a playable listening set records no answer by itself');
-        if(name==='HV1'||name==='HV2') {
+        if(name==='HV1'||name==='HV2'||name==='HV3') {
           const signup=await world.sessions.signUp({name:`${name} full-pool coverage`,email:`${name.toLowerCase()}-coverage-${randomUUID()}@example.invalid`,password:'synthetic-listening-coverage-password'});
           const listener=(await world.sessions.getSession({cookie:String(signup.setCookie).split(';')[0]})).userId;
           const created=await port.createPreparation(listener,EXAM),listeningPreparation=(created.preparation??created).id;
