@@ -788,12 +788,12 @@ async function postgresLegs() {
       assert.ok(rows.every((row) => row.checksum), 'every migration carries a checksum');
     });
 
-    await pgLeg('P2 SQL: the v1 corpus retains all eight approved batches beside the exact v2 listening package', async () => {
+    await pgLeg('P2 SQL: the v1 corpus retains all nine approved batches beside the exact v2 listening package', async () => {
       const counts = (await legAdmin.query(
         `SELECT family, count(*)::int AS sets FROM "${leg}".objective_set WHERE exam_id = $1 AND version = 'v1' GROUP BY family ORDER BY family`, [EXAM])).rows;
       const perFamily = Object.fromEntries(counts.map((row) => [row.family, row.sets]));
-      assert.deepEqual(perFamily, {...RELEASED_AFTER, LV2: 6, LV3: 6, SB1: 6, SB2: 6, HV1: 6, HV2: 6, HV3: 6}, 'all eight families have six identities, with the labelled SB1 drill preserved');
-      assert.equal(counts.reduce((total, row) => total + row.sets, 0), 48, '48 released sets');
+      assert.deepEqual(perFamily, {...RELEASED_AFTER, LV2: 6, LV3: 6, SB1: 6, SB2: 6, HV1: 9, HV2: 6, HV3: 6}, 'HV1 has nine identities and other families have six, with the labelled SB1 drill preserved');
+      assert.equal(counts.reduce((total, row) => total + row.sets, 0), 51, '51 released sets');
       const added = (await legAdmin.query(
         `SELECT set_id, version, item_count FROM "${leg}".objective_set WHERE exam_id = $1 AND version <> 'v1' ORDER BY set_id, version`, [EXAM])).rows;
       assert.deepEqual(added, listeningPackage.sets.map(set => ({set_id:set.setId,version:set.version,item_count:set.itemCount}))
@@ -1055,7 +1055,7 @@ async function postgresLegs() {
       for (const family of ['HV1', 'HV2', 'HV3']) {
         const rows = (await db.admin.query(
           `SELECT set_id, media_required FROM objective_set WHERE family = $1 ORDER BY set_id`, [family])).rows;
-        const suffixes=['01','02','03','04','05','06'];
+        const suffixes=family==='HV1'?['01','02','03','04','05','06','07','08','09']:['01','02','03','04','05','06'];
         assert.equal(rows.length, suffixes.length, `${family} retains the seeded and released sets`);
         assert.deepEqual(rows.map((row) => row.set_id), suffixes.map(n=>`telc-deutsch-b1.${family.toLowerCase()}.${n}`).sort(),
           `${family}: exact seeded and released identities`);
