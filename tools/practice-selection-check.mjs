@@ -253,8 +253,8 @@ const legs = (mod) => [
     assert.equal(served.items.length, 2);
     assert.equal(served.items[0].answer_kind, 'choice');
   }],
-  ['20 the wrap counts what the part serves, including all six SB1 practice sets', () => {
-    for (const setCount of [3, 4, 6]) {
+  ['20 the wrap counts what the part serves, including all seven SB1 practice sets', () => {
+    for (const setCount of [3, 4, 6, 7]) {
       const unfinished = mod.practiceRoundState({ setCount, checkedSets: setCount - 1 });
       assert.deepEqual([unfinished.wrapped, unfinished.notice, unfinished.round], [false, null, setCount],
         `${setCount - 1} of ${setCount} checked is not yet a wrap`);
@@ -562,14 +562,14 @@ const postgresLegs = async () => {
      * POOL-01 (task-49) keeps that protection and narrows it to the truth. The seeded HV sets (`hv1.01`-
      * `hv3.03`, migration `0010`) have NO recordings, so they are still refused; the three released sets
      * (`hv1.04`/`hv2.04`/`hv3.04`, migration `0048`) bind a recording that resolves to an `exam_media` row, so
-     * they serve, together with the accepted HV1/HV2/HV3 .05/.06 and HV1 .07/.08/.09 additions — and the sitting the serving call opens
+     * they serve, together with the accepted HV1/HV2/HV3 .05-.09 additions — and the sitting the serving call opens
      * is exactly what the playback port needs. The rule is
      * per SET, so the assertion is about which sets, not about how many.
      */
     const RELEASED_LISTENING = {
       HV1: ['04','05','06','07','08','09'].map(n=>`telc-deutsch-b1.hv1.${n}`),
-      HV2: ['04','05','06'].map(n=>`telc-deutsch-b1.hv2.${n}`),
-      HV3: ['04','05','06'].map(n=>`telc-deutsch-b1.hv3.${n}`),
+      HV2: ['04','05','06','07','08','09'].map(n=>`telc-deutsch-b1.hv2.${n}`),
+      HV3: ['04','05','06','07','08','09'].map(n=>`telc-deutsch-b1.hv3.${n}`),
     };
     for (const name of ['HV1', 'HV2', 'HV3']) {
       await pgLeg(`P8f ${name}: a listening part serves the set whose recording this deployment HAS, and refuses the rest`, async () => {
@@ -889,25 +889,25 @@ const postgresLegs = async () => {
     });
 
     /*
-     * SB1 now has five ten-item exam-format sets plus the disclosed twelve-item grammar drill.
+     * SB1 now has six ten-item exam-format sets plus the disclosed twelve-item grammar drill.
      * Use a fresh learner so earlier key-reveal legs cannot pre-check part of this pool. Visit and check
      * every identity, regardless of where the selection rule places the drill, before expecting a wrap.
      */
-    await pgLeg('P16 SB1: all six sets are checked, the drill is disclosed, and only then does round 6/6 wrap', async () => {
+    await pgLeg('P16 SB1: all seven sets are checked, the drill is disclosed, and only then does round 7/7 wrap', async () => {
       const sets = (await db.admin.query(
         `SELECT s.set_id, s.item_count, s.payload->>'practice_kind' AS practice_kind, c.source_path
            FROM objective_set s JOIN reviewed_content_version c ON c.content_version_id = s.content_version_id
           WHERE s.exam_id = $1 AND s.family = 'SB1' ORDER BY s.set_id`, [EXAM])).rows;
-      const expectedIds = ['01', '02', '03', '04', '05'].map(n => `telc-deutsch-b1.sb1.${n}`)
+      const expectedIds = ['01', '02', '03', '04', '05', '06'].map(n => `telc-deutsch-b1.sb1.${n}`)
         .concat('telc-deutsch-b1.sb1.grammar-wortstellung-v1');
-      assert.deepEqual(sets.map(row => row.set_id).sort(), [...expectedIds].sort(), 'SB1 contains the five exam-format sets and the retained drill');
+      assert.deepEqual(sets.map(row => row.set_id).sort(), [...expectedIds].sort(), 'SB1 contains the six exam-format sets and the retained drill');
       const drill = sets.find((row) => row.set_id.endsWith('grammar-wortstellung-v1'));
       assert.ok(drill, 'the recovered grammar drill remains in the pool');
       assert.equal(drill.practice_kind, 'grammar-drill');
       assert.match(drill.source_path, /^content\/drills\//, 'and it does NOT come from migration 0010');
       assert.equal(drill.item_count, 12);
       assert.ok(sets.filter(row => row.set_id !== drill.set_id).every(row => row.item_count === 10 && row.practice_kind !== 'grammar-drill'));
-      assert.equal(sets.reduce((sum, row) => sum + row.item_count, 0), 62, 'five ten-item sets plus the twelve-item drill');
+      assert.equal(sets.reduce((sum, row) => sum + row.item_count, 0), 72, 'six ten-item sets plus the twelve-item drill');
       const signup = await world.sessions.signUp({
         name: 'SB1 full-pool coverage', email: `sb1-coverage-${randomUUID()}@example.invalid`,
         password: 'synthetic-sb1-coverage-password',
@@ -944,9 +944,9 @@ const postgresLegs = async () => {
       assert.deepEqual([...served].sort(), [...expectedIds].sort(), 'every set was served and checked exactly once');
       assert.ok(drillSeen, 'the full traversal included the disclosed drill');
       const wrapped = await serve();
-      assert.deepEqual(wrapped.round, { setCount: 6, checkedSets: 6, wrapped: true, round: 6, notice: 'practiceAllSets' },
-        'only after all six checks does the next tap wrap at round 6/6');
-      return `${served.join(', ')}; all six checked, drill disclosed, then wrap at round 6/6`;
+      assert.deepEqual(wrapped.round, { setCount: 7, checkedSets: 7, wrapped: true, round: 7, notice: 'practiceAllSets' },
+        'only after all seven checks does the next tap wrap at round 7/7');
+      return `${served.join(', ')}; all seven checked, drill disclosed, then wrap at round 7/7`;
     });
 
     /*

@@ -587,13 +587,13 @@ try{
    */
   const scored=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT sum(item_count) FROM hatoove.objective_set WHERE version='v1'"]).trim();
-  assert.equal(scored,'377','180 corpus + 12 grammar + 35 batch1 + 15 batch2 + 30 batch3 + 20 batch4 + 30 batch5 + 10 batch6 + 20 batch7 + 10 batch8 + 15 batch9 items expected, got '+scored);
+  assert.equal(scored,'432','180 corpus + 12 grammar + 35 batch1 + 15 batch2 + 30 batch3 + 20 batch4 + 30 batch5 + 10 batch6 + 20 batch7 + 10 batch8 + 15 batch9 + 30 batch10 + 15 batch11 + 10 batch12 items expected, got '+scored);
   const sets=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT count(*) FROM hatoove.objective_set WHERE version='v1'"]).trim();
-  assert.equal(sets,'51','24 corpus + 1 grammar + 6 batch1 + 3 batch2 + 3 batch3 + 2 batch4 + 3 batch5 + 2 batch6 + 2 batch7 + 2 batch8 + 3 batch9 sets expected, got '+sets);
+  assert.equal(sets,'58','24 corpus + 1 grammar + 6 batch1 + 3 batch2 + 3 batch3 + 2 batch4 + 3 batch5 + 2 batch6 + 2 batch7 + 2 batch8 + 3 batch9 + 3 batch10 + 3 batch11 + 1 batch12 sets expected, got '+sets);
   const originalCorpus=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT count(*) || ':' || sum(item_count) FROM hatoove.objective_set WHERE version='v1' AND COALESCE(payload->>'practice_kind','') <> 'grammar-drill'"]).trim();
-  assert.equal(originalCorpus,'50:365','the authored corpus plus all nine POOL-01 batches must remain intact, got '+originalCorpus);
+  assert.equal(originalCorpus,'57:420','the authored corpus plus all twelve POOL-01 batches must remain intact, got '+originalCorpus);
   const grammarPractice=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT count(*) || ':' || sum(item_count) FROM hatoove.objective_set WHERE payload->>'practice_kind' = 'grammar-drill'"]).trim();
   assert.equal(grammarPractice,'1:12','one separate twelve-item grammar-practice set expected, got '+grammarPractice);
@@ -610,7 +610,7 @@ try{
   const learnerKey=compose(['exec','-T','db','psql','-U','postgres','-d','hatoove','-tAc',
     "SELECT has_table_privilege('hatoove_learner','hatoove.objective_key','SELECT')"]).trim();
   assert.equal(learnerKey,'f','the learner role MUST NOT be able to read objective_key, got '+learnerKey);
-  passed('v1 retains 51 sets / 377 items alongside the v2 listening package; payloads and learner grants keep keys private');
+  passed('v1 retains 58 sets / 432 items alongside the v2 listening package; payloads and learner grants keep keys private');
 
   // The route that SERVES the corpus, and must never serve the key side of it.
   assert.equal((await request('GET','/api/v1/objective-sets')).status,401,'/api/v1/objective-sets must require a session');

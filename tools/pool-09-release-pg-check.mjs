@@ -125,7 +125,7 @@ try {
   assert(setIds.every(id=>visited.has(id)),'All three accepted sets pass through the real learner practice path');
   await assert.rejects(db.learner.query('SELECT * FROM objective_key'),e=>e.code==='42501');
   assert.equal((await db.migration.query("SELECT count(*)::int AS n FROM objective_set WHERE exam_id=$1 AND family='HV1' AND version='v1'",[meta.examId])).rows[0].n,9);
-  assert.deepEqual((await db.migration.query("SELECT count(*)::int AS sets,sum(item_count)::int AS items FROM objective_set WHERE exam_id=$1 AND version='v1'",[meta.examId])).rows[0],{sets:51,items:377});
+  assert.deepEqual((await db.migration.query("SELECT count(*)::int AS sets,sum(item_count)::int AS items FROM objective_set WHERE exam_id=$1 AND version='v1'",[meta.examId])).rows[0],{sets:58,items:432});
   assert.deepEqual(await snapshot(db),after,'Review and practice never rewrite authored rows');
   const allDecisions=(await db.migration.query('SELECT * FROM content_review_decision ORDER BY decision_id')).rows;
   for(const prior of priorDecisions)assert.deepEqual(allDecisions.find(r=>r.decision_id===prior.decision_id),prior);
