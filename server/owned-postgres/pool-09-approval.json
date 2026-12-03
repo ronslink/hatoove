@@ -1,0 +1,54 @@
+{
+  "reviewerId": "ron-product-owner",
+  "reviewerName": "Ron (product owner)",
+  "reviewDate": "2026-12-03",
+  "instruction": "I have all my review tasks complete lets proceed to deployment",
+  "acceptanceContext": "Ron confirmed all review tasks complete and explicitly requested deployment in direct response to the completed POOL-09 three-set text/audio packet and request for acceptance before release. This records acceptance of that exact packet without asserting additional professional qualifications, physical-device testing or examination timing fidelity.",
+  "examId": "telc-deutsch-b1",
+  "canonicalBatchSha256": "dc286a49156e37d80d84f9a86e4d098e64d14db6bbb79431b87456633c77f39b",
+  "packetSha256": "12614e03bb84feb57649e7d10c2c815c0d653df53508b8841cb74bf1e1ad9eea",
+  "packetHashBasis": "SHA-256 of JSON.stringify(private editorial review-packet.json as delivered 2026-12-03)",
+  "subjects": [
+    {
+      "setId": "telc-deutsch-b1.hv1.07",
+      "version": "v1",
+      "sha256": "e7402c53fce3d77724a3300beb25d5e9c68e26d64fa1cdc507ecd810592c0dea"
+    },
+    {
+      "setId": "telc-deutsch-b1.hv1.08",
+      "version": "v1",
+      "sha256": "9310af8417ebcefdf2f919dde89c8172532436e38cf49b113e9e3f7c3f734f99"
+    },
+    {
+      "setId": "telc-deutsch-b1.hv1.09",
+      "version": "v1",
+      "sha256": "cfca8e95444127284aed55c83cff0e93697664970e4c8cc7a7c465cc5983c61b"
+    }
+  ],
+  "audio": [
+    {
+      "mediaId": "telc-deutsch-b1.hv1.07.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "5e928129ede544154a1bf9d0192bd4d9387253cef1437b98931ce31fd21e1e71",
+      "wavSha256": "882f0ccca2704955fed5745d59c75a842ac5b02e396db2f4d2686c3bcda250c5"
+    },
+    {
+      "mediaId": "telc-deutsch-b1.hv1.08.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "ae9a23135a7a689dab105662ec93182b42d2d2f95f86df95c66ab03c8f13e903",
+      "wavSha256": "fd68db9e1fe24f69eb8600d4778ca837f4eecbb1cf1ffeb36f1f1ba9805197e8"
+    },
+    {
+      "mediaId": "telc-deutsch-b1.hv1.09.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "a6a9bed98c43594a63f597cfc49d73a525245a36ffe2c36683a34d51d46de530",
+      "wavSha256": "fcc1c28951577d271d29c2ede087f8d44cc0e1e23a8d5932b51778fd4537ab98"
+    }
+  ]
+}

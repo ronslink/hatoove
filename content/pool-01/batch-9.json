@@ -1,0 +1,152 @@
+{
+  "batch": "POOL-01-B9",
+  "exam_id": "telc-deutsch-b1",
+  "version": "v1",
+  "authored_by": "OpenAI Codex, POOL-09-HV1-20261203-A, 3 December 2026",
+  "provenance": "Original AI-generated German B1 practice listening scripts, statements, boolean answer keys and explanations authored for Hatoove. All speakers and experiences are fictional teaching contexts. No published telc passage or item and no existing Hatoove listening text has been copied or adapted. Each set presents five opinions on one everyday topic for global understanding. The five-item true/false structure and single listening follow the documented telc Deutsch B1 format; the turn-length range is a project editorial target, not an official requirement. Reserved combined recording bindings do not assert that audio exists or has been reviewed. Existing practice replay does not alter the separately pinned mock package or certify exam timing. Acceptance of earlier packets does not apply to this new source.",
+  "review_status": "unreviewed",
+  "apply_hold": "Separate human text and audio review pending. All three sets remain held. Reserved recording bindings do not authorise external synthesis, production import or approval carryover.",
+  "sets": [
+    {
+      "set_id": "telc-deutsch-b1.hv1.07",
+      "family": "HV1",
+      "release": "held",
+      "title": "Gemeinsam oder allein lernen",
+      "recordings": [
+        {
+          "id": "hv1.07-recording",
+          "mediaId": "telc-deutsch-b1.hv1.07.audio",
+          "mediaVersion": "v1",
+          "label": "Gemeinsam oder allein lernen"
+        }
+      ],
+      "script": "[Sprecher 1]: Für meinen Computerkurs habe ich zuerst immer allein gelernt. Wenn ich eine Aufgabe nicht verstanden habe, bin ich manchmal lange an derselben Stelle geblieben. Jetzt treffe ich mich mit zwei anderen Teilnehmern. Jeder erklärt den anderen, was er schon kann. Dabei merke ich auch, ob ich selbst etwas wirklich verstanden habe. Natürlich reden wir zwischendurch über andere Dinge. Trotzdem komme ich in unserer kleinen Gruppe besser voran als früher allein zu Hause.\n\n[Sprecherin 2]: Meine Freundinnen lernen am liebsten zusammen. Für mich funktioniert das nicht besonders gut. Sobald jemand eine Frage stellt, verliere ich den Gedanken, an dem ich gerade arbeite. Ich brauche Ruhe und möchte selbst entscheiden, wie lange ich bei einer Aufgabe bleibe. Wenn ich Hilfe brauche, frage ich später im Kurs nach. Das bedeutet nicht, dass ich ungern mit anderen Menschen zusammen bin. Zum Lernen sitze ich aber lieber allein an meinem Schreibtisch.\n\n[Sprecher 3]: Früher habe ich vor einer Prüfung bis spät in die Nacht gelernt. Am nächsten Morgen war ich müde und konnte mich kaum erinnern. Heute mache ich lieber jeden Tag ein kleines Stück. Nach der Arbeit wiederhole ich ein paar Wörter oder lese einen kurzen Text. Das passt besser zu meinem Alltag. Ich muss dafür nicht den ganzen Abend freihalten. Mit dieser Gewohnheit lerne ich ruhiger und behalte auf Dauer mehr.\n\n[Sprecherin 4]: In unserem Kurs gibt es eine Lernplattform mit Videos und Übungen. Die Materialien sind gut, aber allein vor dem Bildschirm fehlt mir etwas. Wenn ich eine Erklärung nicht verstehe, möchte ich sofort nachfragen können. Im Unterricht höre ich außerdem die Fragen der anderen und lerne auch daraus. Die Videos benutze ich deshalb gern zum Wiederholen. Sie sind für mich eine Hilfe neben dem Kurs, aber den Unterricht mit einer Lehrerin ersetzen sie nicht.\n\n[Sprecher 5]: Bei neuen Aufgaben habe ich früher möglichst wenig gesagt. Ich wollte vor den anderen keine Fehler machen. Unser Kursleiter hat uns dann gezeigt, wie wir aus falschen Antworten etwas lernen können. Seitdem probiere ich mehr aus, auch wenn ich noch unsicher bin. Eine Verbesserung bleibt mir oft besonders gut im Kopf. Heute finde ich es wichtiger, eine Aufgabe selbst zu versuchen, als sofort alles richtig zu machen und dabei kaum etwas zu sagen.",
+      "items": [
+        {
+          "n": 41,
+          "statement": "Der Sprecher findet, dass der Austausch in einer kleinen Lerngruppe ihm beim Lernen hilft.",
+          "answer": true,
+          "why": "In der Gruppe erklären sich die Teilnehmer gegenseitig die Aufgaben. Der Sprecher versteht dadurch mehr und kommt besser voran als beim Lernen allein."
+        },
+        {
+          "n": 42,
+          "statement": "Die Sprecherin lernt am besten, wenn sie Aufgaben direkt mit anderen besprechen kann.",
+          "answer": false,
+          "why": "Fragen anderer Personen unterbrechen ihre Gedanken. Sie braucht beim Lernen Ruhe, arbeitet lieber allein und fragt erst später im Kurs nach Hilfe."
+        },
+        {
+          "n": 43,
+          "statement": "Der Sprecher hält regelmäßige kurze Lernzeiten für hilfreicher als lange Lernabende vor einer Prüfung.",
+          "answer": true,
+          "why": "Nach langen Lernabenden war er müde und vergaß viel. Durch kleine tägliche Einheiten lernt er heute ruhiger und behält langfristig mehr."
+        },
+        {
+          "n": 44,
+          "statement": "Die Sprecherin würde ihren Unterricht gern ganz durch das Lernen mit Videos ersetzen.",
+          "answer": false,
+          "why": "Sie schätzt die Videos als zusätzliche Hilfe, möchte aber im Unterricht sofort nachfragen und von den Fragen anderer lernen können."
+        },
+        {
+          "n": 45,
+          "statement": "Der Sprecher traut sich beim Lernen inzwischen mehr zu, weil er Fehler als Lernhilfe betrachtet.",
+          "answer": true,
+          "why": "Früher schwieg er aus Angst vor Fehlern. Heute versucht er unsichere Aufgaben, weil ihm die anschließenden Verbesserungen beim Lernen helfen."
+        }
+      ]
+    },
+    {
+      "set_id": "telc-deutsch-b1.hv1.08",
+      "family": "HV1",
+      "release": "held",
+      "title": "Einkaufen im Wohnviertel",
+      "recordings": [
+        {
+          "id": "hv1.08-recording",
+          "mediaId": "telc-deutsch-b1.hv1.08.audio",
+          "mediaVersion": "v1",
+          "label": "Einkaufen im Wohnviertel"
+        }
+      ],
+      "script": "[Sprecher 1]: An der Ecke hat vor Kurzem ein kleiner Lebensmittelladen eröffnet. Das ist praktisch, wenn mir beim Kochen noch etwas fehlt. Meine größeren Einkäufe mache ich trotzdem weiter im Supermarkt. Dort kann ich die Preise besser vergleichen und finde günstigere Angebote. Mit meinem begrenzten Budget macht das einen Unterschied. Ich freue mich über den neuen Laden, aber für mich ist er vor allem eine Ergänzung. Alles dort zu kaufen wäre mir zu teuer.\n\n[Sprecherin 2]: Wenn ich Schuhe brauche, gehe ich am liebsten in das kleine Geschäft bei uns im Viertel. Die Verkäuferin nimmt sich Zeit und merkt oft schneller als ich, wenn ein Schuh nicht richtig passt. Im Internet habe ich schon mehrmals etwas bestellt und danach zurückgeschickt. Das hat mich genervt. Vielleicht könnte ich dort manchmal Geld sparen. Mir ist eine gute Beratung aber wichtiger, und ich gehe lieber mit passenden Schuhen nach Hause.\n\n[Sprecher 3]: Ich arbeite oft bis spät am Abend. Wenn ich nach Hause komme, haben die kleinen Geschäfte in meiner Straße meistens schon geschlossen. Deshalb bestelle ich viele Dinge im Internet. Die Pakete hole ich ab, wenn es in meinen Tagesablauf passt. Ich habe nichts gegen die Läden in der Nachbarschaft und kaufe dort gelegentlich am freien Tag ein. Im Alltag brauche ich jedoch Einkaufsmöglichkeiten, die sich mit meinen Arbeitszeiten vereinbaren lassen.\n\n[Sprecherin 4]: Früher habe ich beim Einkaufen nur darauf geachtet, möglichst schnell fertig zu werden. Seit ich allein wohne, gehe ich gern auf den kleinen Wochenmarkt in unserem Viertel. Dort treffe ich bekannte Gesichter und komme leicht mit Menschen ins Gespräch. Nicht jedes Produkt ist günstiger als anderswo, und manchmal muss ich warten. Das stört mich nicht. Für mich gehört der Kontakt zu anderen inzwischen genauso zu einem guten Einkauf wie die frischen Lebensmittel.\n\n[Sprecher 5]: Ich freue mich, wenn es in unserer Nähe unterschiedliche Geschäfte gibt. Trotzdem kaufe ich nicht automatisch etwas, nur weil ein Laden im Viertel liegt. Zuerst überlege ich, ob ich die Sache wirklich brauche und ob die Qualität stimmt. Bei einem guten Angebot komme ich gern wieder. Einen Laden möchte ich durch sinnvolle Einkäufe unterstützen, nicht dadurch, dass ich Dinge mitnehme, die später unbenutzt im Schrank liegen. Das hilft mir beim bewussten Umgang mit meinem Geld.",
+      "items": [
+        {
+          "n": 41,
+          "statement": "Der Sprecher möchte seine Einkäufe künftig vollständig in dem neuen kleinen Laden erledigen.",
+          "answer": false,
+          "why": "Der kleine Laden ist für fehlende Zutaten praktisch. Größere Einkäufe erledigt der Sprecher wegen seines begrenzten Budgets weiterhin im günstigeren Supermarkt."
+        },
+        {
+          "n": 42,
+          "statement": "Die Sprecherin legt beim Schuhkauf mehr Wert auf persönliche Beratung als auf einen möglichen Preisvorteil im Internet.",
+          "answer": true,
+          "why": "Sie möchte passende Schuhe bekommen und schätzt die Hilfe der Verkäuferin. Mögliche Ersparnisse im Internet sind ihr weniger wichtig als die Beratung."
+        },
+        {
+          "n": 43,
+          "statement": "Der Sprecher findet, dass die Öffnungszeiten der Geschäfte in seinem Viertel gut zu seinem Arbeitsalltag passen.",
+          "answer": false,
+          "why": "Nach seiner Arbeit sind die kleinen Geschäfte meist geschlossen. Deshalb bestellt er im Alltag häufig online und besucht die Läden nur gelegentlich am freien Tag."
+        },
+        {
+          "n": 44,
+          "statement": "Die Sprecherin schätzt am Einkauf auf dem Wochenmarkt besonders die Begegnungen mit anderen Menschen.",
+          "answer": true,
+          "why": "Auf dem Markt trifft sie Bekannte und kommt ins Gespräch. Diese Kontakte sind ihr genauso wichtig wie die Lebensmittel, auch wenn sie dafür warten muss."
+        },
+        {
+          "n": 45,
+          "statement": "Der Sprecher kauft bewusst auch unnötige Dinge, um die Geschäfte in seiner Nachbarschaft zu unterstützen.",
+          "answer": false,
+          "why": "Er möchte lokale Geschäfte durch sinnvolle Einkäufe unterstützen. Vor jedem Kauf prüft er deshalb seinen Bedarf und die Qualität und vermeidet ungenutzte Dinge."
+        }
+      ]
+    },
+    {
+      "set_id": "telc-deutsch-b1.hv1.09",
+      "family": "HV1",
+      "release": "held",
+      "title": "Erreichbar sein in der Freizeit",
+      "recordings": [
+        {
+          "id": "hv1.09-recording",
+          "mediaId": "telc-deutsch-b1.hv1.09.audio",
+          "mediaVersion": "v1",
+          "label": "Erreichbar sein in der Freizeit"
+        }
+      ],
+      "script": "[Sprecher 1]: Früher habe ich beim Abendessen ständig auf mein Handy geschaut. Es hätte ja eine wichtige Nachricht kommen können. Meine Partnerin hat sich darüber geärgert, und eigentlich war ich selbst kaum bei unserem Gespräch. Jetzt liegt das Telefon beim Essen im Flur. Die meisten Nachrichten können problemlos warten. Seitdem hören wir einander besser zu. Ich möchte das Handy nicht grundsätzlich abschaffen, aber für gemeinsame Zeit finde ich solche festen Pausen wirklich hilfreich.\n\n[Sprecherin 2]: Meine Familie lebt weit weg, deshalb bedeutet mir unser Gruppenchat viel. Dort erfahre ich auch von kleinen Dingen aus dem Alltag, die sonst verloren gingen. Trotzdem antworte ich nicht auf jede Nachricht sofort. Manchmal lese ich erst am Abend alles in Ruhe. Meine Familie weiß, dass ich mich melde, sobald ich Zeit habe. Für mich lässt sich enger Kontakt gut damit verbinden, zwischendurch nicht erreichbar zu sein und etwas anderes zu machen.\n\n[Sprecher 3]: Ich spiele in einer Freizeitmannschaft, und wir organisieren viel über Nachrichten. Wenn eine Frage zur Planung kommt, versuche ich möglichst bald zu antworten. Sonst wissen die anderen nicht, ob sie mit mir rechnen können. Natürlich klappt das nicht mitten bei der Arbeit. Aber in meiner freien Zeit schaue ich regelmäßig nach. Bei gemeinsamen Vorhaben finde ich schnelle Rückmeldungen wichtig, damit nicht eine Person immer warten und allen hinterherfragen muss.\n\n[Sprecherin 4]: Auf Spaziergängen lasse ich mein Handy inzwischen oft zu Hause. Am Anfang war das ungewohnt, weil ich unterwegs immer Fotos machen oder kurz etwas nachsehen wollte. Ohne Telefon nehme ich die Umgebung stärker wahr und komme besser zur Ruhe. Ich gehe dann auch nicht schneller, nur weil noch eine Nachricht auf mich wartet. Für mich muss ein schöner Moment nicht sofort mit anderen geteilt werden. Manchmal möchte ich ihn einfach selbst genießen.\n\n[Sprecher 5]: Ich bin in mehreren Gruppen mit Freunden und Nachbarn. Lange habe ich jede neue Nachricht sofort geöffnet, weil ich nichts verpassen wollte. Das hat mich sogar beim Lesen oder Kochen immer wieder unterbrochen. Jetzt habe ich die Benachrichtigungen der Gruppen ausgeschaltet und schaue bewusst nach, wenn es mir passt. Ich bin weiterhin gern dabei. Aber der Austausch macht mir mehr Freude, seit ich selbst entscheide, wann ich mich damit beschäftige.",
+      "items": [
+        {
+          "n": 41,
+          "statement": "Der Sprecher erlebt gemeinsame Mahlzeiten ohne Handy als angenehmer.",
+          "answer": true,
+          "why": "Früher lenkte ihn das Handy beim Essen ab. Seit es im Flur liegt, hören er und seine Partnerin einander besser zu."
+        },
+        {
+          "n": 42,
+          "statement": "Die Sprecherin meint, dass ein enger Kontakt zur Familie nur mit sofortigen Antworten möglich ist.",
+          "answer": false,
+          "why": "Der Familienchat ist ihr wichtig, aber sie antwortet bewusst erst, wenn sie Zeit hat. Sie hält auch ohne ständige Erreichbarkeit engen Kontakt."
+        },
+        {
+          "n": 43,
+          "statement": "Der Sprecher findet zügige Antworten wichtig, wenn mehrere Menschen etwas gemeinsam planen.",
+          "answer": true,
+          "why": "In seiner Freizeitmannschaft sollen die anderen rechtzeitig mit ihm planen können. Deshalb bemüht er sich bei gemeinsamen Vorhaben um schnelle Rückmeldungen."
+        },
+        {
+          "n": 44,
+          "statement": "Die Sprecherin vermisst bei Spaziergängen ohne Handy vor allem die Möglichkeit, Erlebnisse sofort zu teilen.",
+          "answer": false,
+          "why": "Ohne Handy erlebt sie ihre Umgebung bewusster und erholt sich besser. Sie möchte schöne Momente auch für sich genießen, ohne sie sofort zu teilen."
+        },
+        {
+          "n": 45,
+          "statement": "Der Sprecher nimmt lieber an Gruppenchats teil, seit er den Zeitpunkt zum Lesen selbst bestimmt.",
+          "answer": true,
+          "why": "Ständige Benachrichtigungen haben ihn unterbrochen. Seit er sie ausgeschaltet hat und bewusst nachsieht, macht ihm der Austausch mit den Gruppen mehr Freude."
+        }
+      ]
+    }
+  ]
+}
