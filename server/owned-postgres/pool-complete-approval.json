@@ -1,0 +1,125 @@
+{
+  "reviewerId": "ron-product-owner",
+  "reviewerName": "Ron (product owner)",
+  "reviewDate": "2026-12-03",
+  "instruction": "accepted",
+  "acceptanceContext": "Ron replied accepted directly to the completed seven-set, six-recording combined text/audio packet and the statement that final acceptance was the remaining gate before release and deployment. This records acceptance of that exact packet without asserting additional professional qualifications, physical-device testing or examination timing fidelity.",
+  "examId": "telc-deutsch-b1",
+  "packetSha256": "b7b82db33993cf23d4ee8248968744a3d4a7f8577169bac72780e5443ac4a08e",
+  "packetHashBasis": "SHA-256 of exact delivered private review-packet.json bytes, including terminal LF; not JSON.stringify canonicalization.",
+  "batches": [
+    {
+      "sourcePath": "content/pool-01/batch-10.json",
+      "canonicalBatchSha256": "28eb4139025bf89059ad71308cbfdb3626ad52f44a17e7bc8f70905a2cbfeaf6"
+    },
+    {
+      "sourcePath": "content/pool-01/batch-11.json",
+      "canonicalBatchSha256": "f86b4ccfcfc7989d5c0147bdf59d50d6517ca993b7338bc686a95f2ebf7912db"
+    },
+    {
+      "sourcePath": "content/pool-01/batch-12.json",
+      "canonicalBatchSha256": "7796366d31b7f1f251315fed9b10b5898225a1f92e3a1cd1d36f3e35c89bf2c2"
+    }
+  ],
+  "subjects": [
+    {
+      "setId": "telc-deutsch-b1.hv2.07",
+      "version": "v1",
+      "family": "HV2",
+      "sha256": "0df710bcf03509dac544d509c3f38816462416331bd1d24ef3179b622d5944b7",
+      "hashBasis": "SHA256(JSON.stringify({title,recordings,script,items}))"
+    },
+    {
+      "setId": "telc-deutsch-b1.hv2.08",
+      "version": "v1",
+      "family": "HV2",
+      "sha256": "73dda309ffd30fc182fef076e8864af61e46e1422bbc04cd8f71e52bc2354472",
+      "hashBasis": "SHA256(JSON.stringify({title,recordings,script,items}))"
+    },
+    {
+      "setId": "telc-deutsch-b1.hv2.09",
+      "version": "v1",
+      "family": "HV2",
+      "sha256": "b6a4fb500aaedfa57b221263e936104753ee4ae48ce8e18b663adb5fc3ec3c9d",
+      "hashBasis": "SHA256(JSON.stringify({title,recordings,script,items}))"
+    },
+    {
+      "setId": "telc-deutsch-b1.hv3.07",
+      "version": "v1",
+      "family": "HV3",
+      "sha256": "b29b487db77bbb7bc3616a1d40428438c3e356f53f6c0363efb57ffb6c7604ad",
+      "hashBasis": "SHA256(JSON.stringify({title,recordings,script,items}))"
+    },
+    {
+      "setId": "telc-deutsch-b1.hv3.08",
+      "version": "v1",
+      "family": "HV3",
+      "sha256": "e49e0fe5f15837032a7fec816d69aadd2cea07623a7e6f4bacb47bb8692168d3",
+      "hashBasis": "SHA256(JSON.stringify({title,recordings,script,items}))"
+    },
+    {
+      "setId": "telc-deutsch-b1.hv3.09",
+      "version": "v1",
+      "family": "HV3",
+      "sha256": "eb7c5f9be784c4705245ef17c76a323db8b57b679eba2e439d4949f10e8b3f39",
+      "hashBasis": "SHA256(JSON.stringify({title,recordings,script,items}))"
+    },
+    {
+      "setId": "telc-deutsch-b1.sb1.06",
+      "version": "v1",
+      "family": "SB1",
+      "sha256": "8db97b77efa0c517d290cab1ca155724ac48f79eb8ecb338bc731654f3caf8e1",
+      "hashBasis": "SHA256(JSON.stringify({title,letter,gaps}))"
+    }
+  ],
+  "audio": [
+    {
+      "mediaId": "telc-deutsch-b1.hv2.07.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "a62fd5cc5ea0dfb4569af6a65b2de47e18f9904ef622ad23e0d37855a742d0cf",
+      "wavSha256": "0daf2f4d07c7f97b25ac1f8a5539c9cb2ad5d0d219da60a505f5b5ea23d28fb7"
+    },
+    {
+      "mediaId": "telc-deutsch-b1.hv2.08.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "abbfbee6b80421cc8217878d2e3fe9acbaee4e1464c3b53b1b3dcf2a6fac48ef",
+      "wavSha256": "6257f0b4a1db0f299f21a93e09459563598acb62c75d0b2427108ce2c7714033"
+    },
+    {
+      "mediaId": "telc-deutsch-b1.hv2.09.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "828a7f5c87ad89b958028041d38432020d27f5f33e54f8ab3c5d97a2ef33853f",
+      "wavSha256": "c53c95c689e8ffb8cdb3a19cd88f127d9f5822dba0b53e644b7c6aa1563d62b5"
+    },
+    {
+      "mediaId": "telc-deutsch-b1.hv3.07.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "e9330b255ab1dfbd6f916ce7e71c7090d7c96bb74192c55bd054bcfc0551e8c8",
+      "wavSha256": "3317cfbeff8854d3c8ab8f2bf635d0c13b3f4137882370dee942a1a3e2882d09"
+    },
+    {
+      "mediaId": "telc-deutsch-b1.hv3.08.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "4c574b4c9084751a32087e5736ed0d7ee44b164b01c9116100d548feb863ed38",
+      "wavSha256": "28e96d1021671ccd8905c0a24dd98d117631356118d5574205e754393ff4e84a"
+    },
+    {
+      "mediaId": "telc-deutsch-b1.hv3.09.audio",
+      "version": "v1",
+      "category": "audio",
+      "language": "de",
+      "descriptorSubjectSha256": "51ba0e713669e6303196cc66a460bb7f99253da88bfbbd48d20da4715275999b",
+      "wavSha256": "b60923b7dc55e0bf30bd68d43bbb582a621b71f7272b0039f6288d7627cec9c5"
+    }
+  ]
+}
