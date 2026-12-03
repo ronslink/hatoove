@@ -104,8 +104,8 @@ jobs:
         run: node tools/pool-09-check.mjs
       - name: Held remaining HV2 and HV3 scripts and SB1 exam-format coverage
         run: |
-          node tools/pool-10-check.mjs --source-only
-          node tools/pool-11-check.mjs --source-only
+          node tools/pool-10-check.mjs
+          node tools/pool-11-check.mjs
           node tools/pool-12-check.mjs
       - name: Approved LV2 forward import matches the exact reviewed source
         run: node tools/pool-02-release-build.mjs
