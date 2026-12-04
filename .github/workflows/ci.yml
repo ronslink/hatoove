@@ -247,6 +247,12 @@ jobs:
         run: node tools/session-cookie-check.mjs
       - name: Private invocation receipts and exact synthetic cost contracts
         run: node tools/provider-attempt-check.mjs
+      - name: Explicit target pool coverage and deficit contracts
+        run: node tools/pool-coverage-check.mjs
+      - name: Bounded synthetic soak scheduler and failure contracts
+        run: node tools/soak-harness-check.mjs
+      - name: Explicit retention age inventory has no deletion policy
+        run: node tools/retention-inventory-check.mjs
       - name: Live grader contracts and original exam package integrity
         run: |
           node tools/writing-grader-deepseek-check.mjs
@@ -379,6 +385,12 @@ jobs:
         run: node tools/pool-09-release-pg-check.mjs
       - name: Accepted complete pool preserves thirteen decisions and six-set coverage
         run: node tools/pool-complete-release-pg-check.mjs
+      - name: Pool coverage uses current admission and effective runtime policy
+        run: node tools/pool-coverage-pg-check.mjs
+      - name: Disposable loopback HTTP soak preserves ownership and usage invariants
+        run: node tools/soak-harness-pg-check.mjs --run-disposable
+      - name: Retention inventory is read only and scoped to the requested owner
+        run: node tools/retention-inventory-pg-check.mjs
       - name: Pilot writing credits are granted once per exam without refills
         run: node tools/pilot-exam-credits-pg-check.mjs
       - name: The account API over real HTTP, including the restart property
