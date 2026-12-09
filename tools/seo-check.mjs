@@ -154,7 +154,7 @@ console.log(`\n=== SEO surface check ===\n`);
     fail('S2', 'sitemap.xml lists exactly the canonical URLs', 'public/sitemap.xml is missing');
   } else {
     const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1].trim());
-    const expected = [`${APEX}/`, `${APEX}/telc-deutsch-b1`, `${APEX}/dtz-a2-b1`, `${APEX}/goethe-zertifikat-b1`, `${APEX}/telc-deutsch-b2`, `${APEX}/impressum`, `${APEX}/datenschutz`];
+    const expected = [`${APEX}/`, `${APEX}/telc-deutsch-b1`, `${APEX}/dtz-a2-b1`, `${APEX}/goethe-zertifikat-b1`, `${APEX}/telc-deutsch-b2`, `${APEX}/goethe-zertifikat-b2`, `${APEX}/impressum`, `${APEX}/datenschutz`];
     const malformed = locs.filter((loc) => !loc.startsWith(`${APEX}/`) || loc !== loc.trim());
     if (!locs.length) fail('S2', 'sitemap.xml lists exactly the canonical URLs', 'no <loc> entries found');
     else if (malformed.length) fail('S2', 'sitemap.xml lists exactly the canonical URLs', `not absolute https apex URLs: ${malformed.join(', ')}`);
@@ -272,7 +272,7 @@ console.log(`\n=== SEO surface check ===\n`);
     'public.examTelcDeB2': 'telc-deutsch-b2',
     'public.examDtz': 'dtz-a2-b1',
     'public.examGoetheDeB1': 'goethe-zertifikat-b1',
-    'public.examGoetheDeB2': 'goethe-deutsch-b2',
+    'public.examGoetheDeB2': 'goethe-zertifikat-b2',
     'public.examTelcEnB1': 'telc-english-b1',
     'public.examTelcEnB2': 'telc-english-b2',
     'public.examCambridgeB1': 'cambridge-b1',
@@ -623,6 +623,7 @@ try {
     const dtzOverviewProbe = await probe('/dtz-a2-b1', { accept: NAVIGATION });
     const goetheOverviewProbe = await probe('/goethe-zertifikat-b1', { accept: NAVIGATION });
     const telcB2OverviewProbe = await probe('/telc-deutsch-b2', { accept: NAVIGATION });
+    const goetheB2OverviewProbe = await probe('/goethe-zertifikat-b2', { accept: NAVIGATION });
     const publicShellProbe = await probe('/public-shell.js');
     const impressumProbe = await probe('/impressum', { accept: NAVIGATION });
     const datenschutzProbe = await probe('/datenschutz', { accept: NAVIGATION });
@@ -648,6 +649,9 @@ try {
     if (telcB2OverviewProbe.status !== 200) problems.push(`/telc-deutsch-b2 answered ${telcB2OverviewProbe.status}`);
     if (telcB2OverviewProbe.robots) problems.push(`/telc-deutsch-b2 carries X-Robots-Tag: ${telcB2OverviewProbe.robots}`);
     if (!telcB2OverviewProbe.body.includes(`<link rel="canonical" href="${APEX}/telc-deutsch-b2">`)) problems.push('/telc-deutsch-b2 is missing its canonical link');
+    if (goetheB2OverviewProbe.status !== 200) problems.push(`/goethe-zertifikat-b2 answered ${goetheB2OverviewProbe.status}`);
+    if (goetheB2OverviewProbe.robots) problems.push(`/goethe-zertifikat-b2 carries X-Robots-Tag: ${goetheB2OverviewProbe.robots}`);
+    if (!goetheB2OverviewProbe.body.includes(`<link rel="canonical" href="${APEX}/goethe-zertifikat-b2">`)) problems.push('/goethe-zertifikat-b2 is missing its canonical link');
     if (publicShellProbe.status !== 200) problems.push(`/public-shell.js answered ${publicShellProbe.status}`);
     if (impressumProbe.status !== 200) problems.push(`/impressum answered ${impressumProbe.status}`);
     if (!impressumProbe.body.includes(`<link rel="canonical" href="${APEX}/impressum">`)) problems.push('/impressum is missing its canonical link');
@@ -662,6 +666,7 @@ try {
     if (!html.includes('href="/dtz-a2-b1"')) problems.push('index.html does not link to /dtz-a2-b1');
     if (!html.includes('href="/goethe-zertifikat-b1"')) problems.push('index.html does not link to /goethe-zertifikat-b1');
     if (!html.includes('href="/telc-deutsch-b2"')) problems.push('index.html does not link to /telc-deutsch-b2');
+    if (!html.includes('href="/goethe-zertifikat-b2"')) problems.push('index.html does not link to /goethe-zertifikat-b2');
     if (!html.includes('href="/impressum"')) problems.push('index.html does not link to /impressum');
     if (!html.includes('href="/datenschutz"')) problems.push('index.html does not link to /datenschutz');
     if (problems.length) fail('S8', 'crawler files are public without a session', problems.join(' | '));
