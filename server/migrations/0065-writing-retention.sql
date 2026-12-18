@@ -7,6 +7,21 @@ ALTER TABLE "__SCHEMA__".drafts
 ALTER TABLE "__SCHEMA__".drafts
   ALTER COLUMN updated_at SET DEFAULT clock_timestamp();
 
+CREATE FUNCTION "__SCHEMA__".touch_draft_updated_at() RETURNS trigger
+  LANGUAGE plpgsql SET search_path = pg_catalog, "__SCHEMA__" AS $fn$
+BEGIN
+  IF NEW.updated_at IS NOT DISTINCT FROM OLD.updated_at THEN
+    NEW.updated_at := clock_timestamp();
+  END IF;
+  RETURN NEW;
+END $fn$;
+
+REVOKE ALL ON FUNCTION "__SCHEMA__".touch_draft_updated_at() FROM PUBLIC;
+
+CREATE TRIGGER touch_draft_updated_at
+  BEFORE UPDATE OF text, revision ON "__SCHEMA__".drafts
+  FOR EACH ROW EXECUTE FUNCTION "__SCHEMA__".touch_draft_updated_at();
+
 CREATE INDEX IF NOT EXISTS drafts_updated_at_idx
   ON "__SCHEMA__".drafts (updated_at)
   WHERE updated_at IS NOT NULL;

@@ -5,7 +5,7 @@
 ## 1. Retention periods and clocks
 
 - **Unsubmitted drafts** (`attempts` with a `drafts` row and zero `submissions` rows): expire **90 fixed 24-hour days** after `COALESCE(drafts.updated_at, attempts.created_at)`.
-  - Migration `0065-writing-retention.sql` adds `drafts.updated_at` (`timestamptz`, default `clock_timestamp()` for new inserts, updated to `clock_timestamp()` on every draft save in `server/owned-postgres/adapter.mjs`).
+  - Migration `0065-writing-retention.sql` adds `drafts.updated_at` (`timestamptz`, default `clock_timestamp()` for new inserts, stamped automatically by the `touch_draft_updated_at` `BEFORE UPDATE OF text, revision` trigger on every draft save).
   - Existing pre-0065 draft rows keep `updated_at = NULL` (no table rewrite, no trigger side effects on finalised mocks) and fall back to `attempts.created_at`.
 - **Tombstoned unsubmitted attempts** (`attempts.deleted_at IS NOT NULL`, zero `drafts` rows, zero `submissions` rows): expire **90 fixed 24-hour days** after `COALESCE(attempts.deleted_at, attempts.created_at)`.
 - **Submitted writing attempts** (`attempts` with one or more `submissions` rows, including any historical tombstoned attempt that retains a submission): expire **365 fixed 24-hour days** after `MAX(submissions.created_at)` (the immutable submission timestamp).

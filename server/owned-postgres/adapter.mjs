@@ -1661,7 +1661,7 @@ export function createPostgresDatastore({ pool, onCall, examCatalogue = createEx
         if (submitted) fail(409, 'revision_required');
         await requireEditableContext(client, owner, attempt);
         return first(await client.query(
-          'UPDATE drafts SET revision = revision + 1, text = $2, updated_at = clock_timestamp() WHERE attempt_id = $1 RETURNING revision, text', [id, text]));
+          'UPDATE drafts SET revision = revision + 1, text = $2 WHERE attempt_id = $1 RETURNING revision, text', [id, text]));
       });
     },
 
