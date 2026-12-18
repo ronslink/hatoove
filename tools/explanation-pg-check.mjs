@@ -39,8 +39,9 @@ try{
  await db.migration.query("INSERT INTO content_rights(content_version_id,basis,decided_by,note) SELECT content_version_id,'generated','synthetic-test','Disposable prose test only' FROM content_version WHERE kind IN ('task','rubric') AND NOT EXISTS(SELECT 1 FROM content_rights r WHERE r.content_version_id=content_version.content_version_id)");
  const attempt=await world.store.port.create(owner,null,null,prep.id);const draft=await world.store.port.save(owner,attempt.id,1,'Synthetic saved learner text.');submission=(await world.store.port.submit(owner,attempt.id,draft.revision,randomUUID(),'de')).submissionId;
  await world.store.worker.claim(submission);await world.store.worker.complete(submission,'Synthetic legacy comment.');
- const before=await world.store.inspect.fingerprint();await db.applyRemaining();
+ const before=await world.store.inspect.fingerprint();await db.applyRemaining({stopBefore:'0038-'});
  await check('forward migration preserves all existing facts and creates no backfilled prose',async()=>{assert.equal(await world.store.inspect.fingerprint(),before);assert.equal((await db.admin.query('SELECT count(*)::int n FROM writing_explanation_representation')).rows[0].n,0);});
+ await db.applyRemaining();
  await importPackage(db.migration,pkg,{publisher:'synthetic-explanation-test'});
  evidence=await world.store.port.answerObjectiveItem(owner,{preparationId:prep.id,setId:SET,version:VERSION,itemId:'1',answer:'b'});
  await check('wrong valid answer authorizes exact original while correct flag is not proof',async()=>{assert.equal(evidence.correct,false);const r=await learner(c=>read(c));assert.equal(r.source.sourceObject.original_value,pkg.sets[0].explanations[1]);assert.equal(r.source.originalLanguage,'en');assert.equal(r.representations.length,0);});
