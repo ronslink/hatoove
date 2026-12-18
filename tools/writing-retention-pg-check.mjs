@@ -44,7 +44,7 @@ env.B1PREP_SERVE_RIGHTS = 'generated';
 
 const TELC = 'telc-deutsch-b1';
 const DTZ = 'dtz-a2-b1';
-const AS_OF = '2026-12-18T12:00:00.000Z';
+const AS_OF = new Date(Date.now() + 60000).toISOString();
 const DAY_MS = 86400000;
 const daysBefore = (days, deltaMs = 0) => new Date(Date.parse(AS_OF) - days * DAY_MS + deltaMs).toISOString();
 
@@ -84,7 +84,11 @@ try {
   const finalisedChoice = await port.selectMockWriting(alice.ownerId, finalisedRun.id, {
     expectedRevision: finalisedRun.revision, eventId: randomUUID(), choiceGroupId: 'SA1', optionId: 'A',
   });
-  await port.save(alice.ownerId, finalisedChoice.writing.attempt_id, 1, 'Pre-0065 finalised mock writing text.');
+  // Pre-0065 save (before migration 0065 adds drafts.updated_at).
+  await db.admin.query(
+    'UPDATE drafts SET revision = 2, text = $2 WHERE attempt_id = $1',
+    [finalisedChoice.writing.attempt_id, 'Pre-0065 finalised mock writing text.'],
+  );
   await port.finaliseMockRun(alice.ownerId, finalisedRun.id, {
     expectedRevision: finalisedChoice.run.revision,
     expectedWritingRevision: 2,
