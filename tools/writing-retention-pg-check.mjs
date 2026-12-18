@@ -139,11 +139,11 @@ try {
     );
   }
   await assert.rejects(
-    createPostgresWritingRetention({ pool: db.learner }).expireOwner(alice.ownerId, { asOf: AS_OF }),
+    createPostgresWritingRetention({ pool: db.learner }).runSweep({ asOf: AS_OF }),
     (err) => err && err.code === '42501',
-    'learner role cannot run expireOwner',
+    'learner role cannot run runSweep',
   );
-  console.log('PASS restricted role isolation: non-deletion roles refused (42501) on discovery and expiry');
+  console.log('PASS restricted role isolation: non-deletion roles refused (42501) on discovery and sweep');
 
   // Helper to create & submit standalone attempts.
   async function createSubmitted(user, text, parentSubmissionId = null) {
@@ -188,6 +188,7 @@ try {
   // Run the real worker so it writes assessments, usage_ledger, 5-locale explanations AND chained provider telemetry!
   const workerRun = await createWorker({ pool: db.worker }).runOnce();
   assert.equal(workerRun.claimed, true);
+  assert.equal(workerRun.submissionId, expiredRich.submissionId);
   assert.equal(workerRun.outcome, 'succeeded');
   // Verify rich dependent rows actually exist before expiry (non-vacuous proof!).
   const preCounts = (await db.admin.query(`
@@ -305,6 +306,14 @@ try {
   const fullBefore = await snapshotAll();
 
   const retention = createPostgresWritingRetention({ pool: db.deletion });
+
+  // Restricted learner role cannot execute expireOwner when rows are actually eligible (42501), and mutates nothing.
+  await assert.rejects(
+    createPostgresWritingRetention({ pool: db.learner }).expireOwner(alice.ownerId, { asOf: AS_OF }),
+    (err) => err && err.code === '42501',
+    'learner role cannot delete expired writing rows',
+  );
+  assert.equal(await snapshotAll(), fullBefore, 'refused learner expireOwner must leave all rows intact');
 
   // 3. Dry-run reports exact counts and mutates ZERO rows.
   const drySummary = await retention.runSweep({ asOf: AS_OF, dryRun: true });

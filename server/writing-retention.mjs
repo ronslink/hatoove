@@ -26,6 +26,7 @@ const POLICY_KEYS = new Set([
   'asOf', 'draftRetentionDays', 'submissionRetentionDays',
   'maxOwners', 'maxAttemptsPerOwner', 'dryRun',
 ]);
+const VALIDATED_POLICY = Symbol('writing_retention_validated_policy');
 
 export const EXPIRY_COUNT_FIELDS = Object.freeze([
   'evaluatedAttempts',
@@ -101,6 +102,7 @@ export function addExpiryRemovals(target, source) {
  * while strictly refusing unknown keys or out-of-range values.
  */
 export function validateRetentionPolicy(input = {}) {
+  if (input && typeof input === 'object' && input[VALIDATED_POLICY] === true) return input;
   demand(input !== null && typeof input === 'object' && !Array.isArray(input));
   for (const key of Object.keys(input)) demand(POLICY_KEYS.has(key));
   const asOf = input.asOf === undefined ? new Date().toISOString() : input.asOf;
@@ -125,6 +127,7 @@ export function validateRetentionPolicy(input = {}) {
   const submissionCutoffIso = new Date(submissionCutoffMs).toISOString();
   demand(DATE.test(draftCutoffIso) && DATE.test(submissionCutoffIso));
   return Object.freeze({
+    [VALIDATED_POLICY]: true,
     asOf,
     asOfMs,
     draftRetentionDays,

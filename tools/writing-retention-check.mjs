@@ -43,6 +43,7 @@ assert.equal(defaultPolicy.submissionRetentionDays, 365);
 assert.equal(defaultPolicy.draftCutoffIso, daysAgo(90));
 assert.equal(defaultPolicy.submissionCutoffIso, daysAgo(365));
 assert.equal(defaultPolicy.dryRun, false);
+assert.equal(validateRetentionPolicy(defaultPolicy), defaultPolicy, 'already-validated policy passes through idempotently');
 
 const exactDraft = makeAttempt({ draftUpdatedAt: daysAgo(90, 0) });
 const newerDraft = makeAttempt({ draftUpdatedAt: daysAgo(90, 1) }); // 1ms inside retention window
