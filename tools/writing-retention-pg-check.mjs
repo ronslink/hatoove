@@ -107,7 +107,7 @@ try {
     [finalisedChoice.writing.attempt_id, 'Pre-0065 finalised mock writing text.'],
   );
   await port.finaliseMockRun(alice.ownerId, finalisedRun.id, {
-    expectedRevision: finalisedChoice.run.revision,
+    expectedRevision: finalisedChoice.revision,
     expectedWritingRevision: 2,
     eventId: randomUUID(),
     explanationLanguage: 'de',
@@ -383,7 +383,7 @@ try {
   const bobAfter = (await db.admin.query('SELECT * FROM attempts WHERE owner_id = $1 ORDER BY id', [bob.ownerId])).rows;
   assert.deepEqual(bobAfter, bobBefore, 'other owner rows must remain untouched');
   const readFinalised = await port.readMockRun(alice.ownerId, finalisedRun.id);
-  assert.equal(readFinalised.run.state, 'finalised');
+  assert.equal(readFinalised.state, 'finalised');
   assert.equal(readFinalised.writing.attempt_id, finalisedChoice.writing.attempt_id);
 
   // Second sweep at same timestamp is an idempotent no-op.
