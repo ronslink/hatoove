@@ -66,6 +66,7 @@ export async function loadOwnedApi({ env = process.env } = {}) {
   const { createConfiguredNotifier } = await import('./notify.mjs');
   const { createDatabaseReadiness } = await import('./readiness.mjs');
   const { createPaymentsPort } = await import('./payments/port.mjs');
+  const { createWritingRetentionScheduler } = await import('./owned-postgres/writing-retention.mjs');
 
   const runtime = await openRuntimePools({ config: persistentConfig(env) });
   // A3: a `pg` pool whose backend disappears emits `error` on the *pool*; with no listener
@@ -134,6 +135,14 @@ export async function loadOwnedApi({ env = process.env } = {}) {
   // One dedicated restricted learner connection keeps health probes bounded without occupying
   // the application's query pool. It never reads learner data or holds migration privileges.
   const readiness = createDatabaseReadiness({ pool: persistentRolePool(runtime.config, 'learner', { max: 1 }) });
+  // WRITING-RETENTION-01: bounded periodic expiry sweep on the existing restricted deletion pool
+  // (no extra DB connections; initial delay keeps startup and short-lived checks unaffected).
+  let retentionScheduler = null;
+  try {
+    retentionScheduler = createWritingRetentionScheduler({ pool: runtime.deletion, env });
+  } catch {
+    console.error('  Writing retention scheduler disabled: invalid retention configuration.');
+  }
 
   return {
     api,
@@ -142,6 +151,7 @@ export async function loadOwnedApi({ env = process.env } = {}) {
     schemaBehind: runtime.behind,
     checkReadiness: readiness.check,
     close: async () => {
+      if (retentionScheduler) await retentionScheduler.stop().catch(() => {});
       await readiness.close();
       await world.teardown().catch(() => {});
       await closeRuntimePools(runtime);
