@@ -14,8 +14,11 @@ CREATE INDEX IF NOT EXISTS drafts_updated_at_idx
 CREATE INDEX IF NOT EXISTS submissions_owner_created_idx
   ON "__SCHEMA__".submissions (owner_id, created_at);
 
--- Schema-owner SELECT policy so SECURITY DEFINER retention discovery can read drafts under FORCE RLS.
+-- Schema-owner SELECT policies so SECURITY DEFINER retention discovery can read drafts
+-- and mock_writing under FORCE RLS without widening any runtime role policy.
 CREATE POLICY retention_discovery_drafts ON "__SCHEMA__".drafts
+  FOR SELECT TO CURRENT_USER USING (true);
+CREATE POLICY retention_discovery_mock_writing ON "__SCHEMA__".mock_writing
   FOR SELECT TO CURRENT_USER USING (true);
 
 CREATE FUNCTION "__SCHEMA__".find_expired_writing_owners(

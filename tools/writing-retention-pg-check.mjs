@@ -75,6 +75,22 @@ try {
   const alice = await makeUser('alice');
   const bob = await makeUser('bob');
 
+  // Helper for admin fixture updates on drafts (0036's BEFORE UPDATE trigger requires hatoove.owner_id).
+  async function updateDraftAsOwner(ownerId, sql, params) {
+    const client = await db.admin.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query("SELECT set_config('hatoove.owner_id', $1, true)", [ownerId]);
+      await client.query(sql, params);
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
   // Pre-0065 standalone draft & finalised mock draft (must survive 0065 upgrade without mock_finalised error).
   const legacyDraft = await port.create(alice.ownerId, null, null, alice.telcPrep);
   const dtzPrep = (await port.createPreparation(alice.ownerId, DTZ)).preparation;
@@ -85,7 +101,8 @@ try {
     expectedRevision: finalisedRun.revision, eventId: randomUUID(), choiceGroupId: 'SA1', optionId: 'A',
   });
   // Pre-0065 save (before migration 0065 adds drafts.updated_at).
-  await db.admin.query(
+  await updateDraftAsOwner(
+    alice.ownerId,
     'UPDATE drafts SET revision = 2, text = $2 WHERE attempt_id = $1',
     [finalisedChoice.writing.attempt_id, 'Pre-0065 finalised mock writing text.'],
   );
@@ -150,12 +167,12 @@ try {
 
   // B) Created 150d ago, saved 10d ago -> MUST SURVIVE (last-save clock wins).
   await db.admin.query('UPDATE attempts SET created_at = $2 WHERE id = $1', [savedRecentDraft.id, daysBefore(150)]);
-  await db.admin.query('UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [savedRecentDraft.id, daysBefore(10)]);
+  await updateDraftAsOwner(alice.ownerId, 'UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [savedRecentDraft.id, daysBefore(10)]);
 
   // C) Post-0065 draft last saved exactly 90d ago -> MUST EXPIRE.
   const expiredDraft = await port.create(alice.ownerId, null, null, alice.telcPrep);
   await port.save(alice.ownerId, expiredDraft.id, 1, 'Expired standalone draft secret text');
-  await db.admin.query('UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [expiredDraft.id, daysBefore(90)]);
+  await updateDraftAsOwner(alice.ownerId, 'UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [expiredDraft.id, daysBefore(90)]);
 
   // D) Tombstoned discarded draft 91d ago -> MUST EXPIRE.
   const discardedDraft = await port.create(alice.ownerId, null, null, alice.telcPrep);
@@ -238,7 +255,7 @@ try {
   await db.admin.query('UPDATE attempts SET created_at = $2 WHERE id = ANY($1::uuid[])', [
     [finalisedChoice.writing.attempt_id, activeChoice.writing.attempt_id], daysBefore(400),
   ]);
-  await db.admin.query('UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [activeChoice.writing.attempt_id, daysBefore(400)]);
+  await updateDraftAsOwner(alice.ownerId, 'UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [activeChoice.writing.attempt_id, daysBefore(400)]);
 
   // Backdate submission timestamps for F, G, H, I, and finalised mock (temporarily disabling immutable_submission).
   await db.admin.query('ALTER TABLE submissions DISABLE TRIGGER immutable_submission');
@@ -259,8 +276,8 @@ try {
   } finally {
     await db.admin.query('ALTER TABLE submissions ENABLE TRIGGER immutable_submission');
   }
-  await db.admin.query('UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [protLeaf.id, daysBefore(10)]);
-  await db.admin.query('UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [expLeaf.id, daysBefore(95)]);
+  await updateDraftAsOwner(alice.ownerId, 'UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [protLeaf.id, daysBefore(10)]);
+  await updateDraftAsOwner(alice.ownerId, 'UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [expLeaf.id, daysBefore(95)]);
 
   // Bob has a fresh draft and a fresh submission -> MUST NOT BE TOUCHED.
   const bobDraft = await port.create(bob.ownerId, null, null, bob.telcPrep);
@@ -377,7 +394,7 @@ try {
 
   // 6. Scheduler fires automatically on short interval and shuts down cleanly.
   const schedDraft = await port.create(bob.ownerId, null, null, bob.telcPrep);
-  await db.admin.query('UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [schedDraft.id, daysBefore(100)]);
+  await updateDraftAsOwner(bob.ownerId, 'UPDATE drafts SET updated_at = $2 WHERE attempt_id = $1', [schedDraft.id, daysBefore(100)]);
   const logs = [];
   const errors = [];
   const scheduler = createWritingRetentionScheduler({
